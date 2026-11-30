@@ -26,3 +26,4 @@
 - [Nav header width](nav-header-width.md) — header row has no slack at any breakpoint; what was moved/hidden on 2026-09-24 and how to measure before adding anything.
 - [schema.graphql hand-edit pending](schema-hand-edit-pending.md) — schema.graphql hand-edited 2026-11-26/27 (StudyProgram descriptions only); re-sync with update-schema.graphql.
 - [User-facing texts](user-facing-texts.md) — writing rules for beginner-proof descriptions and messages; PageIntro/Term/glossary/workflow help blocks; error codes → German via plannerErrors.js, never match backend text
+- [exam follower constraint](exam-follower-constraint.md) — modal box "Prüfung ohne Anmeldungen", list/plan badges for sameTimeAndRoomAs; modal must always send both fields (2026-11-30)
