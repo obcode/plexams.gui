@@ -320,9 +320,17 @@ export type Constraints = {
   /** the faculty that plans this exam when notPlannedByMe (e.g. "FK10" for Pasing ZPA exams). */
   notPlannedByMeInFK?: Maybe<Scalars['String']['output']>;
   online: Scalars['Boolean']['output'];
+  /** plan this exam even though it has no registrations (the schedule generator skips such exams otherwise). */
+  planWithoutRegs: Scalars['Boolean']['output'];
   possibleDays?: Maybe<Array<Scalars['Time']['output']>>;
   roomConstraints?: Maybe<RoomConstraints>;
   sameSlot?: Maybe<Array<Scalars['Int']['output']>>;
+  /**
+   * Ancode of the exam this exam follows: it is never scheduled by itself, its time and its
+   * rooms (without students) are copied from that exam. For a second ZPA exam that has no
+   * registrations and is written together with another one.
+   */
+  sameTimeAndRoomAs?: Maybe<Scalars['Int']['output']>;
 };
 
 export type ConstraintsInput = {
@@ -343,12 +351,16 @@ export type ConstraintsInput = {
   notPlannedByMeInFK?: InputMaybe<Scalars['String']['input']>;
   online?: InputMaybe<Scalars['Boolean']['input']>;
   placesWithSocket?: InputMaybe<Scalars['Boolean']['input']>;
+  /** plan this exam even though it has no registrations. */
+  planWithoutRegs?: InputMaybe<Scalars['Boolean']['input']>;
   possibleDays?: InputMaybe<Array<Scalars['Time']['input']>>;
   /** Trailing time (Nachlauf) in minutes after the exam; total that replaces the default 15. */
   postExamMinutes?: InputMaybe<Scalars['Int']['input']>;
   /** Lead time (Vorlauf) in minutes before the exam; total that replaces the default 15. */
   preExamMinutes?: InputMaybe<Scalars['Int']['input']>;
   sameSlot?: InputMaybe<Array<Scalars['Int']['input']>>;
+  /** ancode of the exam whose time and rooms this exam takes over. */
+  sameTimeAndRoomAs?: InputMaybe<Scalars['Int']['input']>;
   seb?: InputMaybe<Scalars['Boolean']['input']>;
 };
 

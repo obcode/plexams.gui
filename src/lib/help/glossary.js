@@ -63,6 +63,13 @@ export const GLOSSARY = [
 		long: 'Die Vorgabe „gleichzeitig" (intern „sameSlot") verlangt, dass zwei Prüfungen zur selben Zeit stattfinden, zum Beispiel weil sie dieselbe Aufgabenstellung haben. Davon zu unterscheiden ist „darf zeitgleich": das erlaubt nur, dass zwei Prüfungen zusammenfallen dürfen, obwohl sie gemeinsame Anmeldungen haben, erzwingt es aber nicht.'
 	},
 	{
+		id: 'gleicher-termin-und-raum',
+		term: 'gleicher Termin und Raum wie',
+		short:
+			'Eine Prüfung übernimmt Termin und Räume einer anderen und wird mit ihr im ZPA veröffentlicht.',
+		long: 'Gedacht für eine Prüfung ohne eigene Anmeldungen, die zusammen mit einer anderen geschrieben wird, etwa eine vergessene zweite ZPA-Prüfung mit umgekehrter Prüferreihenfolge. Sie wird nie selbst eingeplant: Termin und Räume (ohne Studierende) kommen von der anderen Prüfung, auch wenn diese später verschoben wird. Verschieben und Fixieren geht deshalb nur über die andere Prüfung. Ohne diese Vorgabe lässt der Generator Prüfungen ohne Anmeldungen weg; „trotz 0 Anmeldungen planen" nimmt eine solche Prüfung dagegen als eigene Prüfung in den Terminplan auf.'
+	},
+	{
 		id: 'nta',
 		term: 'NTA',
 		short:

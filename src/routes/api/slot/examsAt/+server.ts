@@ -63,6 +63,8 @@ export const POST: RequestHandler = async ({ request }) => {
 						fixedDay
 						fixedTime
 						sameSlot
+						planWithoutRegs
+						sameTimeAndRoomAs
 						online
 						roomConstraints {
 							placesWithSocket

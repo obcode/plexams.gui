@@ -108,6 +108,8 @@
 			(c.excludeDays ?? []).length ||
 			(c.possibleDays ?? []).length ||
 			(c.sameSlot ?? []).length ||
+			c.planWithoutRegs ||
+			c.sameTimeAndRoomAs ||
 			roomSet(c.roomConstraints));
 	// andere Constraints außer notPlannedByMe (das schließt alle anderen aus)
 	/** @param {any} c */
@@ -118,6 +120,8 @@
 			(c.excludeDays ?? []).length ||
 			(c.possibleDays ?? []).length ||
 			(c.sameSlot ?? []).length ||
+			c.planWithoutRegs ||
+			c.sameTimeAndRoomAs ||
 			roomSet(c.roomConstraints));
 	const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 	/** @param {string} iso → „Mo, 06.07." */
@@ -804,6 +808,24 @@
 									↔ {a}
 								</button>
 							{/each}
+							{#if c?.sameTimeAndRoomAs}
+								{@const h = byAncode.get(c.sameTimeAndRoomAs)}
+								<button
+									class="badge badge-secondary badge-outline badge-sm tabular-nums hover:badge-primary"
+									title={h
+										? `gleicher Termin und Raum wie ${c.sameTimeAndRoomAs} — ${h.module} (${h.mainExamer})`
+										: `gleicher Termin und Raum wie ${c.sameTimeAndRoomAs}`}
+									onclick={() => h && openEdit(h)}
+								>
+									⇉ {c.sameTimeAndRoomAs}
+								</button>
+							{/if}
+							{#if c?.planWithoutRegs}<span
+									class="badge badge-ghost badge-sm"
+									title="wird trotz 0 Anmeldungen geplant"
+								>
+									trotz 0 Anm.
+								</span>{/if}
 							{#if c?.roomConstraints?.maxStudents}<span class="badge badge-ghost badge-sm">
 									max {c.roomConstraints.maxStudents}
 								</span>{/if}

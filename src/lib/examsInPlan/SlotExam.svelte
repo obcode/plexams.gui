@@ -265,6 +265,15 @@
 				{#if exam.constraints != null && exam.constraints.sameSlot != null && exam.constraints.sameSlot.length > 0}
 					<span class="badge badge-warning badge-sm">sameSlot</span>
 				{/if}
+				{#if exam.constraints?.sameTimeAndRoomAs}
+					<span
+						class="badge badge-secondary badge-outline badge-sm"
+						title="übernimmt Termin und Raum von Ancode {exam.constraints
+							.sameTimeAndRoomAs}; zum Verschieben die andere Prüfung verschieben"
+					>
+						folgt {exam.constraints.sameTimeAndRoomAs}
+					</span>
+				{/if}
 				{#if exam.constraints && exam.constraints.notPlannedByMe}
 					<span class="badge badge-outline badge-sm">
 						nicht von mir geplant{notMeFk ? ` · ${notMeFk}` : ''}

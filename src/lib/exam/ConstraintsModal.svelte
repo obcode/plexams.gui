@@ -79,7 +79,11 @@
 		/** @type {string[]} */
 		allowedRooms: [...(rc.allowedRooms ?? [])],
 		/** @type {number[]} */
-		sameSlot: [...(c.sameSlot ?? [])]
+		sameSlot: [...(c.sameSlot ?? [])],
+		// trotz 0 Anmeldungen in den Terminplan-Generator aufnehmen
+		planWithoutRegs: !!c.planWithoutRegs,
+		/** @type {number | string} Ancode, von dem Termin und Raum übernommen werden ('' = keiner) */
+		sameTimeAndRoomAs: c.sameTimeAndRoomAs ?? ''
 	});
 
 	let saving = $state(false);
@@ -136,6 +140,8 @@
 					excludeDays,
 					possibleDays: c.possibleDays ?? [],
 					sameSlot: form.sameSlot,
+					planWithoutRegs: form.planWithoutRegs,
+					sameTimeAndRoomAs: Number(form.sameTimeAndRoomAs) || null,
 					maxStudents: Number(form.maxStudents) || null,
 					additionalSeats: Number(form.additionalSeats) || null,
 					preExamMinutes: Number(form.preExamMinutes) || null,
@@ -166,6 +172,8 @@
 				excludeDays: form.notPlannedByMe ? [] : excludeDays,
 				possibleDays: form.notPlannedByMe ? [] : (c.possibleDays ?? []),
 				sameSlot: form.notPlannedByMe ? [] : form.sameSlot,
+				planWithoutRegs: form.notPlannedByMe ? false : form.planWithoutRegs,
+				sameTimeAndRoomAs: form.notPlannedByMe ? null : Number(form.sameTimeAndRoomAs) || null,
 				roomConstraints: form.notPlannedByMe
 					? null
 					: {
@@ -242,6 +250,42 @@
 			class:opacity-40={form.notPlannedByMe}
 			disabled={form.notPlannedByMe}
 		>
+			<!-- Prüfungen ohne Anmeldungen: der Generator lässt sie sonst weg -->
+			<div class="flex flex-col gap-2 rounded-lg border border-base-300 p-2">
+				<span class="text-xs font-medium text-base-content/60">Prüfung ohne Anmeldungen</span>
+				<label class="flex cursor-pointer items-center gap-2 text-sm">
+					<input
+						type="checkbox"
+						class="checkbox checkbox-sm"
+						bind:checked={form.planWithoutRegs}
+						disabled={!!Number(form.sameTimeAndRoomAs)}
+					/>
+					trotz 0 Anmeldungen planen
+					<span class="text-xs text-base-content/50">
+						(einen Raum bekommt sie nur mit Platz-Puffer)
+					</span>
+				</label>
+				<label class="flex flex-col gap-1">
+					<span class="text-sm">gleicher Termin und Raum wie</span>
+					<select
+						class="select select-bordered select-sm w-full sm:w-96"
+						bind:value={form.sameTimeAndRoomAs}
+					>
+						<option value="">— keine —</option>
+						{#each allExams as e}
+							{#if e.status === 'toPlan' && e.ancode !== exam.ancode && !e.constraints?.notPlannedByMe && !e.constraints?.sameTimeAndRoomAs}
+								<option value={e.ancode}>{e.ancode} — {e.module}</option>
+							{/if}
+						{/each}
+					</select>
+					<span class="text-xs text-base-content/50">
+						Für eine Prüfung, die zusammen mit einer anderen geschrieben wird, z. B. eine vergessene
+						zweite ZPA-Prüfung ohne Anmeldungen. Termin und Räume werden von der anderen Prüfung
+						übernommen und mit ihr im ZPA veröffentlicht; verschoben wird nur die andere.
+					</span>
+				</label>
+			</div>
+
 			<!-- Raum / Art -->
 			<div class="flex flex-wrap gap-x-5 gap-y-2">
 				<label class="flex cursor-pointer items-center gap-2 text-sm">

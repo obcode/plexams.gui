@@ -107,6 +107,8 @@ export const load: PageServerLoad = async () => {
 					fixedDay
 					fixedTime
 					sameSlot
+					planWithoutRegs
+					sameTimeAndRoomAs
 					online
 					roomConstraints {
 						placesWithSocket
