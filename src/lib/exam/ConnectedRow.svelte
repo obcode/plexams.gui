@@ -26,6 +26,8 @@
 	const warns = $derived(warningsOf(exam, 'warning'));
 	const infos = $derived(warningsOf(exam, 'info'));
 	const connectedProgs = $derived(new Set((exam.primussExams ?? []).map((p: any) => p.program)));
+	// Only manually added mappings can be removed; ZPA ones are overridden with ＋.
+	const addedProgs = $derived(new Set<string>(exam.addedPrograms ?? []));
 
 	let editing = $state(false);
 	let busy = $state(false);
@@ -110,14 +112,23 @@
 						<span class="badge badge-neutral badge-sm">{p.program}</span>
 						<span class="font-mono tabular-nums text-base-content/50">{p.ancode}</span>
 						{#if editing}
-							<WriteButton
-								class="btn btn-ghost btn-xs text-error"
-								disabled={busy}
-								title="Zuordnung {p.program}/{p.ancode} entfernen"
-								onclick={() => remove(p.program)}
-							>
-								✕
-							</WriteButton>
+							{#if addedProgs.has(p.program)}
+								<WriteButton
+									class="btn btn-ghost btn-xs text-error"
+									disabled={busy}
+									title="Zuordnung {p.program}/{p.ancode} entfernen"
+									onclick={() => remove(p.program)}
+								>
+									✕
+								</WriteButton>
+							{:else}
+								<span
+									class="badge badge-ghost badge-xs"
+									title="Diese Zuordnung kommt aus dem ZPA und lässt sich nicht entfernen. Mit „＋ hinzufügen“ eine andere {p.program}-Prüfung zuordnen — die ersetzt sie."
+								>
+									aus ZPA
+								</span>
+							{/if}
 						{/if}
 						<span>{p.module}</span>
 						<span class="text-base-content/50">· {p.mainExamer}</span>

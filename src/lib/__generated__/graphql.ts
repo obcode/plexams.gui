@@ -272,6 +272,12 @@ export type ConflictsPerProgramAncode = {
 
 export type ConnectedExam = {
   __typename?: 'ConnectedExam';
+  /**
+   * Programs whose Primuss mapping was added by hand (addPrimussAncode) and can be
+   * removed with removePrimussAncode. All other mappings come from ZPA; they cannot be
+   * removed, only overridden per program by adding another one.
+   */
+  addedPrograms: Array<Scalars['String']['output']>;
   otherPrimussExams: Array<PrimussExam>;
   primussExams: Array<PrimussExam>;
   /** Findings from connecting ZPA and Primuss data, graded by level. */

@@ -22,6 +22,7 @@ export const CONNECTED_EXAM_FIELDS = `
 		mainExamer
 		program
 	}
+	addedPrograms
 	warnings {
 		level
 		message
