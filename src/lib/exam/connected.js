@@ -47,3 +47,33 @@ export function primussPrograms(exam) {
 	for (const p of exam.primussExams ?? []) s.add(p.program);
 	return s;
 }
+
+/**
+ * Primuss-Prüfungen je Studiengang, nach Ancode sortiert — die Auswahl für
+ * „anderes Primuss-Exam hinzufügen". Gemeinsam für den SSR-Load und das Nachladen
+ * nach jeder Aktion.
+ * @param {{ program: string, exams?: { ancode: number, module: string, mainExamer: string }[] }[] | null | undefined} primussExams
+ * @returns {Record<string, { ancode: number, module: string, mainExamer: string }[]>}
+ */
+export function toPrimussByProgram(primussExams) {
+	/** @type {Record<string, { ancode: number, module: string, mainExamer: string }[]>} */
+	const byProgram = {};
+	for (const pe of primussExams ?? []) {
+		byProgram[pe.program] = (pe.exams ?? [])
+			.map((e) => ({ ancode: e.ancode, module: e.module, mainExamer: e.mainExamer }))
+			.sort((a, b) => a.ancode - b.ancode);
+	}
+	return byProgram;
+}
+
+/** Selection set for `toPrimussByProgram`. */
+export const PRIMUSS_BY_PROGRAM_FIELDS = `
+	primussExams {
+		program
+		exams {
+			ancode
+			module
+			mainExamer
+		}
+	}
+`;

@@ -14,7 +14,7 @@
 	}: {
 		exam: any;
 		primussByProgram?: Record<string, { ancode: number; module: string; mainExamer: string }[]>;
-		onupdated?: (updated: any) => void;
+		onupdated?: (updated: any, opts?: { renumbered?: boolean }) => void;
 	} = $props();
 
 	const programOptions = $derived(Object.keys(primussByProgram).sort((a, b) => a.localeCompare(b)));
@@ -39,7 +39,7 @@
 		editing = true;
 	}
 
-	async function call(path: string, body: any) {
+	async function call(path: string, body: any, opts: { renumbered?: boolean } = {}) {
 		if (busy) return;
 		busy = true;
 		actionError = '';
@@ -54,7 +54,7 @@
 				actionError = result?.error || httpErrorMessage(res.status);
 				return;
 			}
-			onupdated?.(result[path]);
+			onupdated?.(result[path], opts);
 		} catch (e) {
 			actionError = clientErrorMessage(e);
 		} finally {
@@ -65,8 +65,24 @@
 	const add = (program: string, primussAncode: number) =>
 		call('addPrimussAncode', { program, primussAncode });
 	const remove = (program: string) => call('removePrimussAncode', { program });
-	const fix = (program: string, fromAncode: number, toAncode: number) =>
-		call('fixPrimussAncode', { program, fromAncode, toAncode });
+	// Renumbers the Primuss exam itself (exam, registrations, conflicts) — not the
+	// mapping. Easy to mistake for "connect another number", hence the confirmation.
+	function fix(program: string, fromAncode: number, toAncode: number) {
+		if (!Number.isInteger(toAncode) || toAncode <= 0) {
+			actionError = 'Bitte eine gültige neue Nummer eingeben.';
+			return;
+		}
+		const ok = confirm(
+			`Primuss-Prüfung ${program}/${fromAncode} in ${program}/${toAncode} umnummerieren?\n\n` +
+				`Das ändert die Primuss-Daten selbst: die Prüfung, alle Anmeldungen und Konflikte ` +
+				`heißen danach ${program}/${toAncode} — auch für jede andere Zuordnung, die ` +
+				`${program}/${fromAncode} verwendet.\n\n` +
+				`Um nur eine andere Primuss-Prüfung zuzuordnen, stattdessen „✕“ und ` +
+				`„＋ hinzufügen“ verwenden.`
+		);
+		if (!ok) return;
+		call('fixPrimussAncode', { program, fromAncode, toAncode }, { renumbered: true });
+	}
 
 	async function manualAdd() {
 		if (!addProgram || !addAncode) return;
@@ -123,15 +139,15 @@
 							<WriteButton
 								class="btn btn-ghost btn-xs"
 								disabled={busy || Number(fixTo[p.program]) === p.ancode}
-								title="umnummerieren {p.ancode} → {fixTo[p.program]}"
+								title="Primuss-Prüfung {p.program}/{p.ancode} umnummerieren (ändert Prüfung, Anmeldungen und Konflikte)"
 								onclick={() => fix(p.program, p.ancode, Number(fixTo[p.program]))}
 							>
-								↻ Nr.
+								↻ Primuss-Prüfung umnummerieren
 							</WriteButton>
 							<WriteButton
 								class="btn btn-ghost btn-xs text-error"
 								disabled={busy}
-								title="entfernen"
+								title="Zuordnung {p.program}/{p.ancode} entfernen"
 								onclick={() => remove(p.program)}
 							>
 								✕

@@ -2,6 +2,7 @@ import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 import { gql } from 'graphql-request';
 import { backendRequest } from '#lib/server/backend.js';
 import { CONNECTED_EXAM_FIELDS } from '#lib/exam/connectedFields.js';
+import { PRIMUSS_BY_PROGRAM_FIELDS, toPrimussByProgram } from '#lib/exam/connected.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
@@ -10,14 +11,7 @@ export const load: PageServerLoad = async () => {
 			connectedExams {
 				${CONNECTED_EXAM_FIELDS}
 			}
-			primussExams {
-				program
-				exams {
-					ancode
-					module
-					mainExamer
-				}
-			}
+			${PRIMUSS_BY_PROGRAM_FIELDS}
 		}
 	`;
 
@@ -25,19 +19,7 @@ export const load: PageServerLoad = async () => {
 		const data = await backendRequest(query);
 
 		// Studiengang → Primuss-Prüfungen (für „anderes Primuss-Exam hinzufügen")
-		const primussByProgram: Record<
-			string,
-			{ ancode: number; module: string; mainExamer: string }[]
-		> = {};
-		for (const pe of data.primussExams ?? []) {
-			primussByProgram[pe.program] = (pe.exams ?? [])
-				.map((e: any) => ({
-					ancode: e.ancode,
-					module: e.module,
-					mainExamer: e.mainExamer
-				}))
-				.sort((a: any, b: any) => a.ancode - b.ancode);
-		}
+		const primussByProgram = toPrimussByProgram(data.primussExams);
 
 		return { connectedExams: data.connectedExams ?? [], primussByProgram, loadError: null };
 	} catch (e) {
@@ -45,10 +27,7 @@ export const load: PageServerLoad = async () => {
 		// Meldung zeigen als die ganze Seite mit 500 abstürzen lassen.
 		return {
 			connectedExams: null,
-			primussByProgram: {} as Record<
-				string,
-				{ ancode: number; module: string; mainExamer: string }[]
-			>,
+			primussByProgram: toPrimussByProgram(null),
 			loadError: clientErrorMessage(e)
 		};
 	}

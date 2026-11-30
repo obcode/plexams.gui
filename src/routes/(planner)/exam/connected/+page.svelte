@@ -1,18 +1,48 @@
 <script>
 	import PageIntro from '#lib/help/PageIntro.svelte';
 	import Term from '#lib/help/Term.svelte';
-	import { levelOf, zpaPrograms, primussPrograms } from '#lib/exam/connected.js';
+	import {
+		levelOf,
+		zpaPrograms,
+		primussPrograms,
+		toPrimussByProgram
+	} from '#lib/exam/connected.js';
 	import ConnectedRow from '#lib/exam/ConnectedRow.svelte';
+	import { refreshAll } from '$app/navigation';
 
 	let { data } = $props();
+
+	// Auswahl „anderes Primuss-Exam hinzufügen": folgt den Load-Daten und wird nach
+	// jeder Aktion neu geholt, damit sie nie einen veralteten Stand anbietet.
+	let primussByProgram = $derived(data.primussByProgram);
+
+	async function reloadPrimussByProgram() {
+		try {
+			const res = await fetch('/api/primuss/primussByProgram');
+			const result = await res.json();
+			if (res.ok && !result?.error) primussByProgram = toPrimussByProgram(result.primussExams);
+		} catch {
+			// best effort: the list stays as it is
+		}
+	}
 
 	// Writable derived: folgt den Load-Daten, Mutationen ersetzen optimistisch nur
 	// den betroffenen Eintrag (kein Voll-Reload); Reset beim nächsten Load.
 	/** @type {any[]} */
 	let exams = $derived([...(data.connectedExams ?? [])]);
 
-	/** @param {any} updated → aktualisiertes ConnectedExam einsetzen */
-	function onUpdated(updated) {
+	/**
+	 * @param {any} updated → aktualisiertes ConnectedExam einsetzen
+	 * @param {{ renumbered?: boolean }} [opts]
+	 */
+	function onUpdated(updated, opts = {}) {
+		// Umnummerieren ändert die Primuss-Daten selbst — davon können auch andere
+		// Zeilen betroffen sein, also alles neu laden.
+		if (opts.renumbered) {
+			refreshAll();
+			return;
+		}
+		reloadPrimussByProgram();
 		if (!updated) return;
 		const i = exams.findIndex(
 			(/** @type {any} */ e) => e.zpaExam.ancode === updated.zpaExam.ancode
@@ -186,7 +216,7 @@
 
 		<div class="flex flex-col gap-1.5">
 			{#each filtered as exam (exam.zpaExam.ancode)}
-				<ConnectedRow {exam} primussByProgram={data.primussByProgram} onupdated={onUpdated} />
+				<ConnectedRow {exam} {primussByProgram} onupdated={onUpdated} />
 			{:else}
 				<div class="p-6 text-center text-sm text-base-content/50">
 					Keine Prüfungen entsprechen dem Filter.
