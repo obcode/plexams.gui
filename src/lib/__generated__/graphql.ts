@@ -1504,11 +1504,6 @@ export type Mutation = {
    */
   fixExamRoomsPhase: Scalars['Int']['output'];
   /**
-   * Renumber a Primuss exam (exam + student regs + conflicts) from fromAncode to
-   * toAncode within a program. Returns the (live computed) connected exam.
-   */
-  fixPrimussAncode: ConnectedExam;
-  /**
    * Regenerate the cached assembled exams from the current data and clear the stale
    * flag. Fast (~100ms); returns the new state plus the list of changes vs the
    * previously cached assembled exams.
@@ -2014,14 +2009,6 @@ export type MutationDisconnectPreplanExamArgs = {
 
 export type MutationExahmArgs = {
   ancode: Scalars['Int']['input'];
-};
-
-
-export type MutationFixPrimussAncodeArgs = {
-  fromAncode: Scalars['Int']['input'];
-  program: Scalars['String']['input'];
-  toAncode: Scalars['Int']['input'];
-  zpaAncode: Scalars['Int']['input'];
 };
 
 

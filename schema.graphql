@@ -1778,12 +1778,6 @@ type Mutation {
   removePrimussAncode(zpaAncode: Int!, program: String!): ConnectedExam!
 
   """
-  Renumber a Primuss exam (exam + student regs + conflicts) from fromAncode to
-  toAncode within a program. Returns the (live computed) connected exam.
-  """
-  fixPrimussAncode(zpaAncode: Int!, program: String!, fromAncode: Int!, toAncode: Int!): ConnectedExam!
-
-  """
   Set an explicit decision for a student's conflict (ACCEPT drops the penalty;
   VETO forces it to count despite an automatic repeat down-weighting).
   """

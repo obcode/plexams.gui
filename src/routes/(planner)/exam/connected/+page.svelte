@@ -8,7 +8,6 @@
 		toPrimussByProgram
 	} from '#lib/exam/connected.js';
 	import ConnectedRow from '#lib/exam/ConnectedRow.svelte';
-	import { refreshAll } from '$app/navigation';
 
 	let { data } = $props();
 
@@ -33,15 +32,8 @@
 
 	/**
 	 * @param {any} updated → aktualisiertes ConnectedExam einsetzen
-	 * @param {{ renumbered?: boolean }} [opts]
 	 */
-	function onUpdated(updated, opts = {}) {
-		// Umnummerieren ändert die Primuss-Daten selbst — davon können auch andere
-		// Zeilen betroffen sein, also alles neu laden.
-		if (opts.renumbered) {
-			refreshAll();
-			return;
-		}
+	function onUpdated(updated) {
 		reloadPrimussByProgram();
 		if (!updated) return;
 		const i = exams.findIndex(

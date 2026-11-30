@@ -2,7 +2,7 @@
 	import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	// Eine ZPA↔Primuss-Zuordnung als Zeile. `exam` trägt zusätzlich `.level`.
-	// Aktionen (add/remove/fix) liefern das aktualisierte ConnectedExam,
+	// Aktionen (add/remove) liefern das aktualisierte ConnectedExam,
 	// das per onupdated-Callback nach oben gereicht und im State ersetzt wird.
 	import { LEVEL, warningsOf } from '#lib/exam/connected.js';
 	import WriteButton from '#lib/WriteButton.svelte';
@@ -14,7 +14,7 @@
 	}: {
 		exam: any;
 		primussByProgram?: Record<string, { ancode: number; module: string; mainExamer: string }[]>;
-		onupdated?: (updated: any, opts?: { renumbered?: boolean }) => void;
+		onupdated?: (updated: any) => void;
 	} = $props();
 
 	const programOptions = $derived(Object.keys(primussByProgram).sort((a, b) => a.localeCompare(b)));
@@ -30,16 +30,13 @@
 	let editing = $state(false);
 	let busy = $state(false);
 	let actionError = $state('');
-	// Zielnummer je Studiengang fürs Umnummerieren
-	let fixTo: Record<string, number> = $state({});
 
 	function startEdit() {
-		fixTo = Object.fromEntries((exam.primussExams ?? []).map((p: any) => [p.program, p.ancode]));
 		actionError = '';
 		editing = true;
 	}
 
-	async function call(path: string, body: any, opts: { renumbered?: boolean } = {}) {
+	async function call(path: string, body: any) {
 		if (busy) return;
 		busy = true;
 		actionError = '';
@@ -54,7 +51,7 @@
 				actionError = result?.error || httpErrorMessage(res.status);
 				return;
 			}
-			onupdated?.(result[path], opts);
+			onupdated?.(result[path]);
 		} catch (e) {
 			actionError = clientErrorMessage(e);
 		} finally {
@@ -65,25 +62,6 @@
 	const add = (program: string, primussAncode: number) =>
 		call('addPrimussAncode', { program, primussAncode });
 	const remove = (program: string) => call('removePrimussAncode', { program });
-	// Renumbers the Primuss exam itself (exam, registrations, conflicts) — not the
-	// mapping. Easy to mistake for "connect another number", hence the confirmation.
-	function fix(program: string, fromAncode: number, toAncode: number) {
-		if (!Number.isInteger(toAncode) || toAncode <= 0) {
-			actionError = 'Bitte eine gültige neue Nummer eingeben.';
-			return;
-		}
-		const ok = confirm(
-			`Primuss-Prüfung ${program}/${fromAncode} in ${program}/${toAncode} umnummerieren?\n\n` +
-				`Das ändert die Primuss-Daten selbst: die Prüfung, alle Anmeldungen und Konflikte ` +
-				`heißen danach ${program}/${toAncode} — auch für jede andere Zuordnung, die ` +
-				`${program}/${fromAncode} verwendet.\n\n` +
-				`Um nur eine andere Primuss-Prüfung zuzuordnen, stattdessen „✕“ und ` +
-				`„＋ hinzufügen“ verwenden.`
-		);
-		if (!ok) return;
-		call('fixPrimussAncode', { program, fromAncode, toAncode }, { renumbered: true });
-	}
-
 	async function manualAdd() {
 		if (!addProgram || !addAncode) return;
 		await add(addProgram, Number(addAncode));
@@ -130,20 +108,8 @@
 				{#each exam.primussExams ?? [] as p}
 					<div class="flex flex-wrap items-center gap-x-2 text-sm">
 						<span class="badge badge-neutral badge-sm">{p.program}</span>
+						<span class="font-mono tabular-nums text-base-content/50">{p.ancode}</span>
 						{#if editing}
-							<input
-								type="number"
-								class="input input-bordered input-xs w-20 tabular-nums"
-								bind:value={fixTo[p.program]}
-							/>
-							<WriteButton
-								class="btn btn-ghost btn-xs"
-								disabled={busy || Number(fixTo[p.program]) === p.ancode}
-								title="Primuss-Prüfung {p.program}/{p.ancode} umnummerieren (ändert Prüfung, Anmeldungen und Konflikte)"
-								onclick={() => fix(p.program, p.ancode, Number(fixTo[p.program]))}
-							>
-								↻ Primuss-Prüfung umnummerieren
-							</WriteButton>
 							<WriteButton
 								class="btn btn-ghost btn-xs text-error"
 								disabled={busy}
@@ -152,8 +118,6 @@
 							>
 								✕
 							</WriteButton>
-						{:else}
-							<span class="font-mono tabular-nums text-base-content/50">{p.ancode}</span>
 						{/if}
 						<span>{p.module}</span>
 						<span class="text-base-content/50">· {p.mainExamer}</span>
