@@ -332,6 +332,13 @@ type ConnectedExam {
   removed, only overridden per program by adding another one.
   """
   addedPrograms: [String!]!
+
+  """
+  Only for a generated exam of a joint program that no longer belongs to a row of
+  the joint import (orphaned): the import rows it can be given back with
+  adoptJointExam, the most likely ones (same module) first. null otherwise.
+  """
+  jointOrphanCandidates: [JointExam!]
 }
 
 """A finding from connecting a ZPA exam to its Primuss registrations."""
@@ -1948,6 +1955,15 @@ type Mutation {
   Remove the (manual) link of a MUC.DAI exam and fall back to automatic detection.
   """
   removeJointLink(program: String!, primussAncode: Int!): JointExam!
+
+  """
+  Give an orphaned generated exam (ancode) its row of the joint import
+  (program + primussAncode) back. Ancode, date, constraints and manual Primuss
+  mappings of the orphan stay; module and examiners are taken from the import. An
+  exam generated for that row in the meantime is deleted; its manual Primuss
+  mappings move over. Refused if that duplicate already has a date or constraints.
+  """
+  adoptJointExam(ancode: Int!, program: String!, primussAncode: Int!): ConnectedExam!
 
   """
   Delete the imported exams of one joint program, or of all joint programs when

@@ -278,6 +278,12 @@ export type ConnectedExam = {
    * removed, only overridden per program by adding another one.
    */
   addedPrograms: Array<Scalars['String']['output']>;
+  /**
+   * Only for a generated exam of a joint program that no longer belongs to a row of
+   * the joint import (orphaned): the import rows it can be given back with
+   * adoptJointExam, the most likely ones (same module) first. null otherwise.
+   */
+  jointOrphanCandidates?: Maybe<Array<JointExam>>;
   otherPrimussExams: Array<PrimussExam>;
   primussExams: Array<PrimussExam>;
   /** Findings from connecting ZPA and Primuss data, graded by level. */
@@ -1440,6 +1446,14 @@ export type Mutation = {
   addTodoLink: Todo;
   addZpaExamToPlan: Scalars['Boolean']['output'];
   /**
+   * Give an orphaned generated exam (ancode) its row of the joint import
+   * (program + primussAncode) back. Ancode, date, constraints and manual Primuss
+   * mappings of the orphan stay; module and examiners are taken from the import. An
+   * exam generated for that row in the meantime is deleted; its manual Primuss
+   * mappings move over. Refused if that duplicate already has a date or constraints.
+   */
+  adoptJointExam: ConnectedExam;
+  /**
    * Apply the selected rows of the uploaded NTA lists to the NTA master data: ADD
    * creates an NTA, UPDATE replaces the editable fields of an existing one (as
    * updateNTA). All or nothing.
@@ -1906,6 +1920,13 @@ export type MutationAddTodoLinkArgs = {
 
 export type MutationAddZpaExamToPlanArgs = {
   ancode: Scalars['Int']['input'];
+};
+
+
+export type MutationAdoptJointExamArgs = {
+  ancode: Scalars['Int']['input'];
+  primussAncode: Scalars['Int']['input'];
+  program: Scalars['String']['input'];
 };
 
 

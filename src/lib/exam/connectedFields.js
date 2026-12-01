@@ -23,6 +23,13 @@ export const CONNECTED_EXAM_FIELDS = `
 		program
 	}
 	addedPrograms
+	jointOrphanCandidates {
+		program
+		primussAncode
+		module
+		mainExamer
+		ancode
+	}
 	warnings {
 		level
 		message

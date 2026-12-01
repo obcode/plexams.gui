@@ -29,6 +29,26 @@
 	// Only manually added mappings can be removed; ZPA ones are overridden with ＋.
 	const addedProgs = $derived(new Set<string>(exam.addedPrograms ?? []));
 
+	// Orphaned exam of a joint program: the import rows it can be given back.
+	const orphanCandidates = $derived(exam.jointOrphanCandidates ?? null);
+	let adoptKey = $state('');
+	$effect(() => {
+		if (orphanCandidates?.length && !adoptKey) {
+			const c = orphanCandidates[0];
+			adoptKey = `${c.program}/${c.primussAncode}`;
+		}
+	});
+	const adoptChoice = $derived(
+		orphanCandidates?.find((c: any) => `${c.program}/${c.primussAncode}` === adoptKey) ?? null
+	);
+	function adopt() {
+		if (!adoptChoice) return;
+		call('adoptJointExam', {
+			program: adoptChoice.program,
+			primussAncode: adoptChoice.primussAncode
+		});
+	}
+
 	let editing = $state(false);
 	let busy = $state(false);
 	let actionError = $state('');
@@ -203,6 +223,39 @@
 			</div>
 		{/if}
 	</div>
+
+	{#if orphanCandidates}
+		<!-- verwaiste Prüfung eines gemeinsamen Studiengangs wieder an ihre Import-Zeile hängen -->
+		<div class="flex flex-wrap items-center gap-2 text-sm md:col-span-2">
+			{#if orphanCandidates.length}
+				<span>Gehört zu Zeile:</span>
+				<select class="select select-bordered select-xs w-full sm:w-[30rem]" bind:value={adoptKey}>
+					{#each orphanCandidates as c}
+						<option value="{c.program}/{c.primussAncode}">
+							{c.program} Nr {c.primussAncode} — {c.module} ({c.mainExamer}){c.ancode != null &&
+							c.ancode !== exam.zpaExam.ancode
+								? ` · derzeit ${c.ancode}`
+								: ''}
+						</option>
+					{/each}
+				</select>
+				<WriteButton class="btn btn-xs" disabled={busy || !adoptChoice} onclick={adopt}>
+					Mit Import-Zeile verbinden
+				</WriteButton>
+				{#if adoptChoice?.ancode != null && adoptChoice.ancode !== exam.zpaExam.ancode}
+					<span class="text-xs text-base-content/60">
+						{adoptChoice.ancode} wird dabei gelöscht; {exam.zpaExam.ancode} behält Ancode und Termin und
+						übernimmt Modul und Prüfende aus dem Import.
+					</span>
+				{/if}
+			{:else}
+				<span class="text-base-content/60">
+					Im Import der gemeinsamen Studiengänge gibt es keine passende Zeile. Erst die Datei des
+					Studiengangs importieren.
+				</span>
+			{/if}
+		</div>
+	{/if}
 
 	{#if actionError}
 		<div class="alert alert-error py-1.5 text-sm md:col-span-2"><span>{actionError}</span></div>
