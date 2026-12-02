@@ -112,7 +112,7 @@
 	// Ansicht-Voreinstellung (sich gegenseitig ausschließend); orthogonal dazu der
 	// „nicht verbunden"-Filter (gehört zum Verbinden-Workflow).
 	/** @type {'alle' | 'fk07' | 'zero' | 'nonfk07' | 'irrelevant'} */
-	let view = $state('fk07');
+	let view = $state('alle');
 	let onlyUnconnected = $state(false);
 	let ql = $derived(q.trim().toLowerCase());
 	let searching = $derived(ql.length > 0);
