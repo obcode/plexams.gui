@@ -18,6 +18,18 @@
 	);
 
 	let groups = $derived(groupRejections(rejections, { kind, onlyToPlan, search }));
+	let planned = $derived(groups.filter((g) => g.examToPlan));
+	let notPlanned = $derived(groups.filter((g) => !g.examToPlan));
+
+	/** @typedef {ReturnType<typeof groupRejections>[number]} Group */
+
+	/** which exams are expanded, by ancode; all start collapsed */
+	/** @type {Record<number, boolean>} */
+	let open = $state({});
+	/** @param {boolean} value */
+	const setAll = (value) => {
+		for (const g of groups) open[g.ancode] = value;
+	};
 	let shown = $derived(groups.reduce((n, g) => n + g.rows.length, 0));
 </script>
 
@@ -98,97 +110,153 @@
 			</span>
 		</div>
 
-		{#each groups as g (g.ancode)}
-			<section class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
-				<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-					{#if g.examInZPA}
-						<a
-							class="link font-mono text-lg font-semibold"
-							href="/exam/examsToPlan?ancode={g.ancode}"
-							title="Prüfung unter „Prüfungen auswählen & Vorgaben“ öffnen"
-						>
-							{g.ancode}
-						</a>
-					{:else}
-						<span class="font-mono text-lg font-semibold">{g.ancode}</span>
-					{/if}
-					<h2 class="text-lg font-semibold">{g.module ?? 'Modul unbekannt'}</h2>
-					{#if g.mainExamer}
-						<span class="text-sm text-base-content/70">{g.mainExamer}</span>
-					{/if}
-					<span class="badge badge-neutral badge-sm ml-auto tabular-nums">
-						{g.rows.length} abgelehnt
-					</span>
-				</div>
-				{#if g.exam}
-					<div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/70">
-						{#if g.exam.examTypeFull}<span>{g.exam.examTypeFull}</span>{/if}
-						{#if g.exam.duration}<span>{g.exam.duration} Minuten</span>{/if}
-						{#if g.exam.isRepeaterExam}<span>Wiederholungsprüfung</span>{/if}
-						{#if g.exam.faculty}<span>{g.exam.faculty}</span>{/if}
-						{#if g.exam.groups?.length}<span>Gruppen: {g.exam.groups.join(', ')}</span>{/if}
-					</div>
-				{/if}
-				<div class="flex flex-wrap gap-1.5">
-					{#if g.examInZPA}
-						<span class="badge badge-outline badge-sm">im ZPA</span>
-					{:else if g.examExternal}
-						<span class="badge badge-info badge-sm">Prüfung einer anderen Fakultät</span>
-					{:else}
-						<span class="badge badge-warning badge-sm">nicht im ZPA</span>
-					{/if}
-					{#if g.examToPlan}
-						<span class="badge badge-success badge-sm">von uns geplant</span>
-					{:else}
-						<span class="badge badge-ghost badge-sm">nicht von uns geplant</span>
-					{/if}
-					{#if g.primussPrograms.length}
-						<span class="badge badge-ghost badge-sm">
-							in Primuss bei {g.primussPrograms.join(', ')}
-						</span>
-					{:else}
-						<span class="badge badge-ghost badge-sm">in Primuss nicht gefunden</span>
-					{/if}
-					{#if !g.module}
-						<span class="text-xs text-base-content/60">
-							Weder ZPA noch Primuss kennen einen Modulnamen zu diesem Ancode.
-						</span>
-					{:else if !g.examInZPA && !g.examExternal}
-						<span class="text-xs text-base-content/60">Modulname aus Primuss</span>
-					{/if}
-				</div>
-				<div class="overflow-x-auto">
-					<table class="table table-zebra table-sm">
-						<thead>
-							<tr>
-								<th>Name</th>
-								<th>Studiengang</th>
-								<th>Grund</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each g.rows as r}
-								<tr>
-									<td class="whitespace-nowrap">{r.name || 'nicht unter den Anmeldungen'}</td>
-									<td class="whitespace-nowrap">
-										{r.program}
-										{#if r.zpaProgram}
-											<span class="text-base-content/50">→ ZPA:</span>&nbsp;{r.zpaProgram}
-										{/if}
-									</td>
-									<td>
-										<span class="badge {KINDS.find((k) => k.id === r.kind)?.badge} badge-xs mr-1"
-										></span>
-										{r.reason}
-									</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			</section>
-		{:else}
+		{#if groups.length === 0}
 			<p class="text-sm text-base-content/60">Keine Anmeldungen passen zum Filter.</p>
-		{/each}
+		{:else}
+			<div class="flex flex-wrap gap-2">
+				<button class="btn btn-ghost btn-xs" onclick={() => setAll(true)}>alle aufklappen</button>
+				<button class="btn btn-ghost btn-xs" onclick={() => setAll(false)}>alle zuklappen</button>
+			</div>
+		{/if}
+
+		{#if planned.length}
+			<h2 class="text-xl font-semibold">
+				Von uns geplante Prüfungen
+				<span class="badge badge-success badge-sm align-middle tabular-nums">{planned.length}</span>
+			</h2>
+			<div class="flex flex-col gap-2">
+				{#each planned as g (g.ancode)}
+					{@render exam(g)}
+				{/each}
+			</div>
+		{/if}
+
+		{#if notPlanned.length}
+			<h2 class="mt-2 text-xl font-semibold text-base-content/60">
+				Nicht von uns geplante Prüfungen
+				<span class="badge badge-ghost badge-sm align-middle tabular-nums">
+					{notPlanned.length}
+				</span>
+			</h2>
+			<p class="-mt-2 text-sm text-base-content/60">
+				Prüfungen, die nicht unter „Prüfungen auswählen &amp; Vorgaben“ zum Planen ausgewählt sind
+				oder die das ZPA gar nicht kennt.
+			</p>
+			<div class="flex flex-col gap-2 opacity-70">
+				{#each notPlanned as g (g.ancode)}
+					{@render exam(g)}
+				{/each}
+			</div>
+		{/if}
 	{/if}
 </div>
+
+{#snippet exam(/** @type {Group} */ g)}
+	<details class="group rounded-lg border border-base-300 bg-base-100" bind:open={open[g.ancode]}>
+		<summary
+			class="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 hover:bg-base-200/50"
+		>
+			<svg
+				class="h-4 w-4 shrink-0 text-base-content/40 transition group-open:rotate-90"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+				stroke-width="2"
+				aria-hidden="true"
+			>
+				<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+			</svg>
+			<span class="font-mono font-semibold">{g.ancode}</span>
+			<span class="font-medium">{g.module ?? 'Modul unbekannt'}</span>
+			{#if g.mainExamer}
+				<span class="text-sm text-base-content/60">{g.mainExamer}</span>
+			{/if}
+			{#if !g.examInZPA}
+				<span class="badge {g.examExternal ? 'badge-info' : 'badge-warning'} badge-xs">
+					{g.examExternal ? 'andere Fakultät' : 'nicht im ZPA'}
+				</span>
+			{/if}
+			<span class="ml-auto flex items-center gap-1.5">
+				{#each KINDS as k}
+					{@const n = g.rows.filter((r) => r.kind === k.id).length}
+					{#if n}
+						<span class="badge {k.badge} badge-sm tabular-nums" title={k.label}>{n}</span>
+					{/if}
+				{/each}
+			</span>
+		</summary>
+		<div class="flex flex-col gap-2 border-t border-base-300 px-4 pt-2 pb-4">
+			{#if g.examInZPA}
+				<a class="link text-sm" href="/exam/examsToPlan?ancode={g.ancode}">
+					in „Prüfungen auswählen &amp; Vorgaben“ öffnen
+				</a>
+			{/if}
+			{#if g.exam}
+				<div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/70">
+					{#if g.exam.examTypeFull}<span>{g.exam.examTypeFull}</span>{/if}
+					{#if g.exam.duration}<span>{g.exam.duration} Minuten</span>{/if}
+					{#if g.exam.isRepeaterExam}<span>Wiederholungsprüfung</span>{/if}
+					{#if g.exam.faculty}<span>{g.exam.faculty}</span>{/if}
+					{#if g.exam.groups?.length}<span>Gruppen: {g.exam.groups.join(', ')}</span>{/if}
+				</div>
+			{/if}
+			<div class="flex flex-wrap gap-1.5">
+				{#if g.examInZPA}
+					<span class="badge badge-outline badge-sm">im ZPA</span>
+				{:else if g.examExternal}
+					<span class="badge badge-info badge-sm">Prüfung einer anderen Fakultät</span>
+				{:else}
+					<span class="badge badge-warning badge-sm">nicht im ZPA</span>
+				{/if}
+				{#if g.examToPlan}
+					<span class="badge badge-success badge-sm">von uns geplant</span>
+				{:else}
+					<span class="badge badge-ghost badge-sm">nicht von uns geplant</span>
+				{/if}
+				{#if g.primussPrograms.length}
+					<span class="badge badge-ghost badge-sm">
+						in Primuss bei {g.primussPrograms.join(', ')}
+					</span>
+				{:else}
+					<span class="badge badge-ghost badge-sm">in Primuss nicht gefunden</span>
+				{/if}
+				{#if !g.module}
+					<span class="text-xs text-base-content/60">
+						Weder ZPA noch Primuss kennen einen Modulnamen zu diesem Ancode.
+					</span>
+				{:else if !g.examInZPA && !g.examExternal}
+					<span class="text-xs text-base-content/60">Modulname aus Primuss</span>
+				{/if}
+			</div>
+			<div class="overflow-x-auto">
+				<table class="table table-zebra table-sm">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Studiengang</th>
+							<th>Grund</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each g.rows as r}
+							<tr>
+								<td class="whitespace-nowrap">{r.name || 'nicht unter den Anmeldungen'}</td>
+								<td class="whitespace-nowrap">
+									{r.program}
+									{#if r.zpaProgram}
+										<span class="text-base-content/50">→ ZPA:</span>&nbsp;{r.zpaProgram}
+									{/if}
+								</td>
+								<td>
+									<span class="badge {KINDS.find((k) => k.id === r.kind)?.badge} badge-xs mr-1"
+									></span>
+									{r.reason}
+								</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</details>
+{/snippet}
