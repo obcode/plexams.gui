@@ -99,6 +99,12 @@ export const load: PageServerLoad = async () => {
 					}
 				}
 				studentRegsCount
+				duplicateRegs {
+					mtknr
+					name
+					keptIn
+					removedFrom
+				}
 				ntas {
 					${NTA_FIELDS}
 				}

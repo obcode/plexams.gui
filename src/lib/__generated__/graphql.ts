@@ -2892,6 +2892,8 @@ export type PlannedExam = {
   ancodes: Ancodes;
   conflicts: Array<ZpaConflict>;
   constraints?: Maybe<Constraints>;
+  /** students listed in several Sammellisten, see AssembledExam.duplicateRegs */
+  duplicateRegs?: Maybe<Array<DuplicateStudentReg>>;
   mainExamer: Teacher;
   maxDuration: Scalars['Int']['output'];
   ntas: Array<Nta>;
