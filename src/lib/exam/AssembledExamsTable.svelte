@@ -1,4 +1,5 @@
 <script>
+	import { duplicateRegs } from '#lib/exam/duplicateRegs.js';
 	import { goto } from '$app/navigation';
 	import { mkStarttime } from '#lib/jshelper/misc.js';
 	let { exams } = $props();
@@ -231,7 +232,10 @@
 									{#if listed(exam) > regs(exam)}
 										<span
 											class="badge badge-warning badge-sm tabular-nums"
-											title="Diese Studierenden stehen in zwei Sammellisten für diese Prüfung und zählen nur einmal."
+											title={'In mehreren Sammellisten angemeldet, zählt nur einmal:\n' +
+												duplicateRegs(exam.primussExams)
+													.map((d) => `${d.name} (${d.programs.join(', ')})`)
+													.join('\n')}
 										>
 											{listed(exam) - regs(exam)} doppelt
 										</span>

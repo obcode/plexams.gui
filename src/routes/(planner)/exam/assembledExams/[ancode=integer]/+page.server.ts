@@ -27,6 +27,7 @@ export const load: PageServerLoad = async ({ params }) => {
 						ancode
 					}
 				}
+				studentRegsCount
 				primussExams {
 					exam {
 						ancode

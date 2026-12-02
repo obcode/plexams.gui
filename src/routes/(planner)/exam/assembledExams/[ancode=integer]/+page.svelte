@@ -4,6 +4,7 @@
 	import { refreshAll } from '$app/navigation';
 	import { checkStudentRegs } from '#lib/studentRegs/store.js';
 	import LinkedTodos from '#lib/todo/LinkedTodos.svelte';
+	import { duplicateRegs } from '#lib/exam/duplicateRegs.js';
 
 	let { data } = $props();
 
@@ -67,7 +68,9 @@
 			mtknr: s.mtknr
 		});
 	}
-	let studentCount = $derived(
+	let duplicates = $derived(exam ? duplicateRegs(exam.primussExams) : []);
+	// listed in the Sammellisten, summed over the programs
+	let listedCount = $derived(
 		exam
 			? exam.primussExams.reduce(
 					(/** @type {number} */ sum, /** @type {any} */ pe) => sum + pe.studentRegs.length,
@@ -75,6 +78,8 @@
 				)
 			: 0
 	);
+	// each student once (backend studentRegsCount); older caches lack it
+	let studentCount = $derived(exam?.studentRegsCount ?? listedCount);
 	let c = $derived(exam?.constraints);
 
 	const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -193,6 +198,24 @@
 						{/each}
 					</div>
 				{/each}
+			</div>
+		{/if}
+
+		{#if duplicates.length}
+			<div class="rounded-lg border border-warning/50 bg-warning/10 p-3 text-sm">
+				<div class="font-medium">
+					{duplicates.length}
+					{duplicates.length === 1 ? 'Person steht' : 'Personen stehen'} in mehreren Sammellisten
+				</div>
+				<p class="text-base-content/70">
+					Sie sind für diese Prüfung mehrfach angemeldet, zählen aber nur einmal ({listedCount} Einträge
+					in den Sammellisten, {studentCount} Studierende). Ins ZPA geht jede Person nur einmal.
+				</p>
+				<ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+					{#each duplicates as d (d.mtknr)}
+						<li>{d.name} <span class="text-base-content/60">({d.programs.join(', ')})</span></li>
+					{/each}
+				</ul>
 			</div>
 		{/if}
 
