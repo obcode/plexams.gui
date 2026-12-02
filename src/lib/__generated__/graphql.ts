@@ -275,9 +275,15 @@ export type ConnectedExam = {
   /**
    * Programs whose Primuss mapping was added by hand (addPrimussAncode) and can be
    * removed with removePrimussAncode. All other mappings come from ZPA; they cannot be
-   * removed, only overridden per program by adding another one.
+   * removed, only overridden per program by adding another one or switched off with
+   * disconnectPrimussAncode.
    */
   addedPrograms: Array<Scalars['String']['output']>;
+  /**
+   * Programs whose mapping was switched off by hand (disconnectPrimussAncode); they
+   * are not in primussExams. removePrimussAncode restores the ZPA mapping.
+   */
+  disconnectedPrograms: Array<Scalars['String']['output']>;
   /**
    * Only for a generated exam of a joint program that no longer belongs to a row of
    * the joint import (orphaned): the import rows it can be given back with
@@ -1516,6 +1522,12 @@ export type Mutation = {
   deleteTodo: Scalars['Boolean']['output'];
   /** Remove the ZPA link from a pre-exam. */
   disconnectPreplanExam: PreplanExam;
+  /**
+   * Switch off the Primuss mapping of a program for an exam, also one that comes from
+   * ZPA (e.g. ZPA links the Primuss exam to the wrong exam). Undone by
+   * removePrimussAncode. Returns the (live computed) connected exam.
+   */
+  disconnectPrimussAncode: ConnectedExam;
   exahm: Scalars['Boolean']['output'];
   /**
    * fixExamRoomsPhase freezes the phase-A EXaHM/SEB placement (sets PhaseFixed, distinct
@@ -1604,6 +1616,7 @@ export type Mutation = {
   removePrePlannedRoom: Scalars['Boolean']['output'];
   /**
    * Remove a (manually added) Primuss ancode mapping of a program from a ZPA exam.
+   * A ZPA mapping it overrode or switched off applies again.
    * Returns the (live computed) connected exam.
    */
   removePrimussAncode: ConnectedExam;
@@ -2031,6 +2044,12 @@ export type MutationDeleteTodoArgs = {
 
 export type MutationDisconnectPreplanExamArgs = {
   id: Scalars['Int']['input'];
+};
+
+
+export type MutationDisconnectPrimussAncodeArgs = {
+  program: Scalars['String']['input'];
+  zpaAncode: Scalars['Int']['input'];
 };
 
 

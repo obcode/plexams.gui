@@ -23,6 +23,7 @@ export const CONNECTED_EXAM_FIELDS = `
 		program
 	}
 	addedPrograms
+	disconnectedPrograms
 	jointOrphanCandidates {
 		program
 		primussAncode

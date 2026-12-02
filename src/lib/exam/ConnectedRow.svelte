@@ -26,8 +26,11 @@
 	const warns = $derived(warningsOf(exam, 'warning'));
 	const infos = $derived(warningsOf(exam, 'info'));
 	const connectedProgs = $derived(new Set((exam.primussExams ?? []).map((p: any) => p.program)));
-	// Only manually added mappings can be removed; ZPA ones are overridden with ＋.
+	// Manually added mappings are removed (✕); ZPA ones are switched off ("trennen"),
+	// as the next ZPA import would bring them back. A switched-off program can be
+	// restored, which deletes the manual override.
 	const addedProgs = $derived(new Set<string>(exam.addedPrograms ?? []));
+	const disconnectedProgs: string[] = $derived(exam.disconnectedPrograms ?? []);
 
 	// Orphaned exam of a joint program: the import rows it can be given back.
 	const orphanCandidates = $derived(exam.jointOrphanCandidates ?? null);
@@ -84,6 +87,7 @@
 	const add = (program: string, primussAncode: number) =>
 		call('addPrimussAncode', { program, primussAncode });
 	const remove = (program: string) => call('removePrimussAncode', { program });
+	const disconnect = (program: string) => call('disconnectPrimussAncode', { program });
 	async function manualAdd() {
 		if (!addProgram || !addAncode) return;
 		await add(addProgram, Number(addAncode));
@@ -142,9 +146,17 @@
 									✕
 								</WriteButton>
 							{:else}
+								<WriteButton
+									class="btn btn-ghost btn-xs text-error"
+									disabled={busy}
+									title="Zuordnung {p.program}/{p.ancode} trennen. Sie kommt aus dem ZPA und wird deshalb nicht gelöscht, sondern hier abgeschaltet — auch nach dem nächsten ZPA-Import. Mit „↺ wiederherstellen“ rückgängig zu machen."
+									onclick={() => disconnect(p.program)}
+								>
+									✕
+								</WriteButton>
 								<span
 									class="badge badge-ghost badge-xs"
-									title="Diese Zuordnung kommt aus dem ZPA und lässt sich nicht entfernen. Mit „＋ hinzufügen“ eine andere {p.program}-Prüfung zuordnen — die ersetzt sie."
+									title="Diese Zuordnung kommt aus dem ZPA. ✕ trennt sie; mit „＋ hinzufügen“ eine andere {p.program}-Prüfung zuordnen — die ersetzt sie."
 								>
 									aus ZPA
 								</span>
@@ -155,6 +167,26 @@
 					</div>
 				{:else}
 					<div class="text-sm font-medium text-error">— keine Primuss-Prüfung zugeordnet</div>
+				{/each}
+				{#each disconnectedProgs as program}
+					<div class="flex flex-wrap items-center gap-x-2 text-sm text-base-content/50">
+						<span class="badge badge-ghost badge-sm">{program}</span>
+						<span
+							title="Die Zuordnung aus dem ZPA ist für {program} abgeschaltet; Anmeldungen aus {program} zählen nicht für diese Prüfung."
+						>
+							getrennt
+						</span>
+						{#if editing}
+							<WriteButton
+								class="btn btn-ghost btn-xs"
+								disabled={busy}
+								title="Die Zuordnung aus dem ZPA für {program} wieder einschalten"
+								onclick={() => remove(program)}
+							>
+								↺ wiederherstellen
+							</WriteButton>
+						{/if}
+					</div>
 				{/each}
 			</div>
 
