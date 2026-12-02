@@ -36,6 +36,17 @@ export const load: PageServerLoad = async () => {
 				shortname
 				fk
 			}
+			connectedExams {
+				zpaExam {
+					ancode
+					module
+					mainExamer
+					primussAncodes {
+						program
+						ancode
+					}
+				}
+			}
 		}
 	`;
 
@@ -57,6 +68,19 @@ export const load: PageServerLoad = async () => {
 			zpaByAncode[z.ancode] = { ancode: z.ancode, module: z.module, mainExamer: z.mainExamer };
 		for (const p of z.primussAncodes ?? [])
 			zpaAncodeByPrimuss[`${p.program}/${p.ancode}`] = z.ancode;
+	}
+
+	// External exams (other faculties, joint programs) are not in zpaExams; they come
+	// from connectedExams, whose ZPA part is skipped here (already covered above).
+	// Their mappings (incl. ones added by hand) feed the same badge and the preview.
+	const externalByAncode: Record<number, { ancode: number; module: string; mainExamer: string }> =
+		{};
+	for (const ce of data.connectedExams ?? []) {
+		const z = ce?.zpaExam;
+		if (z?.ancode == null || zpaByAncode[z.ancode]) continue;
+		externalByAncode[z.ancode] = { ancode: z.ancode, module: z.module, mainExamer: z.mainExamer };
+		for (const p of z.primussAncodes ?? [])
+			if (p.ancode > 0) zpaAncodeByPrimuss[`${p.program}/${p.ancode}`] = z.ancode;
 	}
 
 	// FK07-Prüfende: alle Personen (Teacher) mit fk === „FK07". Die Namensformate
@@ -124,7 +148,8 @@ export const load: PageServerLoad = async () => {
 			return {
 				...x,
 				fk07: primussIsFK07(x.mainExamer),
-				zpaAncode: za != null && za !== x.ancode ? za : null
+				zpaAncode: za != null && za !== x.ancode ? za : null,
+				zpaAncodeExternal: za != null && externalByAncode[za] != null
 			};
 		})
 	}));
@@ -132,6 +157,7 @@ export const load: PageServerLoad = async () => {
 	return {
 		primussExams,
 		catByProgram,
-		zpaByAncode
+		zpaByAncode,
+		externalByAncode
 	};
 };

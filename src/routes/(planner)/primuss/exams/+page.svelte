@@ -210,7 +210,7 @@
 	let connectPreview = $derived.by(() => {
 		if (connectTarget === '') return null;
 		const a = Number(connectTarget);
-		return data.zpaByAncode?.[a] ?? otherExams[a] ?? null;
+		return data.zpaByAncode?.[a] ?? data.externalByAncode?.[a] ?? otherExams[a] ?? null;
 	});
 	let connectIsExternal = $derived(
 		connectPreview != null && data.zpaByAncode?.[connectPreview.ancode] == null
@@ -219,7 +219,8 @@
 	$effect(() => {
 		if (connectTarget === '') return;
 		const a = Number(connectTarget);
-		if (!Number.isInteger(a) || a <= 0 || data.zpaByAncode?.[a] || a in otherExams) return;
+		if (!Number.isInteger(a) || a <= 0) return;
+		if (data.zpaByAncode?.[a] || data.externalByAncode?.[a] || a in otherExams) return;
 		connectLookupBusy = true;
 		const timer = setTimeout(async () => {
 			try {
@@ -573,9 +574,12 @@
 									{#if exam.zpaAncode != null}
 										<span
 											class="badge badge-outline badge-sm tabular-nums"
-											title="ZPA-Ancode weicht vom Primuss-Ancode ab"
+											title={exam.zpaAncodeExternal
+												? 'verbunden mit einer externen Prüfung (andere Fakultät / gemeinsamer Studiengang)'
+												: 'ZPA-Ancode weicht vom Primuss-Ancode ab'}
 										>
-											ZPA {exam.zpaAncode}
+											{exam.zpaAncodeExternal ? 'extern' : 'ZPA'}
+											{exam.zpaAncode}
 										</span>
 									{/if}
 								</div>
