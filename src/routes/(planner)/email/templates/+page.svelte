@@ -7,6 +7,7 @@
 -->
 <script>
 	import EmailTemplateEditor from '#lib/email/EmailTemplateEditor.svelte';
+	import { groupTemplates } from '#lib/email/templateGroups.js';
 
 	let { data } = $props();
 
@@ -30,6 +31,7 @@
 				})
 			: templates
 	);
+	let grouped = $derived(groupTemplates(filtered));
 
 	/** @param {any} updated  Rückgabe von setEmailTemplate bzw. reset-Ersatzobjekt */
 	function onsaved(updated) {
@@ -68,31 +70,46 @@
 		<p class="max-w-3xl text-sm text-base-content/60">
 			Jede E-Mail wird aus einer Markdown-Vorlage erzeugt. Hier lassen sich die Texte anpassen;
 			Platzhalter in doppelten geschweiften Klammern <span class="font-mono">{'{{ … }}'}</span>
-			werden beim Versand durch echte Werte ersetzt. Die Vorschau im Editor nutzt Beispieldaten.
+			werden beim Versand durch echte Werte ersetzt. Die Vorschau im Editor nutzt Beispieldaten. Die Vorlagen
+			stehen in der Reihenfolge des Ablaufs, wie auf „E-Mails versenden“; jede Karte sagt, bei welchem
+			Versand die Vorlage benutzt wird.
 		</p>
 
-		{#if filtered.length === 0}
+		{#if grouped.length === 0}
 			<div class="text-sm text-base-content/50">Keine Vorlage passt zur Suche.</div>
 		{:else}
-			<div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-				{#each filtered as t (t.name)}
-					<button
-						type="button"
-						class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4 text-left transition-colors hover:border-primary/50 hover:bg-base-200/40"
-						onclick={() => (selectedName = t.name)}
-					>
-						<div class="flex items-start gap-2">
-							<span class="flex-1 font-medium">{t.description || t.name}</span>
-							{#if t.isDefault}
-								<span class="badge badge-ghost badge-sm shrink-0">Standard</span>
-							{:else}
-								<span class="badge badge-warning badge-sm shrink-0">angepasst</span>
-							{/if}
-						</div>
-						<span class="font-mono text-xs text-base-content/50">{t.name}</span>
-					</button>
-				{/each}
-			</div>
+			{#each grouped as { group, templates: items } (group.id)}
+				<section class="flex flex-col gap-3">
+					<div class="flex flex-col gap-1">
+						<h2 class="text-lg font-semibold text-base-content/80">{group.title}</h2>
+						{#if group.note}
+							<p class="text-sm text-base-content/60">{group.note}</p>
+						{/if}
+					</div>
+					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+						{#each items as t (t.name)}
+							<button
+								type="button"
+								class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4 text-left transition-colors hover:border-primary/50 hover:bg-base-200/40"
+								onclick={() => (selectedName = t.name)}
+							>
+								<div class="flex items-start gap-2">
+									<span class="flex-1 font-medium">{t.description || t.name}</span>
+									{#if t.isDefault}
+										<span class="badge badge-ghost badge-sm shrink-0">Standard</span>
+									{:else}
+										<span class="badge badge-warning badge-sm shrink-0">angepasst</span>
+									{/if}
+								</div>
+								{#if t.usedBy}
+									<span class="text-xs text-base-content/70">📤 {t.usedBy}</span>
+								{/if}
+								<span class="font-mono text-xs text-base-content/50">{t.name}</span>
+							</button>
+						{/each}
+					</div>
+				</section>
+			{/each}
 		{/if}
 	</div>
 {/if}
