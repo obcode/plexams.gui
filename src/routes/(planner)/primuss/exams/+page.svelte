@@ -514,6 +514,9 @@
 		<code>Teacher.fk</code>). Der Abgleich läuft über Nachname + erste Initiale, da die Namen in der
 		Personenliste („Nachname, Vorname") und in Primuss („Nachname V.") unterschiedlich geschrieben
 		werden — bei ungewöhnlichen Schreibweisen daher ohne Gewähr.
+		<span class="badge badge-outline badge-info badge-xs align-middle">🎓 FK07?</span> heißt: Der Name
+		passt nicht eindeutig, weil es ihn auch in einer anderen Fakultät gibt (oder bei FK07 nur mit anderem
+		Vornamen). Diese Prüfungen zählen in den Filtern vorsichtshalber als FK07.
 	</p>
 
 	<div class="overflow-x-auto rounded-lg border border-base-300">
@@ -589,7 +592,14 @@
 						<td>{exam.module}</td>
 						<td>
 							{exam.mainExamer}
-							{#if exam.fk07}
+							{#if exam.fk07Uncertain}
+								<span
+									class="badge badge-outline badge-info badge-xs"
+									title="vielleicht Fakultät 07: in der Personenliste gibt es diesen Nachnamen auch in einer anderen Fakultät oder bei FK07 nur mit anderem Vornamen — bitte selbst prüfen"
+								>
+									🎓 FK07?
+								</span>
+							{:else if exam.fk07}
 								<span
 									class="badge badge-info badge-xs"
 									title="Prüfende:r der Fakultät 07 (Quelle: Teacher.fk) — Abgleich über Nachname + Initiale"
