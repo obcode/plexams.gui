@@ -18,3 +18,5 @@ if it shows no diff for these fields, delete this note.
 - 2026-12-02: `Query.zpaRegRejections`, `ZPARegRejection` and `ZPARegRejectionKind` added by
   hand from `plexams.go/graph/zpa.graphqls` (commit 01f3a45); the local backend was an
   older build. Real types this time, copied verbatim from the backend schema.
+- 2026-12-02: `AssembledExam.duplicateRegs` and `DuplicateStudentReg` copied by hand from
+  `plexams.go/graph/exam.graphqls` (commit 9254829).

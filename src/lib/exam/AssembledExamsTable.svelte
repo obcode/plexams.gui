@@ -1,5 +1,4 @@
 <script>
-	import { duplicateRegs } from '#lib/exam/duplicateRegs.js';
 	import { goto } from '$app/navigation';
 	import { mkStarttime } from '#lib/jshelper/misc.js';
 	let { exams } = $props();
@@ -54,23 +53,16 @@
 		goto(`/exam/assembledExams/${ancode}`);
 	}
 
-	/** Registrations as the Primuss lists deliver them, summed over the programs. */
-	/** @param {any} exam */
-	function listed(exam) {
-		let sum = 0;
-		for (const reg of exam.primussExams) {
-			sum += reg.studentRegs.length;
-		}
-		return sum;
-	}
-
 	/**
-	 * Students of the exam, each once: a student in two Sammellisten (e.g. WD and
-	 * WT) is listed twice; the backend counts them once (studentRegsCount).
+	 * Students of the exam, each once (backend studentRegsCount); summed over the
+	 * Primuss lists only for caches without it.
 	 * @param {any} exam
 	 */
 	function regs(exam) {
-		return exam.studentRegsCount ?? listed(exam);
+		if (exam.studentRegsCount != null) return exam.studentRegsCount;
+		let sum = 0;
+		for (const reg of exam.primussExams) sum += reg.studentRegs.length;
+		return sum;
 	}
 
 	/** Zeilen-Hintergrund je nach Status (Theme-Tokens, keine festen Farben). */
@@ -229,15 +221,18 @@
 									<span class="badge badge-error badge-sm tabular-nums">0</span>
 								{:else}
 									<span class="badge badge-success badge-sm tabular-nums">∑ {regs(exam)}</span>
-									{#if listed(exam) > regs(exam)}
+									{#if exam.duplicateRegs?.length}
 										<span
 											class="badge badge-warning badge-sm tabular-nums"
 											title={'In mehreren Sammellisten angemeldet, zählt nur einmal:\n' +
-												duplicateRegs(exam.primussExams)
-													.map((d) => `${d.name} (${d.programs.join(', ')})`)
+												exam.duplicateRegs
+													.map(
+														(/** @type {any} */ d) =>
+															`${d.name}: bei ${d.keptIn}, entfernt aus ${d.removedFrom.join(', ')}`
+													)
 													.join('\n')}
 										>
-											{listed(exam) - regs(exam)} doppelt
+											{exam.duplicateRegs.length} doppelt
 										</span>
 									{/if}
 								{/if}

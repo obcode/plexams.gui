@@ -4,7 +4,6 @@
 	import { refreshAll } from '$app/navigation';
 	import { checkStudentRegs } from '#lib/studentRegs/store.js';
 	import LinkedTodos from '#lib/todo/LinkedTodos.svelte';
-	import { duplicateRegs } from '#lib/exam/duplicateRegs.js';
 
 	let { data } = $props();
 
@@ -68,8 +67,9 @@
 			mtknr: s.mtknr
 		});
 	}
-	let duplicates = $derived(exam ? duplicateRegs(exam.primussExams) : []);
-	// listed in the Sammellisten, summed over the programs
+	/** @type {{ mtknr: string, name: string, keptIn: string, removedFrom: string[] }[]} */
+	let duplicates = $derived(exam?.duplicateRegs ?? []);
+	// summed over the Primuss lists, for caches without studentRegsCount
 	let listedCount = $derived(
 		exam
 			? exam.primussExams.reduce(
@@ -208,12 +208,18 @@
 					{duplicates.length === 1 ? 'Person steht' : 'Personen stehen'} in mehreren Sammellisten
 				</div>
 				<p class="text-base-content/70">
-					Sie sind für diese Prüfung mehrfach angemeldet, zählen aber nur einmal ({listedCount} Einträge
-					in den Sammellisten, {studentCount} Studierende). Ins ZPA geht jede Person nur einmal.
+					Sie zählen für diese Prüfung nur einmal und stehen unten nur in der Liste des
+					Studiengangs, in dem sie eingeschrieben sind (sonst in der ersten). Ins ZPA gehen sie
+					ebenfalls nur einmal.
 				</p>
-				<ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+				<ul class="mt-1 flex flex-col gap-0.5">
 					{#each duplicates as d (d.mtknr)}
-						<li>{d.name} <span class="text-base-content/60">({d.programs.join(', ')})</span></li>
+						<li>
+							{d.name}
+							<span class="text-base-content/60">
+								— steht bei {d.keptIn}, entfernt aus {d.removedFrom.join(', ')}
+							</span>
+						</li>
 					{/each}
 				</ul>
 			</div>

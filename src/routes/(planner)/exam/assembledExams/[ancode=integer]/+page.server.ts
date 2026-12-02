@@ -28,6 +28,12 @@ export const load: PageServerLoad = async ({ params }) => {
 					}
 				}
 				studentRegsCount
+				duplicateRegs {
+					mtknr
+					name
+					keptIn
+					removedFrom
+				}
 				primussExams {
 					exam {
 						ancode

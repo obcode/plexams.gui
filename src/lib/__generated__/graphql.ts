@@ -154,6 +154,12 @@ export type AssembledExam = {
   ancodes: Ancodes;
   conflicts: Array<ZpaConflict>;
   constraints?: Maybe<Constraints>;
+  /**
+   * Students listed in more than one Sammelliste for this exam. They stay only in
+   * the list of the program they are enrolled in (or the first one) and are taken
+   * out of the others. Null for exams assembled before this was introduced.
+   */
+  duplicateRegs?: Maybe<Array<DuplicateStudentReg>>;
   mainExamer: Teacher;
   maxDuration: Scalars['Int']['output'];
   ntas: Array<Nta>;
@@ -425,6 +431,17 @@ export type DryRunTestMailStatus = {
   overridden: Scalars['Boolean']['output'];
   /** The active session override, or null when none is set (the configured default is used). */
   override?: Maybe<Scalars['String']['output']>;
+};
+
+/** A student listed in several Sammellisten for the same exam. */
+export type DuplicateStudentReg = {
+  __typename?: 'DuplicateStudentReg';
+  /** the program (Sammelliste) the registration stays in */
+  keptIn: Scalars['String']['output'];
+  mtknr: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** the programs (Sammellisten) it was taken out of */
+  removedFrom: Array<Scalars['String']['output']>;
 };
 
 /**
