@@ -53,13 +53,23 @@
 		goto(`/exam/assembledExams/${ancode}`);
 	}
 
+	/** Registrations as the Primuss lists deliver them, summed over the programs. */
 	/** @param {any} exam */
-	function regs(exam) {
+	function listed(exam) {
 		let sum = 0;
 		for (const reg of exam.primussExams) {
 			sum += reg.studentRegs.length;
 		}
 		return sum;
+	}
+
+	/**
+	 * Students of the exam, each once: a student in two Sammellisten (e.g. WD and
+	 * WT) is listed twice; the backend counts them once (studentRegsCount).
+	 * @param {any} exam
+	 */
+	function regs(exam) {
+		return exam.studentRegsCount ?? listed(exam);
 	}
 
 	/** Zeilen-Hintergrund je nach Status (Theme-Tokens, keine festen Farben). */
@@ -218,6 +228,14 @@
 									<span class="badge badge-error badge-sm tabular-nums">0</span>
 								{:else}
 									<span class="badge badge-success badge-sm tabular-nums">∑ {regs(exam)}</span>
+									{#if listed(exam) > regs(exam)}
+										<span
+											class="badge badge-warning badge-sm tabular-nums"
+											title="Diese Studierenden stehen in zwei Sammellisten für diese Prüfung und zählen nur einmal."
+										>
+											{listed(exam) - regs(exam)} doppelt
+										</span>
+									{/if}
 								{/if}
 								{#each exam.primussExams as primussExam}
 									{#if primussExam.studentRegs.length > 0}
