@@ -50,7 +50,7 @@ prüft, dass jedes Ziel als Route existiert.
 |                  | Prüfende mit zu planenden Prüfungen | `exam/examersToPlan/`            | `exam/`                       | `api/exam/`                                    |
 |                  | Zusätzliche Prüfungen               | `zpa/additionalExams/`           | `zpa/`, `exam/`               | `api/exam/`                                    |
 |                  | Prüfungen gemeinsamer Studiengänge  | `primuss/joint/`                 | `exam/`                       | `api/exam/`                                    |
-|                  | Prüfungslisten aus Primuss          | `primuss/exams/`                 | `studentRegs/`                | `api/primuss/`                                 |
+|                  | Prüfungslisten aus Primuss          | `primuss/exams/`                 | `studentRegs/`                | `api/primuss/`, `api/exam/`                    |
 |                  | Zuordnung ZPA ↔ Primuss             | `exam/connected/`                | `exam/`                       | `api/exam/`, `api/primuss/`                    |
 |                  | Aufbereitete Prüfungen              | `exam/assembledExams/`           | `assembledExams/`, `exam/`    | `api/exam/`                                    |
 | **Termine**      | Prüfungen anderer FKs               | `exam/external/`                 | `exam/`                       | `api/exam/`                                    |
@@ -94,7 +94,7 @@ Endpunkte in den passenden Ordner legen — flach unter `api/` **nichts** mehr.
 
 | Ordner              | Endpunkte | Inhalt                                                                                                                                             |
 | ------------------- | --------: | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api/exam/`         |        20 | Prüfungs-Constraints/Dauer, aufbereitete Prüfungen (Generieren/Reset), MUC.DAI-Verknüpfung, externe Termine                                        |
+| `api/exam/`         |        25 | Prüfungs-Constraints/Dauer, aufbereitete Prüfungen (Generieren/Reset), MUC.DAI-Verknüpfung, externe Termine                                        |
 | `api/room/`         |        19 | Räume (CRUD), Raum-Anforderungen, Slot-Blockaden, Anny, Raumphasen-Fixierung                                                                       |
 | `api/preplan/`      |        14 | SEB/EXaHM-Vorplanung (Anlegen, Ancode-Verknüpfung, Constraints, Generierung, Buchungsvorschlag)                                                    |
 | `api/semester/`     |        10 | Semester wechseln & anlegen, Read-only-Schutz, Config, Planer (setzen/zurücksetzen), Generierungs-Config                                           |

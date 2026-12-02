@@ -203,9 +203,40 @@
 		connectExam = null;
 		connectError = '';
 	}
-	let connectPreview = $derived(
-		connectTarget !== '' ? (data.zpaByAncode?.[Number(connectTarget)] ?? null) : null
+	// Preview of the target exam: ZPA exams from the page load; any other ancode (an
+	// external exam, e.g. 9xxxx) is looked up on demand, because zpaExams is ZPA-only.
+	/** @type {Record<number, { ancode: number, module: string, mainExamer: string } | null>} */
+	let otherExams = $state({});
+	let connectPreview = $derived.by(() => {
+		if (connectTarget === '') return null;
+		const a = Number(connectTarget);
+		return data.zpaByAncode?.[a] ?? otherExams[a] ?? null;
+	});
+	let connectIsExternal = $derived(
+		connectPreview != null && data.zpaByAncode?.[connectPreview.ancode] == null
 	);
+	let connectLookupBusy = $state(false);
+	$effect(() => {
+		if (connectTarget === '') return;
+		const a = Number(connectTarget);
+		if (!Number.isInteger(a) || a <= 0 || data.zpaByAncode?.[a] || a in otherExams) return;
+		connectLookupBusy = true;
+		const timer = setTimeout(async () => {
+			try {
+				const res = await fetch(`/api/exam/examByAncode?ancode=${a}`);
+				const result = await res.json().catch(() => ({}));
+				if (res.ok && !result?.error) otherExams[a] = result?.zpaExam ?? null;
+			} catch {
+				// no preview; the button stays disabled
+			} finally {
+				connectLookupBusy = false;
+			}
+		}, 250);
+		return () => {
+			clearTimeout(timer);
+			connectLookupBusy = false;
+		};
+	});
 
 	async function doConnect() {
 		if (connectBusy || !connectExam || connectTarget === '') return;
@@ -577,7 +608,7 @@
 								<div class="flex flex-wrap items-center gap-2 py-1">
 									<span class="text-sm">
 										Primuss <span class="font-mono tabular-nums">{exam.program}/{exam.ancode}</span>
-										verbinden mit ZPA-Ancode:
+										verbinden mit Ancode (ZPA oder extern):
 									</span>
 									<input
 										type="number"
@@ -588,10 +619,15 @@
 										<span class="text-sm">
 											<span class="font-bold text-success">✓</span>
 											{connectPreview.module} · {connectPreview.mainExamer}
+											{#if connectIsExternal}
+												<span class="badge badge-ghost badge-xs">extern</span>
+											{/if}
 										</span>
+									{:else if connectLookupBusy}
+										<span class="loading loading-spinner loading-xs"></span>
 									{:else}
 										<span class="text-sm font-medium text-warning">
-											keine ZPA-Prüfung mit Ancode {connectTarget}
+											keine Prüfung mit Ancode {connectTarget}
 										</span>
 									{/if}
 									<WriteButton
