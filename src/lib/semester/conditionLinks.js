@@ -21,7 +21,6 @@ const PAGE_LINK = {
 	zpaPrimussConnected: '/exam/connected',
 	constraintsEntered: '/exam/examsToPlan',
 	assembledExams: '/exam/assembledExams',
-	studentRegs: '/exam/assembledExams',
 	studentRegsUploaded: '/zpa/publish',
 	examPlanningInfoSent: '/email#examPlanningInfo',
 	// Phase 1

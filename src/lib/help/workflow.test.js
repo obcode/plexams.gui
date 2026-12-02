@@ -22,7 +22,6 @@ const BACKEND_STEPS = [
 	'constraintsEntered',
 	'examPlanningInfoSent',
 	'assembledExams',
-	'studentRegs',
 	'studentRegsUploaded',
 	'primussDataAllSent',
 	'ntaRoomAloneSent',

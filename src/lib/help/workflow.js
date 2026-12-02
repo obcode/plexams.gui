@@ -103,13 +103,9 @@ export const STEP_HELP = {
 		why: 'Generator und Validierung halten sich an diese Vorgaben. Was hier fehlt, wird beim Planen nicht berücksichtigt.'
 	},
 	assembledExams: {
-		what: 'Auf „Aufbereitete Prüfungen" auf „Generieren" klicken.',
-		why: 'Plexams führt dabei je Prüfung alles zusammen: ZPA-Daten, Primuss-Anmeldungen, Nachteilsausgleiche und Vorgaben. Mit diesen aufbereiteten Prüfungen arbeiten Terminplanung, Raumplanung und Aufsichten.',
+		what: 'Auf „Aufbereitete Prüfungen" auf „Generieren" klicken. Das erzeugt in einem Schritt die aufbereiteten Prüfungen und die Anmeldungen je Studierender:m.',
+		why: 'Plexams führt dabei je Prüfung alles zusammen: ZPA-Daten, Primuss-Anmeldungen, Nachteilsausgleiche und Vorgaben. Mit diesen aufbereiteten Prüfungen arbeiten Terminplanung, Raumplanung und Aufsichten. Die Anmeldungen je Studierender:m sind die Grundlage der Konfliktprüfung.',
 		note: 'Nach jeder Änderung an Anmeldungen, Nachteilsausgleichen oder Vorgaben neu generieren. Ein Hinweis oben auf der Seite erinnert daran.'
-	},
-	studentRegs: {
-		what: 'Nichts Eigenes: „Generieren" auf „Aufbereitete Prüfungen" erzeugt die Anmeldungen im selben Schritt mit.',
-		why: 'Je Studierender:m entsteht eine Liste aller Anmeldungen. Sie ist die Grundlage der Konfliktprüfung.'
 	},
 	studentRegsUploaded: {
 		what: 'Auf „ZPA-Import & Veröffentlichung" die Anmeldungen ins ZPA übertragen.',
