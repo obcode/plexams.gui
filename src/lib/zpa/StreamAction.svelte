@@ -20,6 +20,9 @@
 	 * @property {boolean} [disabled] - Start-Button deaktivieren (z. B. read-only-Semester)
 	 * @property {string} [disabledTitle] - Tooltip, wenn deaktiviert
 	 * @property {(info: { field: string }) => void} [ondone] - meldet Abschluss
+	 * @property {Record<string, { href: string, label: string }>} [links] - Verweise, die
+	 *   nach dem Lauf erscheinen, wenn eine WARN-Zeile mit diesem code kam
+	 *   (z. B. ZPA_REG_REJECTIONS → abgelehnte Anmeldungen)
 	 */
 
 	/** @type {Props} */
@@ -33,8 +36,13 @@
 		actionLabel = 'Starten',
 		disabled = false,
 		disabledTitle = '',
-		ondone
+		ondone,
+		links = {}
 	} = $props();
+
+	/** coded WARN lines of the current run that have a link: { text, href, label } */
+	/** @type {{ text: string, href: string, label: string }[]} */
+	let followUps = $state([]);
 
 	let dryRun = $state(true);
 
@@ -85,6 +93,7 @@
 		current = null;
 		errorMsg = null;
 		errorTexts = [];
+		followUps = [];
 		status = 'running';
 
 		try {
@@ -123,6 +132,9 @@
 							current = null;
 						}
 						lines = [...lines, { html, text }];
+						if (line.level === 'WARN' && line.code && links[line.code]) {
+							followUps = [...followUps, { text, ...links[line.code] }];
+						}
 						if (line.level === 'ERROR') {
 							// Reporter-/error-Kanal: aussagekräftige Meldung prominent zeigen
 							// und die Operation als fehlgeschlagen markieren (kein „fertig").
@@ -224,6 +236,15 @@
 		<div class="text-[10px] text-base-content/50">
 			{dryRunHint}
 		</div>
+	{/if}
+
+	{#if followUps.length && status !== 'running'}
+		{#each followUps as f}
+			<div class="alert alert-warning flex flex-wrap items-center gap-2 py-2 text-sm">
+				<span>{f.text.replace(/:\s*$/, '.')}</span>
+				<a class="btn btn-sm" href={f.href}>{f.label} →</a>
+			</div>
+		{/each}
 	{/if}
 
 	{#if errorMsg}

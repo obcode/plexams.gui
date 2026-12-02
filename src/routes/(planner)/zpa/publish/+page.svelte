@@ -46,7 +46,7 @@
 	];
 
 	// Uploads (ins ZPA übertragen) — die Prüfungs-Uploads haben ein dryRun-Argument.
-	/** @type {{ field: string, title: string, desc: string, hasDryRun: boolean }[]} */
+	/** @type {{ field: string, title: string, desc: string, hasDryRun: boolean, links?: Record<string, { href: string, label: string }> }[]} */
 	const uploads = [
 		{
 			field: 'uploadExamsToZPA',
@@ -70,7 +70,10 @@
 			field: 'uploadStudentRegsToZPA',
 			title: 'Anmeldungen',
 			desc: 'Überträgt, wer zu welcher Prüfung angemeldet ist. Danach sehen die Studierenden ihre Prüfungen im ZPA. Kein Probelauf. Was das ZPA nicht annimmt, steht danach unter „Abgelehnte Anmeldungen“.',
-			hasDryRun: false
+			hasDryRun: false,
+			links: {
+				ZPA_REG_REJECTIONS: { href: '/zpa/rejections', label: 'Abgelehnte Anmeldungen ansehen' }
+			}
 		}
 	];
 </script>
@@ -192,6 +195,7 @@
 					title={u.title}
 					description={u.desc}
 					hasDryRun={u.hasDryRun}
+					links={u.links}
 					accent="success"
 					actionLabel="Übertragen"
 					ondone={refreshLog}
