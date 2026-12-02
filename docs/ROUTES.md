@@ -46,6 +46,7 @@ prüft, dass jedes Ziel als Route existiert.
 |                  | Anny-Buchungen                      | `rooms/annyBookings/`            | `room/`                       | `api/room/`                                    |
 |                  | SEB/EXaHM-Vorplanung                | `preplan/`                       | `exam/`, `slot/`              | `api/preplan/`                                 |
 |                  | ZPA-Import & Veröffentlichung       | `zpa/publish/`                   | `zpa/`                        | `api/zpaexams/`                                |
+|                  | Abgelehnte Anmeldungen              | `zpa/rejections/`                | `zpa/`                        | —                                              |
 |                  | Prüfungen auswählen & Vorgaben      | `exam/examsToPlan/`              | `exam/`, `zpa/`               | `api/exam/`, `api/zpaexams/`                   |
 |                  | Prüfende mit zu planenden Prüfungen | `exam/examersToPlan/`            | `exam/`                       | `api/exam/`                                    |
 |                  | Zusätzliche Prüfungen               | `zpa/additionalExams/`           | `zpa/`, `exam/`               | `api/exam/`                                    |

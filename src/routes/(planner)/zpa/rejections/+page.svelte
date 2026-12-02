@@ -1,0 +1,194 @@
+<script>
+	import PageIntro from '#lib/help/PageIntro.svelte';
+	import Term from '#lib/help/Term.svelte';
+	import { groupRejections, KINDS } from '#lib/zpa/rejections.js';
+
+	let { data } = $props();
+
+	/** @type {import('#lib/zpa/rejections.js').Rejection[]} */
+	let rejections = $derived(data.rejections);
+
+	/** 'ALL' or one of the KINDS ids */
+	let kind = $state(/** @type {string} */ ('ALL'));
+	let onlyToPlan = $state(false);
+	let search = $state('');
+
+	let counts = $derived(
+		Object.fromEntries(KINDS.map((k) => [k.id, rejections.filter((r) => r.kind === k.id).length]))
+	);
+
+	let groups = $derived(groupRejections(rejections, { kind, onlyToPlan, search }));
+	let shown = $derived(groups.reduce((n, g) => n + g.rows.length, 0));
+</script>
+
+<div class="mx-2 mt-4 flex flex-col gap-4">
+	<PageIntro title="Abgelehnte Anmeldungen" count={data.rejections.length} help="glossar-zpa">
+		Hier stehen die Anmeldungen, die das <Term id="zpa" /> beim letzten Übertragen der Anmeldungen nicht
+		angenommen hat, nach Prüfung geordnet. Alle anderen Anmeldungen sind im ZPA angekommen. Die Liste
+		ersetzt sich bei jedem neuen Übertragen auf
+		<a class="link" href="/zpa/publish">ZPA-Import &amp; Veröffentlichung</a>.
+		{#snippet howto()}
+			<ol>
+				<li>
+					<strong>Studiengang passt nicht:</strong> Primuss meldet die Anmeldung in einem anderen Studiengang,
+					als im ZPA für die Person eingetragen ist, oft nach einem Studiengangwechsel. Das ZPA nimmt
+					sie erst an, wenn beide übereinstimmen; das klärt das Prüfungsamt.
+				</li>
+				<li>
+					<strong>Prüfung im ZPA nicht bekannt:</strong> Der <Term id="ancode" /> aus Primuss steht nicht
+					in der Prüfungsliste des ZPA für dieses Semester. Prüfe unter
+					<a class="link" href="/exam/connected">Zuordnung ZPA ↔ Primuss</a>, ob die Primuss-Prüfung
+					einer ZPA-Prüfung zugeordnet werden muss, oder ob die Prüfung gar nicht über das ZPA
+					läuft.
+				</li>
+				<li>
+					Nach einer Korrektur die Anmeldungen erneut übertragen; die Liste hier wird dabei neu
+					erstellt.
+				</li>
+			</ol>
+		{/snippet}
+	</PageIntro>
+
+	{#if data.rejections.length === 0}
+		<div class="alert alert-success py-2 text-sm">
+			<span>Beim letzten Übertragen hat das ZPA alle Anmeldungen angenommen.</span>
+		</div>
+	{:else}
+		<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+			{#each KINDS as k}
+				<button
+					class="flex flex-col items-start gap-1 rounded-lg border bg-base-100 p-3 text-left transition {kind ===
+					k.id
+						? 'border-primary ring-1 ring-primary'
+						: 'border-base-300 hover:border-base-content/30'}"
+					onclick={() => (kind = kind === k.id ? 'ALL' : k.id)}
+					disabled={counts[k.id] === 0}
+				>
+					<span class="flex w-full items-center justify-between gap-2">
+						<span class="font-medium">{k.label}</span>
+						<span class="badge {counts[k.id] ? k.badge : 'badge-ghost'} badge-sm tabular-nums">
+							{counts[k.id]}
+						</span>
+					</span>
+					<span class="text-xs text-base-content/60">{k.hint}</span>
+				</button>
+			{/each}
+		</div>
+
+		<div
+			class="flex flex-wrap items-center gap-3 rounded-lg border border-base-300 bg-base-100 px-3 py-2"
+		>
+			<input
+				class="input input-sm w-full sm:w-72"
+				type="search"
+				placeholder="Ancode, Modul, Prüfer:in oder Name"
+				bind:value={search}
+			/>
+			<label class="flex cursor-pointer items-center gap-2 text-sm">
+				<input type="checkbox" class="toggle toggle-sm" bind:checked={onlyToPlan} />
+				nur von uns geplante Prüfungen
+			</label>
+			{#if kind !== 'ALL'}
+				<button class="btn btn-ghost btn-xs" onclick={() => (kind = 'ALL')}>
+					alle Gründe zeigen
+				</button>
+			{/if}
+			<span class="ml-auto text-sm text-base-content/60 tabular-nums">
+				{shown} Anmeldungen in {groups.length} Prüfungen
+			</span>
+		</div>
+
+		{#each groups as g (g.ancode)}
+			<section class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
+				<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+					{#if g.examInZPA}
+						<a
+							class="link font-mono text-lg font-semibold"
+							href="/exam/examsToPlan?ancode={g.ancode}"
+							title="Prüfung unter „Prüfungen auswählen & Vorgaben“ öffnen"
+						>
+							{g.ancode}
+						</a>
+					{:else}
+						<span class="font-mono text-lg font-semibold">{g.ancode}</span>
+					{/if}
+					<h2 class="text-lg font-semibold">{g.module ?? 'Modul unbekannt'}</h2>
+					{#if g.mainExamer}
+						<span class="text-sm text-base-content/70">{g.mainExamer}</span>
+					{/if}
+					<span class="badge badge-neutral badge-sm ml-auto tabular-nums">
+						{g.rows.length} abgelehnt
+					</span>
+				</div>
+				{#if g.exam}
+					<div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/70">
+						{#if g.exam.examTypeFull}<span>{g.exam.examTypeFull}</span>{/if}
+						{#if g.exam.duration}<span>{g.exam.duration} Minuten</span>{/if}
+						{#if g.exam.isRepeaterExam}<span>Wiederholungsprüfung</span>{/if}
+						{#if g.exam.faculty}<span>{g.exam.faculty}</span>{/if}
+						{#if g.exam.groups?.length}<span>Gruppen: {g.exam.groups.join(', ')}</span>{/if}
+					</div>
+				{/if}
+				<div class="flex flex-wrap gap-1.5">
+					{#if g.examInZPA}
+						<span class="badge badge-outline badge-sm">im ZPA</span>
+					{:else if g.examExternal}
+						<span class="badge badge-info badge-sm">Prüfung einer anderen Fakultät</span>
+					{:else}
+						<span class="badge badge-warning badge-sm">nicht im ZPA</span>
+					{/if}
+					{#if g.examToPlan}
+						<span class="badge badge-success badge-sm">von uns geplant</span>
+					{:else}
+						<span class="badge badge-ghost badge-sm">nicht von uns geplant</span>
+					{/if}
+					{#if g.primussPrograms.length}
+						<span class="badge badge-ghost badge-sm">
+							in Primuss bei {g.primussPrograms.join(', ')}
+						</span>
+					{:else}
+						<span class="badge badge-ghost badge-sm">in Primuss nicht gefunden</span>
+					{/if}
+					{#if !g.module}
+						<span class="text-xs text-base-content/60">
+							Weder ZPA noch Primuss kennen einen Modulnamen zu diesem Ancode.
+						</span>
+					{:else if !g.examInZPA && !g.examExternal}
+						<span class="text-xs text-base-content/60">Modulname aus Primuss</span>
+					{/if}
+				</div>
+				<div class="overflow-x-auto">
+					<table class="table table-zebra table-sm">
+						<thead>
+							<tr>
+								<th>Name</th>
+								<th>Studiengang</th>
+								<th>Grund</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each g.rows as r}
+								<tr>
+									<td class="whitespace-nowrap">{r.name || 'nicht unter den Anmeldungen'}</td>
+									<td class="whitespace-nowrap">
+										{r.program}
+										{#if r.zpaProgram}
+											<span class="text-base-content/50">→ ZPA:</span>&nbsp;{r.zpaProgram}
+										{/if}
+									</td>
+									<td>
+										<span class="badge {KINDS.find((k) => k.id === r.kind)?.badge} badge-xs mr-1"
+										></span>
+										{r.reason}
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</section>
+		{:else}
+			<p class="text-sm text-base-content/60">Keine Anmeldungen passen zum Filter.</p>
+		{/each}
+	{/if}
+</div>

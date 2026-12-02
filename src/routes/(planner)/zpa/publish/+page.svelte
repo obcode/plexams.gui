@@ -69,7 +69,7 @@
 		{
 			field: 'uploadStudentRegsToZPA',
 			title: 'Anmeldungen',
-			desc: 'Überträgt, wer zu welcher Prüfung angemeldet ist. Danach sehen die Studierenden ihre Prüfungen im ZPA. Kein Probelauf.',
+			desc: 'Überträgt, wer zu welcher Prüfung angemeldet ist. Danach sehen die Studierenden ihre Prüfungen im ZPA. Kein Probelauf. Was das ZPA nicht annimmt, steht danach unter „Abgelehnte Anmeldungen“.',
 			hasDryRun: false
 		}
 	];

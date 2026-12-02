@@ -294,6 +294,7 @@
 				{ href: '/preplan', label: '🖥️ SEB/EXaHM-Vorplanung' },
 				{ section: 'Prüfungen aus dem ZPA' },
 				{ href: '/zpa/publish', label: '📥 ZPA-Import & Veröffentlichung' },
+				{ href: '/zpa/rejections', label: '🚫 Abgelehnte Anmeldungen' },
 				{ href: '/exam/examsToPlan', label: '📝 Prüfungen auswählen & Vorgaben' },
 				{ href: '/exam/examersToPlan', label: '🧑‍🏫 Prüfende mit zu planenden Prüfungen' },
 				{ href: '/zpa/additionalExams', label: '➕ Zusätzliche Prüfungen' },

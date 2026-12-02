@@ -3619,6 +3619,11 @@ export type Query = {
   zpaExamsNotToPlan: Array<ZpaExam>;
   zpaExamsPlaningStatusUnknown: Array<ZpaExam>;
   zpaExamsToPlanWithConstraints: Array<ZpaExamWithConstraints>;
+  /**
+   * The registrations the ZPA refused on the last upload of the registrations,
+   * one entry per reason, with exam and student resolved.
+   */
+  zpaRegRejections: Array<ZpaRegRejection>;
 };
 
 
@@ -5128,6 +5133,46 @@ export type ZpaPrimussAncodes = {
   ancode: Scalars['Int']['output'];
   program: Scalars['String']['output'];
 };
+
+/** A registration the ZPA refused on the last upload, prepared for the planner. */
+export type ZpaRegRejection = {
+  __typename?: 'ZPARegRejection';
+  ancode: Scalars['Int']['output'];
+  /** the exam from the ZPA list, or the externally owned exam; null if Plexams has neither */
+  exam?: Maybe<ZpaExam>;
+  /** the exam is owned by another faculty or joint program */
+  examExternal: Scalars['Boolean']['output'];
+  /** the exam is in the ZPA exam list of this semester */
+  examInZPA: Scalars['Boolean']['output'];
+  /** the exam is planned by us (selected under exams to plan) */
+  examToPlan: Scalars['Boolean']['output'];
+  kind: ZpaRegRejectionKind;
+  mainExamer?: Maybe<Scalars['String']['output']>;
+  /** module name: from the ZPA, else from Primuss; null if neither knows the ancode */
+  module?: Maybe<Scalars['String']['output']>;
+  mtknr: Scalars['String']['output'];
+  /** student name; empty if the student is not among the prepared registrations */
+  name: Scalars['String']['output'];
+  /** the Primuss programs that list this ancode */
+  primussPrograms: Array<Scalars['String']['output']>;
+  /** program sent to the ZPA */
+  program: Scalars['String']['output'];
+  /** the reason in German, for display */
+  reason: Scalars['String']['output'];
+  /** the ZPA's own message, matriculation number removed */
+  zpaMessage: Scalars['String']['output'];
+  /** for PROGRAM_MISMATCH: the program the ZPA has on record */
+  zpaProgram?: Maybe<Scalars['String']['output']>;
+};
+
+export enum ZpaRegRejectionKind {
+  /** the ZPA does not know the exam (ancode) in this semester */
+  ExamUnknown = 'EXAM_UNKNOWN',
+  /** any other reason; zpaMessage carries the ZPA's text */
+  Other = 'OTHER',
+  /** the ZPA has the student enrolled in a different program than the one sent */
+  ProgramMismatch = 'PROGRAM_MISMATCH'
+}
 
 export type ZpaStudent = {
   __typename?: 'ZPAStudent';

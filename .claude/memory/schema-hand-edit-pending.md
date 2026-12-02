@@ -14,3 +14,7 @@ no types:
 **Why:** CLAUDE.md asks for a note whenever the schema copy is edited by hand.
 **How to apply:** the next time the backend is up, run `pnpm run update-schema.graphql`;
 if it shows no diff for these fields, delete this note.
+
+- 2026-12-02: `Query.zpaRegRejections`, `ZPARegRejection` and `ZPARegRejectionKind` added by
+  hand from `plexams.go/graph/zpa.graphqls` (commit 01f3a45); the local backend was an
+  older build. Real types this time, copied verbatim from the backend schema.
