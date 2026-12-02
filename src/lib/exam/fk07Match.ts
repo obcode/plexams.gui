@@ -61,8 +61,9 @@ export function fk07Matcher(teachers: TeacherFk[]): (primussName: string) => Fk0
 		if (hasInitial) {
 			const byKey = keyFks.get(`${ln}|${normName(last)[0]}`);
 			if (byKey?.has(FK07)) return byKey.size === 1 ? 'yes' : 'maybe';
-			// FK07 has this surname, but with another initial
-			return 'maybe';
+			// FK07 has this surname only with another first name: a different person
+			// ("Huber J." is not "Huber, Stephan").
+			return null;
 		}
 		// no initial ("Brockhaus"): only the surname decides
 		return bySurname.size === 1 ? 'yes' : 'maybe';

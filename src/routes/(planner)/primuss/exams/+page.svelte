@@ -513,10 +513,11 @@
 		Prüfende:r zur <strong>Fakultät 07</strong> gehört (Quelle: Personenliste des Backends,
 		<code>Teacher.fk</code>). Der Abgleich läuft über Nachname + erste Initiale, da die Namen in der
 		Personenliste („Nachname, Vorname") und in Primuss („Nachname V.") unterschiedlich geschrieben
-		werden — bei ungewöhnlichen Schreibweisen daher ohne Gewähr.
+		werden. Steht in Primuss eine Initiale, muss sie passen — bei ungewöhnlichen Schreibweisen daher
+		ohne Gewähr.
 		<span class="badge badge-outline badge-info badge-xs align-middle">🎓 FK07?</span> heißt: Der Name
-		passt nicht eindeutig, weil es ihn auch in einer anderen Fakultät gibt (oder bei FK07 nur mit anderem
-		Vornamen). Diese Prüfungen zählen in den Filtern vorsichtshalber als FK07.
+		passt nicht eindeutig, weil es Nachname + Initiale auch in einer anderen Fakultät gibt. Diese Prüfungen
+		zählen in den Filtern vorsichtshalber als FK07.
 	</p>
 
 	<div class="overflow-x-auto rounded-lg border border-base-300">
@@ -595,7 +596,7 @@
 							{#if exam.fk07Uncertain}
 								<span
 									class="badge badge-outline badge-info badge-xs"
-									title="vielleicht Fakultät 07: in der Personenliste gibt es diesen Nachnamen auch in einer anderen Fakultät oder bei FK07 nur mit anderem Vornamen — bitte selbst prüfen"
+									title="vielleicht Fakultät 07: in der Personenliste gibt es Nachname + Initiale auch in einer anderen Fakultät — bitte selbst prüfen"
 								>
 									🎓 FK07?
 								</span>

@@ -19,9 +19,9 @@ describe('fk07Matcher', () => {
 	it('meldet Namensvettern mit gleicher Initiale in anderer Fakultät als unsicher', () => {
 		expect(match('Huber J.')).toBe('maybe');
 	});
-	it('meldet FK07-Nachnamen mit anderer Initiale als unsicher', () => {
-		expect(match('Meier P.')).toBe('maybe');
-		expect(match('Brockhaus X.')).toBe('maybe');
+	it('wertet FK07-Nachnamen mit anderer Initiale nicht als FK07', () => {
+		expect(match('Brockhaus X.')).toBeNull();
+		expect(match('Meier P.')).toBeNull();
 	});
 	it('Nachname ohne Initiale: eindeutig nur ohne Namensvetter', () => {
 		expect(match('Brockhaus')).toBe('yes');
