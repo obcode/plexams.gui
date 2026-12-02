@@ -20,3 +20,4 @@ if it shows no diff for these fields, delete this note.
   older build. Real types this time, copied verbatim from the backend schema.
 - 2026-12-02: `AssembledExam.duplicateRegs` and `DuplicateStudentReg` copied by hand from
   `plexams.go/graph/exam.graphqls` (commit 9254829).
+- 2026-12-02: `EnhancedPrimussExam.withoutPrimussList` copied by hand (plexams.go a3f932e).

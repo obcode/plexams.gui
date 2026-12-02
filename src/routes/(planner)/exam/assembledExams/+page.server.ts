@@ -48,6 +48,7 @@ export const load: PageServerLoad = async () => {
 					email
 				}
 				primussExams {
+					withoutPrimussList
 					exam {
 						ancode
 						module

@@ -559,6 +559,12 @@ export type EnhancedPrimussExam = {
   exam: PrimussExam;
   ntas: Array<Nta>;
   studentRegs: Array<EnhancedStudentReg>;
+  /**
+   * True for a group Plexams built itself: students enrolled in a program the exam
+   * has no Sammelliste for (e.g. an IN student in the WD list), moved here from the
+   * list they came with. exam.ancode is then the ZPA ancode.
+   */
+  withoutPrimussList: Scalars['Boolean']['output'];
 };
 
 export type EnhancedStudentReg = {

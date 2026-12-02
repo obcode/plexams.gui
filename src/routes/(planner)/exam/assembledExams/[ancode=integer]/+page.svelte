@@ -232,9 +232,18 @@
 				<div class="overflow-hidden rounded-lg border border-base-300 bg-base-100">
 					<div class="flex items-center gap-2 border-b border-base-300 bg-base-200/50 px-3 py-2">
 						<span class="badge badge-neutral badge-sm">{pe.exam.program}</span>
-						<span class="truncate text-sm text-base-content/60" title={pe.exam.module}>
-							{pe.exam.module}
-						</span>
+						{#if pe.withoutPrimussList}
+							<span
+								class="badge badge-outline badge-sm border-dashed"
+								title="In diesem Studiengang eingeschrieben, angemeldet über die Sammelliste eines anderen Studiengangs. Plexams hat sie hierher verschoben; Primuss hat keine eigene Liste dafür."
+							>
+								ohne Primuss-Liste
+							</span>
+						{:else}
+							<span class="truncate text-sm text-base-content/60" title={pe.exam.module}>
+								{pe.exam.module}
+							</span>
+						{/if}
 						<div class="flex-1"></div>
 						{#if (pe.ntas ?? []).length}
 							<span class="badge badge-info badge-sm tabular-nums">{pe.ntas.length} NTA</span>
@@ -261,32 +270,36 @@
 											<span class="text-xs text-base-content/40">· {s.zpaStudent.email}</span>
 										{/if}
 									</span>
-									<button
-										class="btn btn-ghost btn-xs shrink-0 text-error"
-										title="Anmeldung entfernen"
-										disabled={busy}
-										onclick={() => removeReg(s)}
-									>
-										✕
-									</button>
+									{#if !pe.withoutPrimussList}<button
+											class="btn btn-ghost btn-xs shrink-0 text-error"
+											title="Anmeldung entfernen"
+											disabled={busy}
+											onclick={() => removeReg(s)}
+										>
+											✕
+										</button>{/if}
 								</li>
 							{/each}
 						</ol>
 					{:else}
 						<div class="px-3 py-3 text-sm text-base-content/40">keine Anmeldungen</div>
 					{/if}
-					<div class="flex items-center gap-1.5 border-t border-base-300 px-3 py-2">
-						<input
-							class="input input-bordered input-xs w-28 font-mono tabular-nums"
-							placeholder="mtknr"
-							disabled={busy}
-							bind:value={addMtknr[`${pe.exam.program}/${pe.exam.ancode}`]}
-							onkeydown={(e) => e.key === 'Enter' && addReg(pe)}
-						/>
-						<button class="btn btn-outline btn-xs" disabled={busy} onclick={() => addReg(pe)}>
-							+ Anmeldung
-						</button>
-					</div>
+					{#if pe.withoutPrimussList}
+						<div class="border-t border-base-300 px-3 py-2 text-xs text-base-content/50">
+							Änderungen an diesen Anmeldungen in der Sammelliste, aus der sie kommen.
+						</div>
+					{:else}<div class="flex items-center gap-1.5 border-t border-base-300 px-3 py-2">
+							<input
+								class="input input-bordered input-xs w-28 font-mono tabular-nums"
+								placeholder="mtknr"
+								disabled={busy}
+								bind:value={addMtknr[`${pe.exam.program}/${pe.exam.ancode}`]}
+								onkeydown={(e) => e.key === 'Enter' && addReg(pe)}
+							/>
+							<button class="btn btn-outline btn-xs" disabled={busy} onclick={() => addReg(pe)}>
+								+ Anmeldung
+							</button>
+						</div>{/if}
 				</div>
 			{/each}
 		</div>

@@ -35,6 +35,7 @@ export const load: PageServerLoad = async ({ params }) => {
 					removedFrom
 				}
 				primussExams {
+					withoutPrimussList
 					exam {
 						ancode
 						module

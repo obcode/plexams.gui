@@ -238,7 +238,14 @@
 								{/if}
 								{#each exam.primussExams as primussExam}
 									{#if primussExam.studentRegs.length > 0}
-										<span class="badge badge-ghost badge-sm gap-1">
+										<span
+											class="badge badge-sm gap-1 {primussExam.withoutPrimussList
+												? 'badge-outline border-dashed'
+												: 'badge-ghost'}"
+											title={primussExam.withoutPrimussList
+												? 'Ohne eigene Sammelliste: in diesem Studiengang eingeschrieben, angemeldet über die Liste eines anderen Studiengangs'
+												: undefined}
+										>
 											{primussExam.exam.program}
 											<span class="badge badge-neutral badge-xs tabular-nums">
 												{primussExam.studentRegs.length}
