@@ -25,7 +25,7 @@
 	);
 	let stale = $derived($assembledExamsState.dirty || $studentRegsState.dirty);
 
-	/** @type {{ changes: any[]; studentCount: number } | null} */
+	/** @type {{ changes: any[]; studentCount: number; zpaStudents: import('#lib/prepare.js').ZpaStudentsFetch | null } | null} */
 	let prepResult = $state(null);
 	let prepError = $state('');
 	const KIND_BADGE = /** @type {Record<string, string>} */ ({
@@ -42,12 +42,12 @@
 	async function runPrepare() {
 		if (!canGenerate || $preparing) return;
 		prepError = '';
-		const { changes, studentCount, error } = await regeneratePreparation();
+		const { changes, studentCount, zpaStudents, error } = await regeneratePreparation();
 		if (error) {
 			prepError = error;
 			return;
 		}
-		prepResult = { changes, studentCount };
+		prepResult = { changes, studentCount, zpaStudents };
 		// Load-Daten neu holen, damit die eben erzeugten Prüfungen in der Tabelle
 		// erscheinen (data.plannedExams kommt aus dem SSR-load).
 		await refreshAll();
@@ -130,7 +130,9 @@
 			{:else}
 				<span class="text-sm text-base-content/50">
 					Erzeugt die aufbereiteten Prüfungen und je Studierender:m die Liste der Anmeldungen neu.
-					Termine und Räume bleiben dabei erhalten. Dauert wenige Sekunden.
+					Termine und Räume bleiben dabei erhalten. Fehlen zu Angemeldeten noch die Angaben aus dem
+					ZPA (E-Mail-Adressen), werden sie dabei nachgeladen; das erste Mal dauert das etwas
+					länger.
 				</span>
 			{/if}
 		</div>
@@ -154,6 +156,12 @@
 			</div>
 		{/if}
 
+		{#if prepResult?.zpaStudents?.error}
+			<div class="alert alert-warning py-2 text-sm">
+				<span>{prepResult.zpaStudents.error}</span>
+			</div>
+		{/if}
+
 		{#if prepResult}
 			<div class="rounded-lg border border-success/40 bg-success/5 p-2">
 				<div class="flex items-center gap-2 text-sm font-medium">
@@ -163,6 +171,13 @@
 						schließen
 					</button>
 				</div>
+				{#if prepResult.zpaStudents && prepResult.zpaStudents.asked > 0}
+					<p class="text-sm">
+						Aus dem <Term id="zpa" /> nachgeladen: {prepResult.zpaStudents.added} von
+						{prepResult.zpaStudents.asked} Studierenden ohne gespeicherte Angaben (E-Mail-Adresse){#if prepResult.zpaStudents.unknown > 0};
+							{prepResult.zpaStudents.unknown} kennt das ZPA nicht, z. B. Studierende anderer Fakultäten{/if}.
+					</p>
+				{/if}
 				{#if prepResult.changes.length}
 					<ul class="mt-1 flex max-h-72 flex-col gap-1 overflow-y-auto text-sm">
 						{#each prepResult.changes as c}

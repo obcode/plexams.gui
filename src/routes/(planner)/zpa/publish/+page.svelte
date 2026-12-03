@@ -41,7 +41,7 @@
 		{
 			field: 'importStudentsFromZPA',
 			title: 'Studierende',
-			desc: 'Lädt zu den angemeldeten Studierenden die Angaben aus dem ZPA, vor allem die E-Mail-Adressen. Vor dem Übertragen der Anmeldungen nötig.'
+			desc: 'Lädt zu allen angemeldeten Studierenden die Angaben aus dem ZPA neu, vor allem die E-Mail-Adressen. Fehlende Angaben lädt das Generieren der aufbereiteten Prüfungen schon selbst nach; das hier frischt auch die bereits gespeicherten auf.'
 		}
 	];
 

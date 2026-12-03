@@ -195,6 +195,7 @@ type AssembledExam {
   studentRegsCount: Int!
   ntas: [NTA!]!
   maxDuration: Int!
+
   """
   Students listed in more than one Sammelliste for this exam. They stay only in
   the list of the program they are enrolled in (or the first one) and are taken
@@ -518,6 +519,18 @@ type DryRunTestMailStatus {
   overridden: Boolean!
 }
 
+"""A student listed in several Sammellisten for the same exam."""
+type DuplicateStudentReg {
+  mtknr: String!
+  name: String!
+
+  """the program (Sammelliste) the registration stays in"""
+  keptIn: String!
+
+  """the programs (Sammellisten) it was taken out of"""
+  removedFrom: [String!]!
+}
+
 """
 EmailAttachmentInfo describes one uploaded attachment (without its binary data).
 kind is e.g. "cover-page" or "invigilation-image"; key is the teacher /
@@ -652,6 +665,7 @@ type EnhancedPrimussExam {
   studentRegs: [EnhancedStudentReg!]!
   conflicts: [Conflict!]!
   ntas: [NTA!]!
+
   """
   True for a group Plexams built itself: students enrolled in a program the exam
   has no Sammelliste for (e.g. an IN student in the WD list), moved here from the
@@ -1012,6 +1026,11 @@ type GenerateAssembledExamsResult {
   what changed vs the previously cached assembled exams (empty = nothing changed).
   """
   changes: [AssembledExamsChange!]!
+
+  """
+  the students fetched from the ZPA before generating (e-mail addresses).
+  """
+  zpaStudents: ZPAStudentsFetch!
 }
 
 type GeneratePreparationResult {
@@ -2774,7 +2793,9 @@ type PlannedExam {
   planEntry: PlanEntry
   plannedRooms: [PlannedRoom!]
 
-  """students listed in several Sammellisten, see AssembledExam.duplicateRegs"""
+  """
+  students listed in several Sammellisten, see AssembledExam.duplicateRegs
+  """
   duplicateRegs: [DuplicateStudentReg!]
 }
 
@@ -3726,75 +3747,6 @@ type Query {
   The whole history since the start of the semester is kept; pass limit to cap it.
   """
   syncLog(limit: Int): [SyncLogEntry!]!
-}
-
-enum ZPARegNotSentKind {
-  "Sammelliste of a program outside the FK07 (e.g. MUC.DAI); not uploaded"
-  OTHER_FACULTY
-  "the student is listed twice for the same ZPA exam; uploaded once"
-  DUPLICATE
-}
-
-"One Primuss exam (per Sammelliste) whose registrations are not or only partly uploaded."
-type ZPARegNotSent {
-  kind: ZPARegNotSentKind!
-  "program of the Sammelliste"
-  program: String!
-  primussAncode: Int!
-  "the exam in Plexams the registrations belong to (ZPA or joint exam); null if none"
-  ancode: Int
-  module: String
-  mainExamer: String
-  "names of the students concerned"
-  students: [String!]!
-}
-
-enum ZPARegRejectionKind {
-  "the ZPA has the student enrolled in a different program than the one sent"
-  PROGRAM_MISMATCH
-  "the ZPA does not know the exam (ancode) in this semester"
-  EXAM_UNKNOWN
-  "any other reason; zpaMessage carries the ZPA's text"
-  OTHER
-
-  """
-  not sent at all: the registration's Primuss exam is connected to no ZPA exam;
-  ancode is then the Primuss ancode and the exam data comes from Primuss
-  """
-  NOT_CONNECTED
-}
-
-"""
-A registration the ZPA refused on the last upload, prepared for the planner.
-"""
-type ZPARegRejection {
-  ancode: Int!
-
-  """the exam from the ZPA list, or the externally owned exam; null if Plexams has neither"""
-  exam: ZPAExam
-  "module name: from the ZPA, else from Primuss; null if neither knows the ancode"
-  module: String
-  mainExamer: String
-  "the exam is in the ZPA exam list of this semester"
-  examInZPA: Boolean!
-  "the exam is planned by us (selected under exams to plan)"
-  examToPlan: Boolean!
-  "the exam is owned by another faculty or joint program"
-  examExternal: Boolean!
-  "the Primuss programs that list this ancode"
-  primussPrograms: [String!]!
-  mtknr: String!
-  "student name; empty if the student is not among the prepared registrations"
-  name: String!
-  "program sent to the ZPA"
-  program: String!
-  "for PROGRAM_MISMATCH: the program the ZPA has on record"
-  zpaProgram: String
-  kind: ZPARegRejectionKind!
-  "the reason in German, for display"
-  reason: String!
-  "the ZPA's own message, matriculation number removed"
-  zpaMessage: String!
 }
 
 type RegWithError {
@@ -5003,16 +4955,6 @@ type WorstStudentExam {
   durationMinutes: Int!
 }
 
-"A student listed in several Sammellisten for the same exam."
-type DuplicateStudentReg {
-  mtknr: String!
-  name: String!
-  "the program (Sammelliste) the registration stays in"
-  keptIn: String!
-  "the programs (Sammellisten) it was taken out of"
-  removedFrom: [String!]!
-}
-
 type ZPAConflict {
   ancode: Int!
   numberOfStuds: Int!
@@ -5061,6 +5003,103 @@ type ZPAPrimussAncodes {
   ancode: Int!
 }
 
+"""
+One Primuss exam (per Sammelliste) whose registrations are not or only partly uploaded.
+"""
+type ZPARegNotSent {
+  kind: ZPARegNotSentKind!
+
+  """program of the Sammelliste"""
+  program: String!
+  primussAncode: Int!
+
+  """
+  the exam in Plexams the registrations belong to (ZPA or joint exam); null if none
+  """
+  ancode: Int
+  module: String
+  mainExamer: String
+
+  """names of the students concerned"""
+  students: [String!]!
+}
+
+enum ZPARegNotSentKind {
+  """Sammelliste of a program outside the FK07 (e.g. MUC.DAI); not uploaded"""
+  OTHER_FACULTY
+
+  """the student is listed twice for the same ZPA exam; uploaded once"""
+  DUPLICATE
+}
+
+"""
+A registration the ZPA refused on the last upload, prepared for the planner.
+"""
+type ZPARegRejection {
+  ancode: Int!
+
+  """
+  the exam from the ZPA list, or the externally owned exam; null if Plexams has neither
+  """
+  exam: ZPAExam
+
+  """
+  module name: from the ZPA, else from Primuss; null if neither knows the ancode
+  """
+  module: String
+  mainExamer: String
+
+  """the exam is in the ZPA exam list of this semester"""
+  examInZPA: Boolean!
+
+  """the exam is planned by us (selected under exams to plan)"""
+  examToPlan: Boolean!
+
+  """the exam is owned by another faculty or joint program"""
+  examExternal: Boolean!
+
+  """the Primuss programs that list this ancode"""
+  primussPrograms: [String!]!
+  mtknr: String!
+
+  """
+  student name; empty if the student is not among the prepared registrations
+  """
+  name: String!
+
+  """program sent to the ZPA"""
+  program: String!
+
+  """for PROGRAM_MISMATCH: the program the ZPA has on record"""
+  zpaProgram: String
+  kind: ZPARegRejectionKind!
+
+  """the reason in German, for display"""
+  reason: String!
+
+  """the ZPA's own message, matriculation number removed"""
+  zpaMessage: String!
+}
+
+enum ZPARegRejectionKind {
+  """
+  the ZPA has the student enrolled in a different program than the one sent
+  """
+  PROGRAM_MISMATCH
+
+  """the ZPA does not know the exam (ancode) in this semester"""
+  EXAM_UNKNOWN
+
+  """any other reason; zpaMessage carries the ZPA's text"""
+  OTHER
+
+  """
+  not sent at all: the registration's Primuss exam is connected to no ZPA exam;
+  ancode is then the Primuss ancode and the exam data comes from Primuss
+  """
+  NOT_CONNECTED
+}
+
 type ZPAStudent {
   mtknr: String!
   greeting: String!
@@ -5083,5 +5122,24 @@ type ZPAStudentRegError {
   exam: String!
   mtknr: String!
   program: String!
+}
+
+"""
+Result of fetching the ZPA records of registered students that had none stored yet.
+"""
+type ZPAStudentsFetch {
+  """students asked because no ZPA record was stored yet."""
+  asked: Int!
+
+  """of those, found in the ZPA and stored."""
+  added: Int!
+
+  """of those, unknown to the ZPA (e.g. other faculties)."""
+  unknown: Int!
+
+  """
+  why the ZPA could not (fully) be asked; null when it worked. German, for the GUI.
+  """
+  error: String
 }
 

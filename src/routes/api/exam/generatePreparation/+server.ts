@@ -19,6 +19,12 @@ export const POST: RequestHandler = () =>
 						kind
 						details
 					}
+					zpaStudents {
+						asked
+						added
+						unknown
+						error
+					}
 				}
 				studentRegs {
 					state {

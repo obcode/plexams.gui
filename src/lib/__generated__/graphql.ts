@@ -837,6 +837,8 @@ export type GenerateAssembledExamsResult = {
   changes: Array<AssembledExamsChange>;
   /** the new state (dirty=false). */
   state: AssembledExamsState;
+  /** the students fetched from the ZPA before generating (e-mail addresses). */
+  zpaStudents: ZpaStudentsFetch;
 };
 
 export type GeneratePreparationResult = {
@@ -5259,4 +5261,17 @@ export type ZpaStudentRegError = {
   mtknr: Scalars['String']['output'];
   program: Scalars['String']['output'];
   semester: Scalars['String']['output'];
+};
+
+/** Result of fetching the ZPA records of registered students that had none stored yet. */
+export type ZpaStudentsFetch = {
+  __typename?: 'ZPAStudentsFetch';
+  /** of those, found in the ZPA and stored. */
+  added: Scalars['Int']['output'];
+  /** students asked because no ZPA record was stored yet. */
+  asked: Scalars['Int']['output'];
+  /** why the ZPA could not (fully) be asked; null when it worked. German, for the GUI. */
+  error?: Maybe<Scalars['String']['output']>;
+  /** of those, unknown to the ZPA (e.g. other faculties). */
+  unknown: Scalars['Int']['output'];
 };

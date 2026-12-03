@@ -11,16 +11,22 @@ import { studentRegsState } from '#lib/studentRegs/store.js';
 export const preparing = writable(false);
 
 /**
- * @returns {Promise<{ changes: any[], studentCount: number, error: string | null }>}
+ * @typedef {{ asked: number, added: number, unknown: number, error: string | null }} ZpaStudentsFetch
+ * @returns {Promise<{ changes: any[], studentCount: number, zpaStudents: ZpaStudentsFetch | null, error: string | null }>}
  */
 export async function regeneratePreparation() {
-	if (!browser) return { changes: [], studentCount: 0, error: null };
+	if (!browser) return { changes: [], studentCount: 0, zpaStudents: null, error: null };
 	preparing.set(true);
 	try {
 		const res = await fetch('/api/exam/generatePreparation', { method: 'POST' });
 		const d = await res.json().catch(() => ({}));
 		if (!res.ok || d?.error) {
-			return { changes: [], studentCount: 0, error: d?.error || httpErrorMessage(res.status) };
+			return {
+				changes: [],
+				studentCount: 0,
+				zpaStudents: null,
+				error: d?.error || httpErrorMessage(res.status)
+			};
 		}
 		const r = d.generatePreparation;
 		if (r?.assembledExams?.state) assembledExamsState.set(r.assembledExams.state);
@@ -28,10 +34,11 @@ export async function regeneratePreparation() {
 		return {
 			changes: r?.assembledExams?.changes ?? [],
 			studentCount: r?.studentRegs?.studentCount ?? 0,
+			zpaStudents: r?.assembledExams?.zpaStudents ?? null,
 			error: null
 		};
 	} catch (e) {
-		return { changes: [], studentCount: 0, error: clientErrorMessage(e) };
+		return { changes: [], studentCount: 0, zpaStudents: null, error: clientErrorMessage(e) };
 	} finally {
 		preparing.set(false);
 	}
