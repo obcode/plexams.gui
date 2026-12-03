@@ -23,3 +23,4 @@ if it shows no diff for these fields, delete this note.
 - 2026-12-02: `EnhancedPrimussExam.withoutPrimussList` copied by hand (plexams.go a3f932e).
 - 2026-12-02: `PlannedExam.duplicateRegs` copied by hand (plexams.go 4fcf578).
 - 2026-12-03: `ZPARegRejectionKind.NOT_CONNECTED` copied by hand (plexams.go ccab928).
+- 2026-12-03: `Query.zpaRegsNotSent`, `ZPARegNotSent`, `ZPARegNotSentKind` copied by hand (plexams.go 040f620).

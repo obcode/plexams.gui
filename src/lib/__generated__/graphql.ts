@@ -3651,6 +3651,12 @@ export type Query = {
    * one entry per reason, with exam and student resolved.
    */
   zpaRegRejections: Array<ZpaRegRejection>;
+  /**
+   * What the upload of the registrations leaves out on purpose, computed from the
+   * current data: registrations from Sammellisten of programs outside the FK07
+   * (their students are not in the ZPA) and registrations listed twice.
+   */
+  zpaRegsNotSent: Array<ZpaRegNotSent>;
 };
 
 
@@ -5160,6 +5166,28 @@ export type ZpaPrimussAncodes = {
   ancode: Scalars['Int']['output'];
   program: Scalars['String']['output'];
 };
+
+/** One Primuss exam (per Sammelliste) whose registrations are not or only partly uploaded. */
+export type ZpaRegNotSent = {
+  __typename?: 'ZPARegNotSent';
+  /** the exam in Plexams the registrations belong to (ZPA or joint exam); null if none */
+  ancode?: Maybe<Scalars['Int']['output']>;
+  kind: ZpaRegNotSentKind;
+  mainExamer?: Maybe<Scalars['String']['output']>;
+  module?: Maybe<Scalars['String']['output']>;
+  primussAncode: Scalars['Int']['output'];
+  /** program of the Sammelliste */
+  program: Scalars['String']['output'];
+  /** names of the students concerned */
+  students: Array<Scalars['String']['output']>;
+};
+
+export enum ZpaRegNotSentKind {
+  /** the student is listed twice for the same ZPA exam; uploaded once */
+  Duplicate = 'DUPLICATE',
+  /** Sammelliste of a program outside the FK07 (e.g. MUC.DAI); not uploaded */
+  OtherFaculty = 'OTHER_FACULTY'
+}
 
 /** A registration the ZPA refused on the last upload, prepared for the planner. */
 export type ZpaRegRejection = {

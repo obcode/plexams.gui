@@ -28,7 +28,16 @@ export const load: PageServerLoad = async () => {
 				reason
 				zpaMessage
 			}
+			zpaRegsNotSent {
+				kind
+				program
+				primussAncode
+				ancode
+				module
+				mainExamer
+				students
+			}
 		}
 	`);
-	return { rejections: data.zpaRegRejections ?? [] };
+	return { rejections: data.zpaRegRejections ?? [], notSent: data.zpaRegsNotSent ?? [] };
 };
