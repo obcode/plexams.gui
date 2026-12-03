@@ -136,15 +136,22 @@
 		</div>
 	{/if}
 
-	<!-- Einzelversand: dezenter Button öffnet ein Modal -->
-	<div>
-		<button
-			class="btn btn-ghost btn-xs gap-1 px-1 text-base-content/60"
-			onclick={() => (showMail = true)}
-		>
-			✉ E-Mail versenden
-		</button>
-	</div>
+	<!-- Einzelversand: dezenter Button öffnet ein Modal. Ohne eine von uns geplante
+	     Prüfung gibt es nichts mitzuteilen — weder an die Person noch an Prüfende. -->
+	{#if plannedExams.length}
+		<div>
+			<button
+				class="btn btn-ghost btn-xs gap-1 px-1 text-base-content/60"
+				onclick={() => (showMail = true)}
+			>
+				✉ E-Mail versenden
+			</button>
+		</div>
+	{:else}
+		<div class="text-xs text-base-content/40">
+			Keine E-Mail nötig – nur zu Prüfungen angemeldet, die nicht von uns geplant werden.
+		</div>
+	{/if}
 </div>
 
 {#if showMail}
