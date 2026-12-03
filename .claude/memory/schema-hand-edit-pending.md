@@ -22,3 +22,4 @@ if it shows no diff for these fields, delete this note.
   `plexams.go/graph/exam.graphqls` (commit 9254829).
 - 2026-12-02: `EnhancedPrimussExam.withoutPrimussList` copied by hand (plexams.go a3f932e).
 - 2026-12-02: `PlannedExam.duplicateRegs` copied by hand (plexams.go 4fcf578).
+- 2026-12-03: `ZPARegRejectionKind.NOT_CONNECTED` copied by hand (plexams.go ccab928).

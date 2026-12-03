@@ -24,20 +24,21 @@
 	/** @typedef {ReturnType<typeof groupRejections>[number]} Group */
 
 	/** which exams are expanded, by ancode; all start collapsed */
-	/** @type {Record<number, boolean>} */
+	/** @type {Record<string, boolean>} */
 	let open = $state({});
 	/** @param {boolean} value */
 	const setAll = (value) => {
-		for (const g of groups) open[g.ancode] = value;
+		for (const g of groups) open[g.key] = value;
 	};
 	let shown = $derived(groups.reduce((n, g) => n + g.rows.length, 0));
 </script>
 
 <div class="mx-2 mt-4 flex flex-col gap-4">
 	<PageIntro title="Abgelehnte Anmeldungen" count={data.rejections.length} help="glossar-zpa">
-		Hier stehen die Anmeldungen, die das <Term id="zpa" /> beim letzten Übertragen der Anmeldungen nicht
-		angenommen hat, nach Prüfung geordnet. Alle anderen Anmeldungen sind im ZPA angekommen. Die Liste
-		ersetzt sich bei jedem neuen Übertragen auf
+		Hier stehen die Anmeldungen, die beim letzten Übertragen nicht im <Term id="zpa" /> angekommen sind,
+		nach Prüfung geordnet: vom ZPA abgelehnt oder von Plexams gar nicht gesendet, weil die Primuss-Prüfung
+		keiner ZPA-Prüfung zugeordnet ist. Alle anderen Anmeldungen sind im ZPA angekommen. Die Liste ersetzt
+		sich bei jedem neuen Übertragen auf
 		<a class="link" href="/zpa/publish">ZPA-Import &amp; Veröffentlichung</a>.
 		{#snippet howto()}
 			<ol>
@@ -54,6 +55,12 @@
 					läuft.
 				</li>
 				<li>
+					<strong>Keiner ZPA-Prüfung zugeordnet:</strong> Die Primuss-Prüfung hängt an keiner
+					ZPA-Prüfung. Plexams schickt solche Anmeldungen gar nicht ab, damit sie nicht bei einer
+					falschen Prüfung mit derselben Nummer landen. Unter
+					<a class="link" href="/exam/connected">Zuordnung ZPA ↔ Primuss</a> zuordnen.
+				</li>
+				<li>
 					Nach einer Korrektur die Anmeldungen erneut übertragen; die Liste hier wird dabei neu
 					erstellt.
 				</li>
@@ -66,7 +73,7 @@
 			<span>Beim letzten Übertragen hat das ZPA alle Anmeldungen angenommen.</span>
 		</div>
 	{:else}
-		<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
 			{#each KINDS as k}
 				<button
 					class="flex flex-col items-start gap-1 rounded-lg border bg-base-100 p-3 text-left transition {kind ===
@@ -125,7 +132,7 @@
 				<span class="badge badge-success badge-sm align-middle tabular-nums">{planned.length}</span>
 			</h2>
 			<div class="flex flex-col gap-2">
-				{#each planned as g (g.ancode)}
+				{#each planned as g (g.key)}
 					{@render exam(g)}
 				{/each}
 			</div>
@@ -143,7 +150,7 @@
 				oder die das ZPA gar nicht kennt.
 			</p>
 			<div class="flex flex-col gap-2 opacity-70">
-				{#each notPlanned as g (g.ancode)}
+				{#each notPlanned as g (g.key)}
 					{@render exam(g)}
 				{/each}
 			</div>
@@ -152,7 +159,7 @@
 </div>
 
 {#snippet exam(/** @type {Group} */ g)}
-	<details class="group rounded-lg border border-base-300 bg-base-100" bind:open={open[g.ancode]}>
+	<details class="group rounded-lg border border-base-300 bg-base-100" bind:open={open[g.key]}>
 		<summary
 			class="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 hover:bg-base-200/50"
 		>
@@ -166,12 +173,20 @@
 			>
 				<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
 			</svg>
-			<span class="font-mono font-semibold">{g.ancode}</span>
+			<span class="font-mono font-semibold">{g.label}</span>
+			{#if g.kind === 'NOT_CONNECTED'}
+				<span
+					class="badge badge-neutral badge-xs"
+					title="Primuss-Nummer, keiner ZPA-Prüfung zugeordnet"
+				>
+					Primuss
+				</span>
+			{/if}
 			<span class="font-medium">{g.module ?? 'Modul unbekannt'}</span>
 			{#if g.mainExamer}
 				<span class="text-sm text-base-content/60">{g.mainExamer}</span>
 			{/if}
-			{#if !g.examInZPA}
+			{#if !g.examInZPA && g.kind !== 'NOT_CONNECTED'}
 				<span class="badge {g.examExternal ? 'badge-info' : 'badge-warning'} badge-xs">
 					{g.examExternal ? 'andere Fakultät' : 'nicht im ZPA'}
 				</span>
@@ -201,7 +216,9 @@
 				</div>
 			{/if}
 			<div class="flex flex-wrap gap-1.5">
-				{#if g.examInZPA}
+				{#if g.kind === 'NOT_CONNECTED'}
+					<span class="badge badge-neutral badge-sm">keiner ZPA-Prüfung zugeordnet</span>
+				{:else if g.examInZPA}
 					<span class="badge badge-outline badge-sm">im ZPA</span>
 				{:else if g.examExternal}
 					<span class="badge badge-info badge-sm">Prüfung einer anderen Fakultät</span>

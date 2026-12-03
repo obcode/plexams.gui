@@ -5195,6 +5195,11 @@ export type ZpaRegRejection = {
 export enum ZpaRegRejectionKind {
   /** the ZPA does not know the exam (ancode) in this semester */
   ExamUnknown = 'EXAM_UNKNOWN',
+  /**
+   * not sent at all: the registration's Primuss exam is connected to no ZPA exam;
+   * ancode is then the Primuss ancode and the exam data comes from Primuss
+   */
+  NotConnected = 'NOT_CONNECTED',
   /** any other reason; zpaMessage carries the ZPA's text */
   Other = 'OTHER',
   /** the ZPA has the student enrolled in a different program than the one sent */

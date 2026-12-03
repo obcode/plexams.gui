@@ -36,4 +36,15 @@ describe('groupRejections', () => {
 		expect(groupRejections(all, { onlyToPlan: true }).map((x) => x.ancode)).toEqual([200]);
 		expect(groupRejections(all, { search: 'zet' })[0].rows).toHaveLength(1);
 	});
+
+	it('keeps unsent Primuss numbers apart from the ZPA exam with the same number', () => {
+		const g = groupRejections(
+			[
+				rej({ ancode: 362, name: 'A' }),
+				rej({ ancode: 362, name: 'B', kind: 'NOT_CONNECTED', primussPrograms: ['IF'] })
+			],
+			{}
+		);
+		expect(g.map((x) => x.label)).toEqual(['362', 'IF/362']);
+	});
 });

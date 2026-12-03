@@ -15,6 +15,12 @@ export const KINDS = [
 		badge: 'badge-error'
 	},
 	{
+		id: 'NOT_CONNECTED',
+		label: 'Keiner ZPA-Prüfung zugeordnet',
+		hint: 'Nicht gesendet. Unter „Zuordnung ZPA ↔ Primuss“ zuordnen, dann erneut übertragen.',
+		badge: 'badge-neutral'
+	},
+	{
 		id: 'OTHER',
 		label: 'Sonstige Gründe',
 		hint: 'Die Meldung des ZPA steht in der Zeile.',
@@ -50,7 +56,7 @@ export function groupRejections(
 	{ kind = 'ALL', onlyToPlan = false, search = '' } = {}
 ) {
 	const q = search.trim().toLowerCase();
-	/** @type {Map<number, Rejection & { rows: Rejection[] }>} */
+	/** @type {Map<string, Rejection & { key: string, label: string, rows: Rejection[] }>} */
 	const groups = new Map();
 	for (const r of rejections) {
 		if (kind !== 'ALL' && r.kind !== kind) continue;
@@ -62,14 +68,23 @@ export function groupRejections(
 				.toLowerCase();
 			if (!hay.includes(q)) continue;
 		}
-		let g = groups.get(r.ancode);
+		// A registration that was not sent carries its Primuss ancode, which may be
+		// the number of an unrelated ZPA exam: never group it with that exam.
+		const primuss = r.kind === 'NOT_CONNECTED';
+		const program = r.primussPrograms[0] ?? '';
+		const key = primuss ? `primuss:${program}/${r.ancode}` : `zpa:${r.ancode}`;
+		let g = groups.get(key);
 		if (!g) {
-			g = { ...r, rows: [] };
-			groups.set(r.ancode, g);
+			g = { ...r, key, label: primuss ? `${program}/${r.ancode}` : String(r.ancode), rows: [] };
+			groups.set(key, g);
 		}
 		g.rows.push(r);
 	}
-	const out = [...groups.values()].sort((a, b) => a.ancode - b.ancode);
+	// by number; a ZPA exam before an unsent Primuss exam with the same number
+	const primussLast = (/** @type {{ key: string }} */ g) => (g.key.startsWith('primuss:') ? 1 : 0);
+	const out = [...groups.values()].sort(
+		(a, b) => a.ancode - b.ancode || primussLast(a) - primussLast(b) || a.key.localeCompare(b.key)
+	);
 	for (const g of out) g.rows.sort((a, b) => a.name.localeCompare(b.name, 'de'));
 	return out;
 }
