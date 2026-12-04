@@ -37,7 +37,7 @@
 		{/if}
 	</div>
 
-	<details class="collapse-arrow collapse border border-info/40 bg-info/10" open>
+	<details class="collapse-arrow collapse max-w-5xl border border-info/40 bg-info/10" open>
 		<summary class="collapse-title text-sm font-medium">Annahmen dieses Laufs</summary>
 		<div class="collapse-content">
 			<ul class="ml-4 list-disc text-sm">
@@ -48,118 +48,153 @@
 		</div>
 	</details>
 
-	{#each used as slot}
-		{@const over = slot.tbauUsed > slot.tbauUsable}
-		<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
-			<div class="flex flex-wrap items-center gap-2">
-				<span class="font-semibold">{mkDateTimeShort(slot.starttime)}</span>
-				{#if slot.rooms.length}
-					<span
-						class="badge tabular-nums {over ? 'badge-error' : 'badge-outline'}"
-						title="belegte von nutzbaren Plätzen im T-Bau (Abzug schon berücksichtigt)"
-					>
-						T-Bau {slot.tbauUsed} von {slot.tbauUsable}
-					</span>
-				{:else}
-					<span
-						class="badge badge-warning"
-						title="zu diesem Termin ist der T-Bau nicht für uns gebucht"
-					>
-						kein T-Bau gebucht
-					</span>
-				{/if}
-				{#if slot.rbauUsed}
-					<span
-						class="badge tabular-nums {slot.rbauUsed > detail.rbauSebSeats
-							? 'badge-error'
-							: 'badge-warning'}"
-						title="SEB-Plätze, die nicht in den T-Bau passen"
-					>
-						R-Bau {slot.rbauUsed} von {detail.rbauSebSeats}
-					</span>
-				{/if}
-			</div>
-
-			<div class="overflow-x-auto">
-				<table class="table table-sm">
-					<thead>
-						<tr>
-							<th>Prüfung</th>
-							<th>Art</th>
-							<th class="text-right">Plätze</th>
-							<th>Räume im T-Bau</th>
-							<th class="text-right">R-Bau</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each slot.exams as e}
-							<tr>
-								<td>
-									<a class="link-hover link" href="/exam/assembledExams/{e.ancode}">
-										{examName(e)}
-									</a>
-									{#if e.fixed}
-										<span
-											class="badge badge-ghost badge-sm"
-											title="Termin war schon vor dem Lauf fest"
-										>
-											fester Termin
-										</span>
-									{/if}
-									{#if e.carriedOver}
-										<span
-											class="badge badge-ghost badge-sm"
-											title="hat früher begonnen und belegt die Räume wegen des langen Nachlaufs noch"
-										>
-											läuft noch
-										</span>
-									{/if}
-								</td>
-								<td>
-									<span
-										class="badge badge-sm {e.kind === 'EXAHM'
-											? 'badge-primary'
-											: 'badge-secondary'}"
-									>
-										{e.kind === 'EXAHM' ? 'EXaHM' : 'SEB'}
-									</span>
-								</td>
-								<td class="text-right tabular-nums">{e.seats}</td>
-								<td>
-									{#if e.rooms.length}
-										<div class="flex flex-wrap gap-1">
-											{#each e.rooms as r}
-												<span class="badge badge-outline badge-sm tabular-nums">
-													{r.room}: {r.seats}
-												</span>
-											{/each}
-										</div>
-									{:else}
-										<span class="text-base-content/50">–</span>
-									{/if}
-								</td>
-								<td class="text-right tabular-nums">{e.rbauSeats || '–'}</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
-
-			{#if slot.rooms.length}
-				<div class="flex flex-wrap gap-2 text-xs text-base-content/60">
-					{#each slot.rooms as r}
+	<!-- Karten in einem Raster statt über die volle Breite: auf einem breiten
+	     Bildschirm zog sich sonst jede Tabelle quer über den Monitor, und die
+	     Spalten standen in jeder Karte woanders. Feste Spaltenbreiten (table-fixed)
+	     halten sie über alle Karten gleich. -->
+	<div class="grid grid-cols-1 gap-4 xl:grid-cols-2 min-[2200px]:grid-cols-3">
+		{#each used as slot}
+			{@const over = slot.tbauUsed > slot.tbauUsable}
+			<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="text-base font-semibold">{mkDateTimeShort(slot.starttime)}</span>
+					{#if slot.rooms.length}
 						<span
-							class="rounded border border-base-300 px-2 py-1 tabular-nums"
-							title="{r.seats} Plätze im Raum, davon {r.usableSeats} nutzbar"
+							class="badge tabular-nums {over ? 'badge-error' : 'badge-outline'}"
+							title="belegte von nutzbaren Plätzen im T-Bau (Abzug schon berücksichtigt)"
 						>
-							{r.name}: {r.used} von {r.usableSeats}
-							<span class="text-base-content/40">({r.seats})</span>
+							T-Bau {slot.tbauUsed} von {slot.tbauUsable}
 						</span>
-					{/each}
+					{:else}
+						<span
+							class="badge badge-warning"
+							title="zu diesem Termin ist der T-Bau nicht für uns gebucht"
+						>
+							kein T-Bau gebucht
+						</span>
+					{/if}
+					{#if slot.rbauUsed}
+						<span
+							class="badge tabular-nums {slot.rbauUsed > detail.rbauSebSeats
+								? 'badge-error'
+								: 'badge-warning'}"
+							title="SEB-Plätze, die nicht in den T-Bau passen"
+						>
+							R-Bau {slot.rbauUsed} von {detail.rbauSebSeats}
+						</span>
+					{/if}
 				</div>
-			{/if}
-		</div>
-	{/each}
+
+				<div class="overflow-x-auto">
+					<table class="table table-sm min-w-[34rem] table-fixed">
+						<colgroup>
+							<col />
+							<col class="w-20" />
+							<col class="w-16" />
+							<col class="w-40" />
+							<col class="w-16" />
+						</colgroup>
+						<thead>
+							<tr>
+								<th>Prüfung</th>
+								<th>Art</th>
+								<th class="text-right">Plätze</th>
+								<th>T-Bau</th>
+								<th class="text-right">R-Bau</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each slot.exams as e}
+								<tr class="align-top">
+									<td>
+										<a
+											class="link-hover link block truncate font-medium"
+											href="/exam/assembledExams/{e.ancode}"
+											title={examName(e)}
+										>
+											{e.module || `Ancode ${e.ancode}`}
+										</a>
+										<div class="flex flex-wrap items-center gap-1 text-xs text-base-content/60">
+											<span class="truncate">
+												{#if e.module}{e.mainExamer}, Ancode {e.ancode}{/if}
+											</span>
+											{#if e.fixed}
+												<span
+													class="badge badge-ghost badge-xs"
+													title="Termin war schon vor dem Lauf fest"
+												>
+													fester Termin
+												</span>
+											{/if}
+											{#if e.carriedOver}
+												<span
+													class="badge badge-ghost badge-xs"
+													title="hat früher begonnen und belegt die Räume wegen des langen Nachlaufs noch"
+												>
+													läuft noch
+												</span>
+											{/if}
+										</div>
+									</td>
+									<td>
+										<span
+											class="badge badge-sm {e.kind === 'EXAHM'
+												? 'badge-primary'
+												: 'badge-secondary'}"
+										>
+											{e.kind === 'EXAHM' ? 'EXaHM' : 'SEB'}
+										</span>
+									</td>
+									<td class="text-right tabular-nums">{e.seats}</td>
+									<td>
+										{#if e.rooms.length}
+											<div class="flex flex-col gap-0.5 tabular-nums">
+												{#each e.rooms as r}
+													<div class="flex justify-between gap-2">
+														<span>{r.room}</span>
+														<span>{r.seats}</span>
+													</div>
+												{/each}
+											</div>
+										{:else}
+											<span class="text-base-content/50">–</span>
+										{/if}
+									</td>
+									<td class="text-right tabular-nums">{e.rbauSeats || '–'}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+
+				{#if slot.rooms.length}
+					<!-- Raumauslastung als Balken: belegt von nutzbar, dahinter die Raumgröße -->
+					<div
+						class="mt-auto grid grid-cols-2 gap-x-4 gap-y-2 border-t border-base-200 pt-3 sm:grid-cols-4"
+					>
+						{#each slot.rooms as r}
+							<div
+								class="flex flex-col gap-1"
+								title="{r.name}: {r.used} von {r.usableSeats} nutzbaren Plätzen belegt ({r.seats} Plätze im Raum)"
+							>
+								<div class="flex items-baseline justify-between gap-1 text-xs">
+									<span class="font-medium">{r.name}</span>
+									<span class="tabular-nums text-base-content/60">{r.used}/{r.usableSeats}</span>
+								</div>
+								<progress
+									class="progress h-1.5 w-full {r.used > r.usableSeats
+										? 'progress-error'
+										: 'progress-primary'}"
+									value={r.used}
+									max={r.usableSeats}
+								></progress>
+							</div>
+						{/each}
+					</div>
+				{/if}
+			</div>
+		{/each}
+	</div>
 
 	{#if unusedBookings.length}
 		<div class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 p-3">
