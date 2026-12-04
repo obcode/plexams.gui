@@ -633,6 +633,11 @@ export type ExamRoomsPhaseDetail = {
   roomsSaved: Scalars['Boolean']['output'];
   /** every start time that holds an EXaHM/SEB exam or has T-building rooms booked, chronological. */
   slots: Array<ExamRoomsPhaseSlot>;
+  /**
+   * things the planner should look at (German sentences): a booking that does not
+   * cover an exam's Vor-/Nachlauf, rooms occupied twice over time. Not hard violations.
+   */
+  warnings: Array<Scalars['String']['output']>;
 };
 
 export type ExamRoomsPhaseExam = {
@@ -648,6 +653,9 @@ export type ExamRoomsPhaseExam = {
   module: Scalars['String']['output'];
   rbauSeats: Scalars['Int']['output'];
   rooms: Array<ExamRoomsPhaseRoomSeats>;
+  /** the time the exam needs its rooms: start minus Vorlauf until end plus Nachlauf. */
+  roomsFrom: Scalars['Time']['output'];
+  roomsUntil: Scalars['Time']['output'];
   seats: Scalars['Int']['output'];
 };
 
@@ -5102,6 +5110,9 @@ export type UnplacedExam = {
 export type UnplacedExamReason = {
   __typename?: 'UnplacedExamReason';
   ancode: Scalars['Int']['output'];
+  mainExamer: Scalars['String']['output'];
+  /** module and main examer of the exam, for display (empty when unknown). */
+  module: Scalars['String']['output'];
   reason: Scalars['String']['output'];
 };
 

@@ -247,6 +247,8 @@
 					unplacedReasons {
 						ancode
 						reason
+						module
+						mainExamer
 					}
 					hardViolations
 					cost

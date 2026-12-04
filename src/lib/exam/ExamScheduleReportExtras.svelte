@@ -10,7 +10,7 @@
 	/**
 	 * @type {{
 	 *   exahmNtaAncodes?: number[],
-	 *   unplacedReasons?: { ancode: number, reason: string }[],
+	 *   unplacedReasons?: { ancode: number, reason: string, module?: string, mainExamer?: string }[],
 	 *   infoByAncode?: Record<number, AncodeInfo>
 	 * }}
 	 */
@@ -53,7 +53,7 @@
 		<div class="overflow-x-auto rounded-lg border border-warning/40">
 			<table class="table table-sm">
 				<thead>
-					<tr>
+					<tr class="align-top">
 						<th>Ancode</th>
 						<th>Modul / Prüfer:in</th>
 						<th>Grund</th>
@@ -67,8 +67,10 @@
 									{u.ancode}
 								</a>
 							</td>
-							<td class="text-base-content/70">{info(u.ancode)}</td>
-							<td>{u.reason}</td>
+							<td class="text-base-content/70">
+								{info(u.ancode) || [u.module, u.mainExamer].filter(Boolean).join(' — ')}
+							</td>
+							<td class="max-w-3xl">{u.reason}</td>
 						</tr>
 					{/each}
 				</tbody>

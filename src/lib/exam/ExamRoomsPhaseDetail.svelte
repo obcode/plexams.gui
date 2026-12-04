@@ -9,9 +9,9 @@
 	/**
 	 * @typedef {{ ancode: number, seats: number }} RoomExam
 	 * @typedef {{ name: string, seats: number, usableSeats: number, exahm: boolean, seb: boolean, used: number, exams: RoomExam[] }} Room
-	 * @typedef {{ ancode: number, module: string, mainExamer: string, kind: string, seats: number, fixed: boolean, carriedOver: boolean, rbauSeats: number, rooms: { room: string, seats: number }[] }} Exam
+	 * @typedef {{ ancode: number, module: string, mainExamer: string, kind: string, seats: number, fixed: boolean, carriedOver: boolean, roomsFrom: string, roomsUntil: string, rbauSeats: number, rooms: { room: string, seats: number }[] }} Exam
 	 * @typedef {{ starttime: string, tbauUsable: number, tbauUsed: number, exahmUsed: number, sebTbauUsed: number, rbauUsed: number, rooms: Room[], exams: Exam[] }} Slot
-	 * @typedef {{ reductionPercent: number, rbauSebSeats: number, roomsSaved: boolean, assumptions: string[], slots: Slot[] }} Detail
+	 * @typedef {{ reductionPercent: number, rbauSebSeats: number, roomsSaved: boolean, assumptions: string[], warnings: string[], slots: Slot[] }} Detail
 	 */
 
 	/** @type {{ detail: Detail }} */
@@ -21,6 +21,10 @@
 	const unusedBookings = $derived(
 		(detail?.slots ?? []).filter((s) => !s.exams.length && s.rooms.length)
 	);
+
+	/** @param {string} iso */
+	const hhmm = (iso) =>
+		new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
 	/** @param {Exam} e */
 	const examName = (e) =>
@@ -47,6 +51,19 @@
 			</ul>
 		</div>
 	</details>
+
+	{#if (detail.warnings ?? []).length}
+		<div
+			class="flex max-w-5xl flex-col gap-1 rounded-lg border border-warning/40 bg-warning/10 p-3"
+		>
+			<span class="text-sm font-medium">Bitte prüfen ({detail.warnings.length})</span>
+			<ul class="ml-4 list-disc text-sm">
+				{#each detail.warnings as w}
+					<li>{w}</li>
+				{/each}
+			</ul>
+		</div>
+	{/if}
 
 	<!-- Karten in einem Raster statt über die volle Breite: auf einem breiten
 	     Bildschirm zog sich sonst jede Tabelle quer über den Monitor, und die
@@ -117,6 +134,12 @@
 										<div class="flex flex-wrap items-center gap-1 text-xs text-base-content/60">
 											<span class="truncate">
 												{#if e.module}{e.mainExamer}, Ancode {e.ancode}{/if}
+											</span>
+											<span
+												class="tabular-nums"
+												title="so lange braucht die Prüfung ihre Räume: Beginn minus Vorlauf bis Ende plus Nachlauf"
+											>
+												· Räume {hhmm(e.roomsFrom)}–{hhmm(e.roomsUntil)}
 											</span>
 											{#if e.fixed}
 												<span

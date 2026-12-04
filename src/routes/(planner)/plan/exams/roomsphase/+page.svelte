@@ -87,6 +87,8 @@
 					unplacedReasons {
 						ancode
 						reason
+						module
+						mainExamer
 					}
 					hardViolations
 					cost
@@ -99,6 +101,7 @@
 						rbauSebSeats
 						roomsSaved
 						assumptions
+						warnings
 						slots {
 							starttime
 							tbauUsable
@@ -126,6 +129,8 @@
 								seats
 								fixed
 								carriedOver
+								roomsFrom
+								roomsUntil
 								rbauSeats
 								rooms {
 									room
