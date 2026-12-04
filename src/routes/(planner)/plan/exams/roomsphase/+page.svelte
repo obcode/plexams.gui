@@ -11,7 +11,11 @@
 	import * as env from '$app/env/public';
 	import WriteButton from '#lib/WriteButton.svelte';
 	import GenerationConfigFields from '#lib/semester/GenerationConfigFields.svelte';
-	import { ROOM_PHASE_A_WEIGHT_FIELDS } from '#lib/semester/generationConfig.ts';
+	import {
+		ROOM_PHASE_A_WEIGHT_FIELDS,
+		TBAU_CAPACITY_FIELDS
+	} from '#lib/semester/generationConfig.ts';
+	import ExamRoomsPhaseDetail from '#lib/exam/ExamRoomsPhaseDetail.svelte';
 	import ExamScheduleReportExtras from '#lib/exam/ExamScheduleReportExtras.svelte';
 	import ExamRoomsPhaseBadge from '#lib/exam/ExamRoomsPhaseBadge.svelte';
 	import PageIntro from '#lib/help/PageIntro.svelte';
@@ -90,6 +94,46 @@
 					seed
 					stoppedEarly
 					written
+					roomsPhase {
+						reductionPercent
+						rbauSebSeats
+						roomsSaved
+						assumptions
+						slots {
+							starttime
+							tbauUsable
+							tbauUsed
+							exahmUsed
+							sebTbauUsed
+							rbauUsed
+							rooms {
+								name
+								seats
+								usableSeats
+								exahm
+								seb
+								used
+								exams {
+									ancode
+									seats
+								}
+							}
+							exams {
+								ancode
+								module
+								mainExamer
+								kind
+								seats
+								fixed
+								carriedOver
+								rbauSeats
+								rooms {
+									room
+									seats
+								}
+							}
+						}
+					}
 				}
 			}
 		}
@@ -357,30 +401,39 @@
 		<span class="max-w-xl text-xs text-base-content/50">
 			Der Probelauf speichert nichts. „Planen &amp; speichern“ überschreibt die Termine aller
 			EXaHM/SEB-Prüfungen außer denen mit im Prüfungsplan fixiertem Termin; andere Prüfungen bleiben
-			unberührt. Mehr Durchläufe dauern länger und finden oft eine bessere Verteilung; derselbe
-			Startwert ergibt bei unveränderten Daten dasselbe Ergebnis.
+			unberührt. Gespeichert wird auch der Raumvorschlag (als vorgeplante Räume für die
+			Raumplanung); er ersetzt den Vorschlag des letzten Laufs, von Hand vorgeplante Räume bleiben.
+			Mehr Durchläufe dauern länger und finden oft eine bessere Verteilung; derselbe Startwert
+			ergibt bei unveränderten Daten dasselbe Ergebnis.
 		</span>
 	</div>
 
-	<!-- Phase-A-Solver-Gewicht (Teil der globalen generationConfig) -->
-	<details class="collapse-arrow collapse border border-base-300 bg-base-100">
-		<summary class="collapse-title text-sm font-medium">
-			⚙️ Feineinstellung (T-Bau)
+	<!-- T-Bau-Abzug + Phase-A-Solver-Gewicht (Teil der globalen generationConfig).
+	     Bewusst EIN Formular: zwei getrennte würden beim Speichern jeweils den
+	     beim Laden gelesenen Wert des anderen zurückschreiben. -->
+	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
+		<div class="text-sm font-medium">
+			T-Bau-Kapazität
 			<span class="font-normal text-base-content/50">
-				· gilt für alle Semester · wirkt ab dem nächsten Lauf
+				· gilt für alle Semester · wirkt ab dem nächsten Lauf, auch in der Raumplanung
 			</span>
-		</summary>
-		<div class="collapse-content flex flex-col gap-3">
-			<div class="max-w-3xl text-xs text-base-content/50">
-				Wirkt nur auf dieser Seite: Je höher der Wert, desto stärker füllt Plexams die gebuchten
-				T-Bau-Plätze. Die Voreinstellung passt in der Regel; nur bei Bedarf ändern.
-			</div>
-			<GenerationConfigFields
-				config={data.generationConfig}
-				sections={[{ cols: 'sm:grid-cols-2 xl:grid-cols-3', fields: ROOM_PHASE_A_WEIGHT_FIELDS }]}
-			/>
 		</div>
-	</details>
+		<div class="max-w-3xl text-xs text-base-content/50">
+			Im T-Bau funktionieren nicht alle Rechner. Deshalb plant Plexams jeden Raum nur bis zum
+			eingestellten Anteil; der Rest bleibt als Reserve frei. Erst speichern, dann den Lauf starten.
+			Das zweite Feld ist eine Feineinstellung: je höher, desto stärker füllt Plexams die gebuchten
+			T-Bau-Plätze – die Voreinstellung passt in der Regel.
+		</div>
+		<GenerationConfigFields
+			config={data.generationConfig}
+			sections={[
+				{
+					cols: 'sm:grid-cols-2 xl:grid-cols-3',
+					fields: [...TBAU_CAPACITY_FIELDS, ...ROOM_PHASE_A_WEIGHT_FIELDS]
+				}
+			]}
+		/>
+	</div>
 
 	{#if errorMsg}
 		<div class="alert alert-error" transition:fade>
@@ -413,6 +466,15 @@
 	<!-- Ergebnis-Report -->
 	{#if examReport}
 		{@const r = examReport}
+		{@const hardViolations = Array.isArray(r.hardViolations) ? r.hardViolations : []}
+		{@const infoByAncode = Object.fromEntries(
+			(r.roomsPhase?.slots ?? []).flatMap((/** @type {any} */ s) =>
+				s.exams.map((/** @type {any} */ e) => [
+					e.ancode,
+					{ module: e.module, mainExamer: e.mainExamer }
+				])
+			)
+		)}
 		<div class="flex flex-col gap-4" transition:fade>
 			<div class="flex flex-wrap items-center gap-3">
 				<h2 class="text-xl font-semibold">Ergebnis-Report</h2>
@@ -428,7 +490,7 @@
 			</div>
 
 			<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
-				{#each [{ label: 'Prüfungen', value: fmt(r.units) }, { label: 'eingeplant', value: fmt(r.placed) }, { label: 'fester Termin', value: fmt(r.fixed) }, { label: 'nicht im T-Bau', value: fmt(r.unplaced) }, { label: 'Strafpunkte', value: fmt(r.cost) }, { label: 'Durchläufe', value: fmt(r.iterations) }] as stat}
+				{#each [{ label: 'Prüfungen', value: fmt(r.units) }, { label: 'eingeplant', value: fmt(r.placed) }, { label: 'fester Termin', value: fmt(r.fixed) }, { label: 'nicht eingeplant', value: fmt(r.unplaced) }, { label: 'Strafpunkte', value: fmt(r.cost) }, { label: 'Durchläufe', value: fmt(r.iterations) }] as stat}
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
 						<div class="text-xs leading-tight text-base-content/60">{stat.label}</div>
 						<div class="text-lg font-semibold tabular-nums">{stat.value}</div>
@@ -436,12 +498,19 @@
 				{/each}
 			</div>
 
-			{#if r.hardViolations > 0}
+			{#if hardViolations.length}
 				<div class="alert alert-error py-2 text-sm">
-					<span>
-						<strong>{fmt(r.hardViolations)}</strong> harte Regel(n) verletzt, deshalb wurde nichts gespeichert.
-						Welche, steht im Verlauf oben.
-					</span>
+					<div class="flex flex-col gap-1">
+						<span>
+							<strong>{fmt(hardViolations.length)}</strong> harte Regel(n) verletzt – mit einem solchen
+							Ergebnis wird nichts gespeichert:
+						</span>
+						<ul class="ml-4 list-disc">
+							{#each hardViolations as v}
+								<li>{v}</li>
+							{/each}
+						</ul>
+					</div>
 				</div>
 			{/if}
 
@@ -449,6 +518,7 @@
 			<ExamScheduleReportExtras
 				exahmNtaAncodes={r.exahmNtaAncodes ?? []}
 				unplacedReasons={r.unplacedReasons ?? []}
+				{infoByAncode}
 			/>
 
 			{#if (r.unplacedReasons ?? []).length}
@@ -456,7 +526,7 @@
 			{:else if (r.unplacedAncodes ?? []).length}
 				<div class="flex flex-col gap-1 rounded-lg border border-warning/40 bg-warning/10 p-3">
 					<span class="text-sm font-medium">
-						Übrige SEB-Prüfungen — passten nicht in den T-Bau ({r.unplacedAncodes.length})
+						Nicht eingeplant ({r.unplacedAncodes.length})
 					</span>
 					<div class="flex flex-wrap gap-1">
 						{#each r.unplacedAncodes as a}
@@ -466,8 +536,12 @@
 				</div>
 			{:else}
 				<div class="alert alert-success py-2 text-sm">
-					<span>Alle EXaHM/SEB-Prüfungen im T-Bau untergebracht.</span>
+					<span>Alle EXaHM/SEB-Prüfungen haben einen Termin.</span>
 				</div>
+			{/if}
+
+			{#if r.roomsPhase}
+				<ExamRoomsPhaseDetail detail={r.roomsPhase} />
 			{/if}
 		</div>
 	{/if}

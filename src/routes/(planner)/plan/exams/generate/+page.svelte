@@ -848,11 +848,11 @@
 			</div>
 
 			<!-- harte Verletzungen (sollten 0 sein) -->
-			{#if r.hardViolations > 0}
+			{#if (r.hardViolations?.length ?? 0) > 0}
 				<div class="alert alert-error py-2 text-sm">
 					<span>
-						<strong>{fmt(r.hardViolations)}</strong> harte Regel(n) verletzt: Der Plan ist nicht gültig
-						und wird nicht gespeichert. Welche, steht im Verlauf oben.
+						<strong>{fmt(r.hardViolations.length)}</strong> harte Regel(n) verletzt: Der Plan ist nicht
+						gültig und wird nicht gespeichert. Welche, steht im Verlauf oben.
 					</span>
 				</div>
 			{:else}

@@ -620,6 +620,75 @@ export type ExamPlanningMailRecipient = {
   teacher: Teacher;
 };
 
+/** Detailed outcome of an EXaHM/SEB phase run. */
+export type ExamRoomsPhaseDetail = {
+  __typename?: 'ExamRoomsPhaseDetail';
+  /** the assumptions of the run, as German sentences for display. */
+  assumptions: Array<Scalars['String']['output']>;
+  /** SEB seats in the R-building labs, the limit for SEB overflow at one start time. */
+  rbauSebSeats: Scalars['Int']['output'];
+  /** share of every T-building room kept free (percent). */
+  reductionPercent: Scalars['Int']['output'];
+  /** true when the room proposal was saved as generated pre-planned rooms. */
+  roomsSaved: Scalars['Boolean']['output'];
+  /** every start time that holds an EXaHM/SEB exam or has T-building rooms booked, chronological. */
+  slots: Array<ExamRoomsPhaseSlot>;
+};
+
+export type ExamRoomsPhaseExam = {
+  __typename?: 'ExamRoomsPhaseExam';
+  ancode: Scalars['Int']['output'];
+  /** started at an earlier time and still holds its rooms here (long Nachlauf). */
+  carriedOver: Scalars['Boolean']['output'];
+  /** its time was fixed before the run (locked in the plan), not chosen by it. */
+  fixed: Scalars['Boolean']['output'];
+  /** EXAHM or SEB */
+  kind: Scalars['String']['output'];
+  mainExamer: Scalars['String']['output'];
+  module: Scalars['String']['output'];
+  rbauSeats: Scalars['Int']['output'];
+  rooms: Array<ExamRoomsPhaseRoomSeats>;
+  seats: Scalars['Int']['output'];
+};
+
+export type ExamRoomsPhaseRoom = {
+  __typename?: 'ExamRoomsPhaseRoom';
+  exahm: Scalars['Boolean']['output'];
+  exams: Array<ExamRoomsPhaseSeats>;
+  name: Scalars['String']['output'];
+  seats: Scalars['Int']['output'];
+  seb: Scalars['Boolean']['output'];
+  usableSeats: Scalars['Int']['output'];
+  used: Scalars['Int']['output'];
+};
+
+export type ExamRoomsPhaseRoomSeats = {
+  __typename?: 'ExamRoomsPhaseRoomSeats';
+  room: Scalars['String']['output'];
+  seats: Scalars['Int']['output'];
+};
+
+export type ExamRoomsPhaseSeats = {
+  __typename?: 'ExamRoomsPhaseSeats';
+  ancode: Scalars['Int']['output'];
+  seats: Scalars['Int']['output'];
+};
+
+export type ExamRoomsPhaseSlot = {
+  __typename?: 'ExamRoomsPhaseSlot';
+  exahmUsed: Scalars['Int']['output'];
+  exams: Array<ExamRoomsPhaseExam>;
+  /** SEB seats that go to the R-building labs. */
+  rbauUsed: Scalars['Int']['output'];
+  rooms: Array<ExamRoomsPhaseRoom>;
+  sebTbauUsed: Scalars['Int']['output'];
+  starttime: Scalars['Time']['output'];
+  /** usable booked T-building seats (after the reduction), every room once. */
+  tbauUsable: Scalars['Int']['output'];
+  /** T-building seats taken by EXaHM and SEB exams together. */
+  tbauUsed: Scalars['Int']['output'];
+};
+
 /** State of the EXaHM/SEB room phase (phase A) relative to phase B. */
 export type ExamRoomsPhaseState = {
   __typename?: 'ExamRoomsPhaseState';
@@ -722,6 +791,12 @@ export type ExamScheduleReport = {
   placed: Scalars['Int']['output'];
   /** conflicts that were in the saved plan but are gone in the generated one (diffStatus "resolved"). */
   resolvedConflicts: Array<ExamScheduleConflict>;
+  /**
+   * EXaHM/SEB phase only: what the run decided in detail -- which exam at which
+   * time in which T-building room, and the assumptions behind it. Null for the
+   * ordinary schedule run.
+   */
+  roomsPhase?: Maybe<ExamRoomsPhaseDetail>;
   /** the seed used — pass it back to reproduce this exact plan. */
   seed: Scalars['Int']['output'];
   stoppedEarly: Scalars['Boolean']['output'];
@@ -928,6 +1003,13 @@ export type GenerationConfig = {
   /** Terminplan (winter): exams must not start before this (HH:MM), e.g. 10:00. */
   slotTimeWinterEarliest: Scalars['String']['output'];
   startTemp: Scalars['Float']['output'];
+  /**
+   * T-building rooms: share of every room's seats (in percent, 0-90) kept free
+   * because computers are broken. Applies to the EXaHM/SEB phase and to room
+   * planning. Always set when read (default 10); nullable only so that a stored 0
+   * can be told from a config that predates the field.
+   */
+  tbauReductionPercent?: Maybe<Scalars['Int']['output']>;
   /** allowed deviation (minutes) from an invigilator's target workload. */
   toleranceMin: Scalars['Int']['output'];
   weightBeyondTolerance: Scalars['Float']['output'];
@@ -973,6 +1055,8 @@ export type GenerationConfigInput = {
   slotTimeWeight: Scalars['Float']['input'];
   slotTimeWinterEarliest: Scalars['String']['input'];
   startTemp: Scalars['Float']['input'];
+  /** optional so that an older client keeps working; omitted = keep the stored value. */
+  tbauReductionPercent?: InputMaybe<Scalars['Int']['input']>;
   toleranceMin: Scalars['Int']['input'];
   weightBeyondTolerance: Scalars['Float']['input'];
   weightCoverage: Scalars['Float']['input'];
@@ -3004,6 +3088,8 @@ export type PrePlannedInvigilation = {
 export type PrePlannedRoom = {
   __typename?: 'PrePlannedRoom';
   ancode: Scalars['Int']['output'];
+  /** written by the EXaHM/SEB phase as its room proposal (replaced by the next run), not entered by hand. */
+  generated: Scalars['Boolean']['output'];
   mtknr?: Maybe<Scalars['String']['output']>;
   reserve: Scalars['Boolean']['output'];
   roomName: Scalars['String']['output'];

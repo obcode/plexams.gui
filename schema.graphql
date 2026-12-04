@@ -738,6 +738,87 @@ type ExamPlanningMailRecipient {
   exams: [ExamPlanningMailExam!]!
 }
 
+"""Detailed outcome of an EXaHM/SEB phase run."""
+type ExamRoomsPhaseDetail {
+  """share of every T-building room kept free (percent)."""
+  reductionPercent: Int!
+
+  """
+  SEB seats in the R-building labs, the limit for SEB overflow at one start time.
+  """
+  rbauSebSeats: Int!
+
+  """the assumptions of the run, as German sentences for display."""
+  assumptions: [String!]!
+
+  """
+  every start time that holds an EXaHM/SEB exam or has T-building rooms booked, chronological.
+  """
+  slots: [ExamRoomsPhaseSlot!]!
+
+  """true when the room proposal was saved as generated pre-planned rooms."""
+  roomsSaved: Boolean!
+}
+
+type ExamRoomsPhaseExam {
+  ancode: Int!
+  module: String!
+  mainExamer: String!
+
+  """EXAHM or SEB"""
+  kind: String!
+  seats: Int!
+
+  """
+  its time was fixed before the run (locked in the plan), not chosen by it.
+  """
+  fixed: Boolean!
+
+  """
+  started at an earlier time and still holds its rooms here (long Nachlauf).
+  """
+  carriedOver: Boolean!
+  rooms: [ExamRoomsPhaseRoomSeats!]!
+  rbauSeats: Int!
+}
+
+type ExamRoomsPhaseRoom {
+  name: String!
+  seats: Int!
+  usableSeats: Int!
+  exahm: Boolean!
+  seb: Boolean!
+  used: Int!
+  exams: [ExamRoomsPhaseSeats!]!
+}
+
+type ExamRoomsPhaseRoomSeats {
+  room: String!
+  seats: Int!
+}
+
+type ExamRoomsPhaseSeats {
+  ancode: Int!
+  seats: Int!
+}
+
+type ExamRoomsPhaseSlot {
+  starttime: Time!
+  rooms: [ExamRoomsPhaseRoom!]!
+  exams: [ExamRoomsPhaseExam!]!
+
+  """usable booked T-building seats (after the reduction), every room once."""
+  tbauUsable: Int!
+
+  """T-building seats taken by EXaHM and SEB exams together."""
+  tbauUsed: Int!
+  exahmUsed: Int!
+  sebTbauUsed: Int!
+
+  """SEB seats that go to the R-building labs."""
+  rbauUsed: Int!
+}
+
 """State of the EXaHM/SEB room phase (phase A) relative to phase B."""
 type ExamRoomsPhaseState {
   """
@@ -885,6 +966,13 @@ type ExamScheduleReport {
   why each unplaced exam could not be scheduled (empty when everything was placed).
   """
   unplacedReasons: [UnplacedExamReason!]!
+
+  """
+  EXaHM/SEB phase only: what the run decided in detail -- which exam at which
+  time in which T-building room, and the assumptions behind it. Null for the
+  ordinary schedule run.
+  """
+  roomsPhase: ExamRoomsPhaseDetail
 }
 
 type ExamSpreadStatistics {
@@ -1158,6 +1246,14 @@ type GenerationConfig {
   preplanCapacityFactor: Float!
 
   """
+  T-building rooms: share of every room's seats (in percent, 0-90) kept free
+  because computers are broken. Applies to the EXaHM/SEB phase and to room
+  planning. Always set when read (default 10); nullable only so that a stored 0
+  can be told from a config that predates the field.
+  """
+  tbauReductionPercent: Int
+
+  """
   Room plan: whether/how the summer heat constraints apply (default AUTO by semester).
   """
   roomHeatMode: RoomHeatConstraintMode!
@@ -1233,6 +1329,11 @@ input GenerationConfigInput {
   examHole: Float!
   examClosenessFalloffMin: Float!
   preplanCapacityFactor: Float!
+
+  """
+  optional so that an older client keeps working; omitted = keep the stored value.
+  """
+  tbauReductionPercent: Int
   roomHeatMode: RoomHeatConstraintMode!
   roomUnplaced: Float!
   roomBuffer: Float!
@@ -3064,6 +3165,11 @@ type PrePlannedRoom {
   Optional exact number of students planned for this room; taken verbatim when generating.
   """
   seats: Int
+
+  """
+  written by the EXaHM/SEB phase as its room proposal (replaced by the next run), not entered by hand.
+  """
+  generated: Boolean!
 }
 
 type PreplanOverview {

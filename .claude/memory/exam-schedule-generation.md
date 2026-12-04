@@ -19,3 +19,20 @@ Zweistufig (beide unter Terminplanung, Phase 1):
 - **Read-only Constraints**: Query `examScheduleConstraints { name title description kind weight tier }`, nach `tier` sortiert, nur Anzeige.
 - **Konflikt-Loop** (Komponente `src/lib/exam/ExamConflictsPanel.svelte`): Quelle nach einem Lauf `examReport.conflicts` (auch Probelauf), sonst `examScheduleConflicts` aus dem Load. Konflikt-Felder: `ancode/module/mainExamer/groups/isRepeaterExam` je Prüfung, `slot1/slot2 { dayNumber slotNumber starttime }`, `studentCount`, `proximity` (nur SAME_SLOT/ADJACENT/SAME_DAY — kein NEXT_DAY; Folgetag nur im Qualitäts-Panel), `canShareSlot`, `infoOnly` (beide extern → eigener Info-Abschnitt, nichts änderbar), `affectedStudents { mtknr name program group autoAccepted decision accepted }`. **Bewertung ist per-Studierendem** (kein Pair-Rating mehr): `setStudentConflictDecision(a,b,mtknr, decision: ACCEPT|VETO)` / `removeStudentConflictDecision`; Enum `ConflictDecision {ACCEPT,VETO}`. `autoAccepted` (Wiederholer) = automatisch akzeptiert, per VETO aufhebbar; `accepted` = effektiv (ACCEPT oder auto-ohne-Veto). Alle: `studentConflictDecisions { ancode1 ancode2 mtknr decision }`. canShareSlot (Parallelsektionen, nur bei Fehlanmeldung sinnvoll) via `canShareSlotSuggestions`→`setExamsCanShareSlot`, Liste `examsCanShareSlot`, `removeExamsCanShareSlot`. API-Proxies unter /api/. Diff (weg/geblieben/neu) vergleicht die Konfliktliste vor/nach dem Schreiblauf im Client (optimistischer Patch, da examReport-Snapshot).
 - Planning-State-Punkt `examScheduleGenerated` (Phase 1) wird beim Schreiben automatisch gesetzt und erscheint backend-getrieben auf der Startseite.
+
+**Update 2026-12-04 — Phase A shows what it decided.** `/plan/exams/roomsphase` now selects
+`examReport.roomsPhase` and renders it with `src/lib/exam/ExamRoomsPhaseDetail.svelte`: the
+run's assumptions, then one card per start time (exams with kind, seats, T-Bau rooms and
+R-Bau overflow; room chips "used of usable (seats)"), plus booked-but-unused start times.
+`unplaced` no longer means "SEB that did not fit the T-Bau" — since the backend's shared
+T-Bau pool any exam can be unplaced and SEB overflow is reported per start time instead.
+The T-Bau reduction (`tbauReductionPercent`, `TBAU_CAPACITY_FIELDS`) sits in ONE
+`GenerationConfigFields` instance together with `examTbauFill`: two instances on a page
+each write back the other's value as it was when the page loaded. The input field is
+optional in `GenerationConfigInput`; `toGenerationConfigInput` sends `null` when the loaded
+config has no value, so the backend keeps what is stored.
+Fixed on both generate pages: `hardViolations` is a list — `r.hardViolations > 0` was never
+true, so the alert never showed.
+Browser check against a local backend: open the page as `http://localhost:5173`, not
+`127.0.0.1` — the backend's websocket origin check only allows `localhost`, and the
+subscription otherwise fails with a 400 that looks like a dropped connection.

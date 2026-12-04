@@ -44,6 +44,7 @@ export const GENERATION_CONFIG_FIELDS = `
 	examHole
 	examClosenessFalloffMin
 	preplanCapacityFactor
+	tbauReductionPercent
 	roomHeatMode
 	roomUnplaced
 	roomBuffer
@@ -150,6 +151,19 @@ export const EXAM_SCHEDULE_WEIGHT_FIELDS: GenerationConfigField[] = [
  * Terminplan Phase A (EXaHM/SEB in den T-Bau, Seite „EXaHM/SEB in T-Bau
  * planen"). Nur hier relevant.
  */
+/**
+ * T-Bau-Abzug: Anteil jedes T-Bau-Raums, der wegen defekter Rechner frei
+ * bleibt. Gilt für die EXaHM/SEB-Phase und die Raumplanung.
+ */
+export const TBAU_CAPACITY_FIELDS: GenerationConfigField[] = [
+	{
+		key: 'tbauReductionPercent',
+		label: 'T-Bau-Abzug in %',
+		int: true,
+		hint: 'So viel Prozent der Plätze jedes T-Bau-Raums bleiben frei (defekte Rechner). 0 = Räume voll belegen; höchstens 90.'
+	}
+];
+
 export const ROOM_PHASE_A_WEIGHT_FIELDS: GenerationConfigField[] = [
 	{
 		key: 'examTbauFill',
@@ -352,6 +366,11 @@ export function toGenerationConfigInput(config: AnyConfig | null, overrides: Any
 		examClosenessFalloffMin: num(c.examClosenessFalloffMin),
 		// Pre-Plan
 		preplanCapacityFactor: num(c.preplanCapacityFactor),
+		// optional im Input: fehlt der Wert (alte Config im Speicher), behält das Backend den gespeicherten
+		tbauReductionPercent:
+			c.tbauReductionPercent === null || c.tbauReductionPercent === undefined
+				? null
+				: int(c.tbauReductionPercent),
 		// Raumplanung (auf der Seite „Räume generieren" editiert)
 		roomHeatMode: (c.roomHeatMode as string) ?? 'AUTO',
 		roomUnplaced: num(c.roomUnplaced),
