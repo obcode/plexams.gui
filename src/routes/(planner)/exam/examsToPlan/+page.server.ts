@@ -20,6 +20,8 @@ export const load: PageServerLoad = async () => {
 					online
 					excludeDays
 					possibleDays
+					fixedDay
+					fixedTime
 					sameSlot
 					planWithoutRegs
 					ignoreJointSlots

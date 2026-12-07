@@ -141,6 +141,10 @@
 					allowedRooms: form.allowedRooms,
 					excludeDays,
 					possibleDays: c.possibleDays ?? [],
+					// Not editable here, but addConstraints replaces the whole record: without
+					// them a fixed day or time from the CSV import is gone after any save.
+					fixedDay: c.fixedDay ?? null,
+					fixedTime: c.fixedTime ?? null,
 					sameSlot: form.sameSlot,
 					planWithoutRegs: form.planWithoutRegs,
 					ignoreJointSlots: form.ignoreJointSlots,
@@ -174,6 +178,8 @@
 				online: form.notPlannedByMe ? false : form.online,
 				excludeDays: form.notPlannedByMe ? [] : excludeDays,
 				possibleDays: form.notPlannedByMe ? [] : (c.possibleDays ?? []),
+				fixedDay: form.notPlannedByMe ? null : (c.fixedDay ?? null),
+				fixedTime: form.notPlannedByMe ? null : (c.fixedTime ?? null),
 				sameSlot: form.notPlannedByMe ? [] : form.sameSlot,
 				planWithoutRegs: form.notPlannedByMe ? false : form.planWithoutRegs,
 				ignoreJointSlots: form.notPlannedByMe ? false : form.ignoreJointSlots,
