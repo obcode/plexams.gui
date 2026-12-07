@@ -350,7 +350,7 @@
 			items: [
 				{ href: '/hilfe', label: '❓ Hilfe' },
 				{ href: '/validate', label: '✅ Validierung (alle Bereiche)' },
-				{ href: '/download', label: '⬇️ Downloads & Exporte' },
+				{ href: '/exports', label: '⬇️ Downloads & Exporte' },
 				{ href: '/todos', label: '☑️ Todos' },
 				{ href: '/jira', label: '🎫 Jira' },
 				{ href: '/log', label: '🧾 Änderungsprotokoll' }

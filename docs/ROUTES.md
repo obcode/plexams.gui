@@ -76,7 +76,7 @@ prüft, dass jedes Ziel als Route existiert.
 |                  | Special Interests                   | `email/specialInterests/`        | `email/`                      | `api/email/`                                   |
 | **Werkzeuge**    | Hilfe                               | `hilfe/`                         | —                             | —                                              |
 |                  | Validierung (alle Bereiche)         | `validate/`                      | `validation/`                 | —                                              |
-|                  | Downloads & Exporte                 | `download/`                      | `download/`                   | — (REST `/download/*`, kein GraphQL)           |
+|                  | Downloads & Exporte                 | `exports/`                       | `download/`                   | — (REST `/download/*`, kein GraphQL)           |
 |                  | Todos                               | `todos/`                         | `todo/`                       | `api/todo/`                                    |
 |                  | Jira                                | `jira/`                          | `jira/`                       | `api/jira/` (+ REST `/upload/jira-attachment`) |
 |                  | Änderungsprotokoll                  | `log/`                           | —                             | `api/log/`                                     |

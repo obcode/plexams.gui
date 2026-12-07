@@ -228,7 +228,7 @@
 								{#if backup.lastChangeAt}(zuletzt {fmt(backup.lastChangeAt)}){/if}.
 							</span>
 						</div>
-						<a class="btn btn-warning btn-sm w-fit" href="/download">
+						<a class="btn btn-warning btn-sm w-fit" href="/exports">
 							⬇️ Semester-Dump herunterladen
 						</a>
 					{:else}
