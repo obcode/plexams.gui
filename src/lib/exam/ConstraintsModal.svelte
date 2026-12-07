@@ -82,6 +82,8 @@
 		sameSlot: [...(c.sameSlot ?? [])],
 		// trotz 0 Anmeldungen in den Terminplan-Generator aufnehmen
 		planWithoutRegs: !!c.planWithoutRegs,
+		// nicht auf die reservierten Zeiten gemeinsamer Studiengänge beschränken
+		ignoreJointSlots: !!c.ignoreJointSlots,
 		/** @type {number | string} Ancode, von dem Termin und Raum übernommen werden ('' = keiner) */
 		sameTimeAndRoomAs: c.sameTimeAndRoomAs ?? ''
 	});
@@ -141,6 +143,7 @@
 					possibleDays: c.possibleDays ?? [],
 					sameSlot: form.sameSlot,
 					planWithoutRegs: form.planWithoutRegs,
+					ignoreJointSlots: form.ignoreJointSlots,
 					sameTimeAndRoomAs: Number(form.sameTimeAndRoomAs) || null,
 					maxStudents: Number(form.maxStudents) || null,
 					additionalSeats: Number(form.additionalSeats) || null,
@@ -173,6 +176,7 @@
 				possibleDays: form.notPlannedByMe ? [] : (c.possibleDays ?? []),
 				sameSlot: form.notPlannedByMe ? [] : form.sameSlot,
 				planWithoutRegs: form.notPlannedByMe ? false : form.planWithoutRegs,
+				ignoreJointSlots: form.notPlannedByMe ? false : form.ignoreJointSlots,
 				sameTimeAndRoomAs: form.notPlannedByMe ? null : Number(form.sameTimeAndRoomAs) || null,
 				roomConstraints: form.notPlannedByMe
 					? null
@@ -284,6 +288,26 @@
 						übernommen und mit ihr im ZPA veröffentlicht; verschoben wird nur die andere.
 					</span>
 				</label>
+			</div>
+
+			<!-- Gemeinsame Studiengänge: Beschränkung auf die reservierten Zeiten aufheben -->
+			<div class="flex flex-col gap-1 rounded-lg border border-base-300 p-2">
+				<span class="text-xs font-medium text-base-content/60">Gemeinsame Studiengänge</span>
+				<label class="flex cursor-pointer items-center gap-2 text-sm">
+					<input
+						type="checkbox"
+						class="checkbox checkbox-sm"
+						bind:checked={form.ignoreJointSlots}
+					/>
+					reservierte Zeiten ignorieren
+				</label>
+				<span class="text-xs text-base-content/50">
+					Sind Studierende eines gemeinsamen Studiengangs (z. B. MUC.DAI) angemeldet, plant der
+					Generator die Prüfung sonst nur in den für diesen Studiengang reservierten Zeiten. Mit
+					dieser Vorgabe darf sie auf jeden Termin. Die Konflikte dieser Studierenden mit ihren
+					anderen Prüfungen zählen weiterhin. Gedacht für Prüfungen, in denen nur wenige solche
+					Studierende sitzen.
+				</span>
 			</div>
 
 			<!-- Raum / Art -->

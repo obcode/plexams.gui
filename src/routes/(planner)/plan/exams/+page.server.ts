@@ -108,6 +108,7 @@ export const load: PageServerLoad = async () => {
 					fixedTime
 					sameSlot
 					planWithoutRegs
+					ignoreJointSlots
 					sameTimeAndRoomAs
 					online
 					roomConstraints {

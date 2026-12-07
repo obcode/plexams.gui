@@ -64,6 +64,7 @@ export const POST: RequestHandler = async ({ request }) => {
 						fixedTime
 						sameSlot
 						planWithoutRegs
+						ignoreJointSlots
 						sameTimeAndRoomAs
 						online
 						roomConstraints {

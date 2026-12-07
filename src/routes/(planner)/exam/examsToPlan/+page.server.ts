@@ -22,6 +22,7 @@ export const load: PageServerLoad = async () => {
 					possibleDays
 					sameSlot
 					planWithoutRegs
+					ignoreJointSlots
 					sameTimeAndRoomAs
 					roomConstraints {
 						allowedRooms

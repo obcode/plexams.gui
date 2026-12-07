@@ -274,6 +274,14 @@
 						folgt {exam.constraints.sameTimeAndRoomAs}
 					</span>
 				{/if}
+				{#if exam.constraints?.ignoreJointSlots}
+					<span
+						class="badge badge-ghost badge-sm"
+						title="wird nicht auf die reservierten Zeiten der gemeinsamen Studiengänge beschränkt; Konflikte zählen weiterhin"
+					>
+						ohne reserv. Zeiten
+					</span>
+				{/if}
 				{#if exam.constraints && exam.constraints.notPlannedByMe}
 					<span class="badge badge-outline badge-sm">
 						nicht von mir geplant{notMeFk ? ` · ${notMeFk}` : ''}

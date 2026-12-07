@@ -419,6 +419,13 @@ type Constraints {
   registrations and is written together with another one.
   """
   sameTimeAndRoomAs: Int
+
+  """
+  Plan this exam at any time although students of a joint study program (e.g. MUC.DAI)
+  are registered: the schedule generator does not restrict it to that program's reserved
+  times. The students' conflicts with their other exams still count.
+  """
+  ignoreJointSlots: Boolean!
   roomConstraints: RoomConstraints
 }
 
@@ -442,6 +449,11 @@ input ConstraintsInput {
 
   """ancode of the exam whose time and rooms this exam takes over."""
   sameTimeAndRoomAs: Int
+
+  """
+  do not restrict this exam to the reserved times of joint study programs.
+  """
+  ignoreJointSlots: Boolean
   placesWithSocket: Boolean
   lab: Boolean
   exahm: Boolean

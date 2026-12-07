@@ -109,6 +109,7 @@
 			(c.possibleDays ?? []).length ||
 			(c.sameSlot ?? []).length ||
 			c.planWithoutRegs ||
+			c.ignoreJointSlots ||
 			c.sameTimeAndRoomAs ||
 			roomSet(c.roomConstraints));
 	// andere Constraints außer notPlannedByMe (das schließt alle anderen aus)
@@ -121,6 +122,7 @@
 			(c.possibleDays ?? []).length ||
 			(c.sameSlot ?? []).length ||
 			c.planWithoutRegs ||
+			c.ignoreJointSlots ||
 			c.sameTimeAndRoomAs ||
 			roomSet(c.roomConstraints));
 	const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -825,6 +827,12 @@
 									title="wird trotz 0 Anmeldungen geplant"
 								>
 									trotz 0 Anm.
+								</span>{/if}
+							{#if c?.ignoreJointSlots}<span
+									class="badge badge-ghost badge-sm"
+									title="wird nicht auf die reservierten Zeiten der gemeinsamen Studiengänge beschränkt; Konflikte zählen weiterhin"
+								>
+									ohne reserv. Zeiten
 								</span>{/if}
 							{#if c?.roomConstraints?.maxStudents}<span class="badge badge-ghost badge-sm">
 									max {c.roomConstraints.maxStudents}

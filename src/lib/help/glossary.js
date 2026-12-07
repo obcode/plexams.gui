@@ -150,7 +150,7 @@ export const GLOSSARY = [
 		id: 'gemeinsame-studiengaenge',
 		term: 'Gemeinsame Studiengänge',
 		short: 'Studiengänge mit anderen Fakultäten, zum Beispiel MUC.DAI.',
-		long: 'Gemeinsame Studiengänge (zum Beispiel MUC.DAI und MUC.HEALTH) werden mit anderen Fakultäten zusammen angeboten. Ihre Studierenden schreiben Prüfungen mehrerer Fakultäten. Deshalb importiert Plexams auch die Prüfungen der anderen Fakultäten und hält für diese Studiengänge teils eigene Zeiten frei.'
+		long: 'Gemeinsame Studiengänge (zum Beispiel MUC.DAI und MUC.HEALTH) werden mit anderen Fakultäten zusammen angeboten. Ihre Studierenden schreiben Prüfungen mehrerer Fakultäten. Deshalb importiert Plexams auch die Prüfungen der anderen Fakultäten und hält für diese Studiengänge teils eigene Zeiten frei. Jede Prüfung, zu der Studierende eines solchen Studiengangs angemeldet sind, plant der Generator nur in diesen reservierten Zeiten. Sitzen in einer großen Prüfung nur wenige davon, hebt die Vorgabe „reservierte Zeiten ignorieren" das für diese eine Prüfung auf; die Konflikte dieser Studierenden mit ihren anderen Prüfungen zählen weiterhin.'
 	},
 	{
 		id: 'fk',

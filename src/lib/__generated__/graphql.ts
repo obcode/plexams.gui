@@ -336,6 +336,12 @@ export type Constraints = {
   fixedDay?: Maybe<Scalars['Time']['output']>;
   fixedTime?: Maybe<Scalars['Time']['output']>;
   /**
+   * Plan this exam at any time although students of a joint study program (e.g. MUC.DAI)
+   * are registered: the schedule generator does not restrict it to that program's reserved
+   * times. The students' conflicts with their other exams still count.
+   */
+  ignoreJointSlots: Scalars['Boolean']['output'];
+  /**
    * fixed exam location/campus, e.g. "Campus Pasing"; empty = default campus
    * (Lothstraße). Used for a minimum travel gap between exams at different campuses.
    */
@@ -366,6 +372,8 @@ export type ConstraintsInput = {
   excludeDays?: InputMaybe<Array<Scalars['Time']['input']>>;
   fixedDay?: InputMaybe<Scalars['Time']['input']>;
   fixedTime?: InputMaybe<Scalars['Time']['input']>;
+  /** do not restrict this exam to the reserved times of joint study programs. */
+  ignoreJointSlots?: InputMaybe<Scalars['Boolean']['input']>;
   kdpJiraURL?: InputMaybe<Scalars['String']['input']>;
   lab?: InputMaybe<Scalars['Boolean']['input']>;
   location?: InputMaybe<Scalars['String']['input']>;

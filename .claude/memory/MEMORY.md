@@ -27,3 +27,4 @@
 - [User-facing texts](user-facing-texts.md) — writing rules for beginner-proof descriptions and messages; PageIntro/Term/glossary/workflow help blocks; error codes → German via plannerErrors.js, never match backend text
 - [exam follower constraint](exam-follower-constraint.md) — modal box "Prüfung ohne Anmeldungen", list/plan badges for sameTimeAndRoomAs; modal must always send both fields (2026-11-30)
 - [Abfragen gegen das Schema prüfen](validate-queries-against-schema.md) — `pnpm check` prüft die gql-Strings nicht; ein falsches Feld legt die ganze Seite lahm (2026-12-02); vier alte ungültige Abfragen gefunden
+- [ignoreJointSlots](ignore-joint-slots.md) — modal box "Gemeinsame Studiengänge", badges "ohne reserv. Zeiten"; backend must be deployed before the GUI (2026-12-07)
