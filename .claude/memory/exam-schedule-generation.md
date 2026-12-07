@@ -47,3 +47,14 @@ load share one selection set, `EXAM_ROOMS_PHASE_REPORT_FIELDS` in
 never has `conflicts`/`resolvedConflicts` (the backend drops them), so do not ask for them
 here. The fade-out keeps the old report in the DOM for ~400 ms after a new run starts; a
 Playwright check that looks sooner still sees it. Phase B and the room run keep nothing yet.
+
+**Update 2026-12-07 — a small SEB rest stays in the T-building.** New generation setting
+`tbauBorrowSeats` ("Kleiner Überlauf bleibt im T-Bau (Plätze)", in `TBAU_CAPACITY_FIELDS`,
+nullable in the input like `tbauReductionPercent`). The report says where it was used:
+slot and room `reserveUsed`, exam `reserveSeats`. **`tbauUsed` and a room's `used` include
+those seats**, so they may exceed `tbauUsable`/`usableSeats` without anything being wrong —
+`ExamRoomsPhaseDetail` subtracts the reserve before it decides whether a badge or bar turns
+red, and shows it as an info badge "+ n aus der Reserve" and "31/31 +1" under the room. A
+report kept by an older backend has none of these fields in its data; the backend then
+answers 0. The settings box on the page explains its fields by position ("zweites Feld",
+"drittes Feld") — adding a field there means rewording that paragraph.

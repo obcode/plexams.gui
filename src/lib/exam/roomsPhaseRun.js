@@ -25,6 +25,7 @@ export const EXAM_ROOMS_PHASE_REPORT_FIELDS = `
 	roomsPhase {
 		reductionPercent
 		rbauSebSeats
+		borrowSeats
 		roomsSaved
 		assumptions
 		warnings
@@ -35,6 +36,7 @@ export const EXAM_ROOMS_PHASE_REPORT_FIELDS = `
 			exahmUsed
 			sebTbauUsed
 			rbauUsed
+			reserveUsed
 			rooms {
 				name
 				seats
@@ -42,6 +44,7 @@ export const EXAM_ROOMS_PHASE_REPORT_FIELDS = `
 				exahm
 				seb
 				used
+				reserveUsed
 				exams {
 					ancode
 					seats
@@ -58,6 +61,7 @@ export const EXAM_ROOMS_PHASE_REPORT_FIELDS = `
 				roomsFrom
 				roomsUntil
 				rbauSeats
+				reserveSeats
 				rooms {
 					room
 					seats

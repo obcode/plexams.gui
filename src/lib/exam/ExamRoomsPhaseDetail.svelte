@@ -1,17 +1,18 @@
 <script>
 	// Was die EXaHM/SEB-Phase im Einzelnen entschieden hat (examReport.roomsPhase):
 	// je Termin die gebuchten T-Bau-Räume, welche Prüfung wo sitzt, was in den
-	// R-Bau geht – und die Annahmen dahinter. Damit man für das Ergebnis nicht
+	// R-Bau geht (oder als kleiner Rest im T-Bau auf sonst frei gehaltenen Plätzen
+	// bleibt) – und die Annahmen dahinter. Damit man für das Ergebnis nicht
 	// erst in den Prüfungsplan wechseln muss. Reine Anzeige; alle Zahlen kommen
 	// fertig aus dem Backend.
 	import { mkDateTimeShort } from '#lib/jshelper/misc.js';
 
 	/**
 	 * @typedef {{ ancode: number, seats: number }} RoomExam
-	 * @typedef {{ name: string, seats: number, usableSeats: number, exahm: boolean, seb: boolean, used: number, exams: RoomExam[] }} Room
-	 * @typedef {{ ancode: number, module: string, mainExamer: string, kind: string, seats: number, fixed: boolean, carriedOver: boolean, roomsFrom: string, roomsUntil: string, rbauSeats: number, rooms: { room: string, seats: number }[] }} Exam
-	 * @typedef {{ starttime: string, tbauUsable: number, tbauUsed: number, exahmUsed: number, sebTbauUsed: number, rbauUsed: number, rooms: Room[], exams: Exam[] }} Slot
-	 * @typedef {{ reductionPercent: number, rbauSebSeats: number, roomsSaved: boolean, assumptions: string[], warnings: string[], slots: Slot[] }} Detail
+	 * @typedef {{ name: string, seats: number, usableSeats: number, exahm: boolean, seb: boolean, used: number, reserveUsed?: number, exams: RoomExam[] }} Room
+	 * @typedef {{ ancode: number, module: string, mainExamer: string, kind: string, seats: number, fixed: boolean, carriedOver: boolean, roomsFrom: string, roomsUntil: string, rbauSeats: number, reserveSeats?: number, rooms: { room: string, seats: number }[] }} Exam
+	 * @typedef {{ starttime: string, tbauUsable: number, tbauUsed: number, exahmUsed: number, sebTbauUsed: number, rbauUsed: number, reserveUsed?: number, rooms: Room[], exams: Exam[] }} Slot
+	 * @typedef {{ reductionPercent: number, rbauSebSeats: number, borrowSeats?: number, roomsSaved: boolean, assumptions: string[], warnings: string[], slots: Slot[] }} Detail
 	 */
 
 	/** @type {{ detail: Detail }} */
@@ -71,7 +72,8 @@
 	     halten sie über alle Karten gleich. -->
 	<div class="grid grid-cols-1 gap-4 xl:grid-cols-2 min-[2200px]:grid-cols-3">
 		{#each used as slot}
-			{@const over = slot.tbauUsed > slot.tbauUsable}
+			{@const reserve = slot.reserveUsed ?? 0}
+			{@const over = slot.tbauUsed - reserve > slot.tbauUsable}
 			<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 				<div class="flex flex-wrap items-center gap-2">
 					<span class="text-base font-semibold">{mkDateTimeShort(slot.starttime)}</span>
@@ -80,8 +82,18 @@
 							class="badge tabular-nums {over ? 'badge-error' : 'badge-outline'}"
 							title="belegte von nutzbaren Plätzen im T-Bau (Abzug schon berücksichtigt)"
 						>
-							T-Bau {slot.tbauUsed} von {slot.tbauUsable}
+							T-Bau {slot.tbauUsed - reserve} von {slot.tbauUsable}
 						</span>
+						{#if reserve}
+							<span
+								class="badge badge-info tabular-nums"
+								title="Kleiner Überlauf: {reserve === 1
+									? 'dieser SEB-Platz bleibt'
+									: 'diese SEB-Plätze bleiben'} im T-Bau, auf Plätzen, die sonst wegen defekter Rechner frei gehalten werden. Dafür wird kein Raum im R-Bau gebraucht."
+							>
+								+ {reserve} aus der Reserve
+							</span>
+						{/if}
 					{:else}
 						<span
 							class="badge badge-warning"
@@ -178,6 +190,14 @@
 														<span>{r.seats}</span>
 													</div>
 												{/each}
+												{#if e.reserveSeats}
+													<div
+														class="text-xs text-info"
+														title="Plätze, die sonst wegen defekter Rechner frei gehalten werden – so bleibt die Prüfung ganz im T-Bau"
+													>
+														davon {e.reserveSeats} aus der Reserve
+													</div>
+												{/if}
 											</div>
 										{:else}
 											<span class="text-base-content/50">–</span>
@@ -196,19 +216,28 @@
 						class="mt-auto grid grid-cols-2 gap-x-4 gap-y-2 border-t border-base-200 pt-3 sm:grid-cols-4"
 					>
 						{#each slot.rooms as r}
+							{@const lent = r.reserveUsed ?? 0}
 							<div
 								class="flex flex-col gap-1"
-								title="{r.name}: {r.used} von {r.usableSeats} nutzbaren Plätzen belegt ({r.seats} Plätze im Raum)"
+								title="{r.name}: {r.used - lent} von {r.usableSeats} nutzbaren Plätzen belegt{lent
+									? `, dazu ${lent} aus der Reserve`
+									: ''} ({r.seats} Plätze im Raum)"
 							>
 								<div class="flex items-baseline justify-between gap-1 text-xs">
 									<span class="font-medium">{r.name}</span>
-									<span class="tabular-nums text-base-content/60">{r.used}/{r.usableSeats}</span>
+									<span class="tabular-nums text-base-content/60">
+										{r.used - lent}/{r.usableSeats}{#if lent}<span class="text-info">
+												+{lent}
+											</span>{/if}
+									</span>
 								</div>
 								<progress
-									class="progress h-1.5 w-full {r.used > r.usableSeats
+									class="progress h-1.5 w-full {r.used - lent > r.usableSeats
 										? 'progress-error'
-										: 'progress-primary'}"
-									value={r.used}
+										: lent
+											? 'progress-info'
+											: 'progress-primary'}"
+									value={r.used - lent}
 									max={r.usableSeats}
 								></progress>
 							</div>

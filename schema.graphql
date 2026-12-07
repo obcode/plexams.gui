@@ -760,6 +760,12 @@ type ExamRoomsPhaseDetail {
   """
   rbauSebSeats: Int!
 
+  """
+  largest SEB overflow of a start time that stays in the T-building and uses the
+  reserve (generation config tbauBorrowSeats).
+  """
+  borrowSeats: Int!
+
   """the assumptions of the run, as German sentences for display."""
   assumptions: [String!]!
 
@@ -804,6 +810,11 @@ type ExamRoomsPhaseExam {
   roomsUntil: Time!
   rooms: [ExamRoomsPhaseRoomSeats!]!
   rbauSeats: Int!
+
+  """
+  how many of its T-building seats come from the reserve (already contained in rooms).
+  """
+  reserveSeats: Int!
 }
 
 type ExamRoomsPhaseRoom {
@@ -813,6 +824,11 @@ type ExamRoomsPhaseRoom {
   exahm: Boolean!
   seb: Boolean!
   used: Int!
+
+  """
+  how many of the used seats come from the reserve, i.e. lie above usableSeats.
+  """
+  reserveUsed: Int!
   exams: [ExamRoomsPhaseSeats!]!
 }
 
@@ -855,6 +871,11 @@ type ExamRoomsPhaseSlot {
 
   """SEB seats that go to the R-building labs."""
   rbauUsed: Int!
+
+  """
+  SEB seats taken from the T-building reserve (part of tbauUsed and sebTbauUsed, on top of tbauUsable).
+  """
+  reserveUsed: Int!
 }
 
 """State of the EXaHM/SEB room phase (phase A) relative to phase B."""
@@ -1292,6 +1313,15 @@ type GenerationConfig {
   tbauReductionPercent: Int
 
   """
+  EXaHM/SEB phase: a SEB overflow of at most this many seats per start time
+  stays in the T-building and takes seats from the reserve
+  (tbauReductionPercent) instead of going to the R-building -- at most half of a
+  room's reserve. 0 = every overflow goes to the R-building. Always set when
+  read (default 3); nullable for the same reason as tbauReductionPercent.
+  """
+  tbauBorrowSeats: Int
+
+  """
   Room plan: whether/how the summer heat constraints apply (default AUTO by semester).
   """
   roomHeatMode: RoomHeatConstraintMode!
@@ -1372,6 +1402,11 @@ input GenerationConfigInput {
   optional so that an older client keeps working; omitted = keep the stored value.
   """
   tbauReductionPercent: Int
+
+  """
+  optional so that an older client keeps working; omitted = keep the stored value.
+  """
+  tbauBorrowSeats: Int
   roomHeatMode: RoomHeatConstraintMode!
   roomUnplaced: Float!
   roomBuffer: Float!

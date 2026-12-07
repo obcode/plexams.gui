@@ -633,6 +633,11 @@ export type ExamRoomsPhaseDetail = {
   __typename?: 'ExamRoomsPhaseDetail';
   /** the assumptions of the run, as German sentences for display. */
   assumptions: Array<Scalars['String']['output']>;
+  /**
+   * largest SEB overflow of a start time that stays in the T-building and uses the
+   * reserve (generation config tbauBorrowSeats).
+   */
+  borrowSeats: Scalars['Int']['output'];
   /** SEB seats in the R-building labs, the limit for SEB overflow at one start time. */
   rbauSebSeats: Scalars['Int']['output'];
   /** share of every T-building room kept free (percent). */
@@ -660,6 +665,8 @@ export type ExamRoomsPhaseExam = {
   mainExamer: Scalars['String']['output'];
   module: Scalars['String']['output'];
   rbauSeats: Scalars['Int']['output'];
+  /** how many of its T-building seats come from the reserve (already contained in rooms). */
+  reserveSeats: Scalars['Int']['output'];
   rooms: Array<ExamRoomsPhaseRoomSeats>;
   /** the time the exam needs its rooms: start minus Vorlauf until end plus Nachlauf. */
   roomsFrom: Scalars['Time']['output'];
@@ -672,6 +679,8 @@ export type ExamRoomsPhaseRoom = {
   exahm: Scalars['Boolean']['output'];
   exams: Array<ExamRoomsPhaseSeats>;
   name: Scalars['String']['output'];
+  /** how many of the used seats come from the reserve, i.e. lie above usableSeats. */
+  reserveUsed: Scalars['Int']['output'];
   seats: Scalars['Int']['output'];
   seb: Scalars['Boolean']['output'];
   usableSeats: Scalars['Int']['output'];
@@ -707,6 +716,8 @@ export type ExamRoomsPhaseSlot = {
   exams: Array<ExamRoomsPhaseExam>;
   /** SEB seats that go to the R-building labs. */
   rbauUsed: Scalars['Int']['output'];
+  /** SEB seats taken from the T-building reserve (part of tbauUsed and sebTbauUsed, on top of tbauUsable). */
+  reserveUsed: Scalars['Int']['output'];
   rooms: Array<ExamRoomsPhaseRoom>;
   sebTbauUsed: Scalars['Int']['output'];
   starttime: Scalars['Time']['output'];
@@ -1031,6 +1042,14 @@ export type GenerationConfig = {
   slotTimeWinterEarliest: Scalars['String']['output'];
   startTemp: Scalars['Float']['output'];
   /**
+   * EXaHM/SEB phase: a SEB overflow of at most this many seats per start time
+   * stays in the T-building and takes seats from the reserve
+   * (tbauReductionPercent) instead of going to the R-building -- at most half of a
+   * room's reserve. 0 = every overflow goes to the R-building. Always set when
+   * read (default 3); nullable for the same reason as tbauReductionPercent.
+   */
+  tbauBorrowSeats?: Maybe<Scalars['Int']['output']>;
+  /**
    * T-building rooms: share of every room's seats (in percent, 0-90) kept free
    * because computers are broken. Applies to the EXaHM/SEB phase and to room
    * planning. Always set when read (default 10); nullable only so that a stored 0
@@ -1082,6 +1101,8 @@ export type GenerationConfigInput = {
   slotTimeWeight: Scalars['Float']['input'];
   slotTimeWinterEarliest: Scalars['String']['input'];
   startTemp: Scalars['Float']['input'];
+  /** optional so that an older client keeps working; omitted = keep the stored value. */
+  tbauBorrowSeats?: InputMaybe<Scalars['Int']['input']>;
   /** optional so that an older client keeps working; omitted = keep the stored value. */
   tbauReductionPercent?: InputMaybe<Scalars['Int']['input']>;
   toleranceMin: Scalars['Int']['input'];

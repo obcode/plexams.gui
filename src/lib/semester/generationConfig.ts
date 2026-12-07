@@ -45,6 +45,7 @@ export const GENERATION_CONFIG_FIELDS = `
 	examClosenessFalloffMin
 	preplanCapacityFactor
 	tbauReductionPercent
+	tbauBorrowSeats
 	roomHeatMode
 	roomUnplaced
 	roomBuffer
@@ -153,7 +154,9 @@ export const EXAM_SCHEDULE_WEIGHT_FIELDS: GenerationConfigField[] = [
  */
 /**
  * T-Bau-Abzug: Anteil jedes T-Bau-Raums, der wegen defekter Rechner frei
- * bleibt. Gilt für die EXaHM/SEB-Phase und die Raumplanung.
+ * bleibt. Gilt für die EXaHM/SEB-Phase und die Raumplanung. Der kleine
+ * Überlauf darf diese frei gehaltenen Plätze anbrechen, damit wegen ein, zwei
+ * Studierenden kein Raum im R-Bau aufgemacht wird.
  */
 export const TBAU_CAPACITY_FIELDS: GenerationConfigField[] = [
 	{
@@ -161,6 +164,12 @@ export const TBAU_CAPACITY_FIELDS: GenerationConfigField[] = [
 		label: 'T-Bau-Abzug in %',
 		int: true,
 		hint: 'So viel Prozent der Plätze jedes T-Bau-Raums bleiben frei (defekte Rechner). 0 = Räume voll belegen; höchstens 90.'
+	},
+	{
+		key: 'tbauBorrowSeats',
+		label: 'Kleiner Überlauf bleibt im T-Bau (Plätze)',
+		int: true,
+		hint: 'Passen an einem Termin höchstens so viele SEB-Plätze nicht mehr in den T-Bau, gehen sie nicht in den R-Bau, sondern auf Plätze, die sonst frei bleiben (je Raum höchstens die Hälfte davon). Ein größerer Überlauf geht ganz in den R-Bau. 0 = aus; höchstens 20.'
 	}
 ];
 
@@ -371,6 +380,8 @@ export function toGenerationConfigInput(config: AnyConfig | null, overrides: Any
 			c.tbauReductionPercent === null || c.tbauReductionPercent === undefined
 				? null
 				: int(c.tbauReductionPercent),
+		tbauBorrowSeats:
+			c.tbauBorrowSeats === null || c.tbauBorrowSeats === undefined ? null : int(c.tbauBorrowSeats),
 		// Raumplanung (auf der Seite „Räume generieren" editiert)
 		roomHeatMode: (c.roomHeatMode as string) ?? 'AUTO',
 		roomUnplaced: num(c.roomUnplaced),

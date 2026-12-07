@@ -360,7 +360,7 @@
 		</span>
 	</div>
 
-	<!-- T-Bau-Abzug + Phase-A-Solver-Gewicht (Teil der globalen generationConfig).
+	<!-- T-Bau-Abzug, kleiner Überlauf + Phase-A-Solver-Gewicht (Teil der globalen generationConfig).
 	     Bewusst EIN Formular: zwei getrennte würden beim Speichern jeweils den
 	     beim Laden gelesenen Wert des anderen zurückschreiben. -->
 	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
@@ -372,8 +372,10 @@
 		</div>
 		<div class="max-w-3xl text-xs text-base-content/50">
 			Im T-Bau funktionieren nicht alle Rechner. Deshalb plant Plexams jeden Raum nur bis zum
-			eingestellten Anteil; der Rest bleibt als Reserve frei. Erst speichern, dann den Lauf starten.
-			Das zweite Feld ist eine Feineinstellung: je höher, desto stärker füllt Plexams die gebuchten
+			eingestellten Anteil; der Rest bleibt als Reserve frei. Ausnahme ist ein kleiner Überlauf
+			(zweites Feld): Bevor wegen ein, zwei SEB-Plätzen ein Raum im R-Bau samt Aufsicht gebraucht
+			wird, nimmt Plexams sie aus der Reserve. Erst speichern, dann den Lauf starten. Das dritte
+			Feld ist eine Feineinstellung: je höher, desto stärker füllt Plexams die gebuchten
 			T-Bau-Plätze – die Voreinstellung passt in der Regel.
 		</div>
 		<GenerationConfigFields
