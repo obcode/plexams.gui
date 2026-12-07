@@ -72,23 +72,38 @@
 		count = counted;
 	}
 
-	function badgeColor(count: any) {
-		if (count < 50) {
-			return 'badge-success';
+	// Severity of one building's load: 0 = fine, 1 = above 80 %, 2 = overbooked (or
+	// students without any seats); null = nothing there (no seats, no students).
+	function loadLevel(students: number, seats: number): number | null {
+		if (seats <= 0) return students > 0 ? 2 : null;
+		const ratio = students / seats;
+		if (ratio > 1) return 2;
+		if (ratio > 0.8) return 1;
+		return 0;
+	}
+
+	// The total badge takes the colour of the more critical building (R or T), so it agrees
+	// with the R/T figures below it. Without building figures the old fixed thresholds apply.
+	function badgeColor(count: number) {
+		if (buildingLoad) {
+			const levels = [loadLevel(buildingLoad.rbauStudents, buildingLoad.rbauSeats)];
+			if (buildingLoad.tbauSeats > 0 || buildingLoad.tbauStudents > 0) {
+				levels.push(loadLevel(buildingLoad.tbauStudents, buildingLoad.tbauSeats));
+			}
+			const worst = Math.max(...levels.map((l) => l ?? 0));
+			return ['badge-success', 'badge-warning', 'badge-error'][worst];
 		}
-		if (count < 100) {
-			return 'badge-warning';
-		}
+		if (count < 50) return 'badge-success';
+		if (count < 100) return 'badge-warning';
 		return 'badge-error';
 	}
 
 	// R-/T-building load (from the backend's buildingLoadPerSlot): students vs. seats.
 	function loadColor(students: number, seats: number) {
-		if (seats <= 0) return students > 0 ? 'text-error' : 'text-base-content/60';
-		const ratio = students / seats;
-		if (ratio > 1) return 'text-error font-semibold';
-		if (ratio > 0.8) return 'text-warning';
-		return 'text-base-content/70';
+		const level = loadLevel(students, seats);
+		if (level === 2) return 'text-error font-semibold';
+		if (level === 1) return 'text-warning';
+		return level === null ? 'text-base-content/60' : 'text-base-content/70';
 	}
 
 	const SOURCE_TEXT: Record<string, string> = {
@@ -155,7 +170,12 @@
 			{#if exams.length > 0}
 				<div class="flex justify-end">
 					{#if count > 0}
-						<div class="badge {badgeColor(count)} gap-2 m-1 rounded-lg border-black">{count}</div>
+						<div
+							class="badge {badgeColor(count)} gap-2 m-1 rounded-lg border-black"
+							title="Studierende aller eigenen Prüfungen im Slot. Die Farbe zeigt den kritischeren Wert von R- und T-Bau (über 80 % gelb, überbucht rot)."
+						>
+							{count}
+						</div>
 					{/if}
 				</div>
 			{/if}
