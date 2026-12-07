@@ -12,7 +12,7 @@
 - [Jira integration](jira-integration.md) — /jira page (FK07PP service desk): list/detail/create UI, api/jira proxies, backend field quirks (list created null, comments detail-only, byType derived client-side)
 - [UI design language](ui-design-language.md) — progressively modernize every touched page to one consistent daisyUI/theme-token look; no hard-coded colors
 - [External exam dates](external-exam-dates.md) — /exam/external sets dates for MUC.DAI (other-FK) and ZPA notPlannedByMe exams via setExternalExamTime; FK badges
-- [Exam schedule generation](exam-schedule-generation.md) — /plan/exams/generate runs generateExamSchedule (LogLine sub, examReport, EXAMS gate); read-only examScheduleConstraints
+- [Exam schedule generation](exam-schedule-generation.md) — /plan/exams/generate runs generateExamSchedule (LogLine sub, examReport, EXAMS gate); read-only examScheduleConstraints; phase A page (/plan/exams/roomsphase) shows the kept last run
 - [Room generation](room-generation.md) — /plan/rooms/generate runs assignRoomsForExams (now with args) + roomReport panel; roomPlanConstraints; roomHeat* config; Room.hitzewert
 - [Slot-free migration](slot-free-migration.md) — backend moving slot→time model; done: config forms (startTimes/mucDaiAllowedTimes/timelagMin/notTooCloseMinutes) + PlanEntry.starttime/external & setExamTime placement in Terminplan; Räume/Aufsichten still slot-based
 - [Source structure](source-structure.md) — NavBar (workflow) vs src/ (domain); docs/ROUTES.md maps Nav→route→lib→api; api endpoints grouped by domain, new ones never flat
@@ -24,7 +24,6 @@
 - [Responsive baseline](responsive-baseline.md) — app is Tablet-first responsive (done 2026-07-08); conventions + how to verify 375px overflow with Playwright
 - [todos](todos.md) — /todos, landing box + per-phase counts, `<LinkedTodos>` box, client-side Markdown (marked+DOMPurify, jsdom test), `/api/todo/*` exempt from read-only guard (2026-09-24).
 - [Nav header width](nav-header-width.md) — header row has no slack at any breakpoint; what was moved/hidden on 2026-09-24 and how to measure before adding anything.
-- [schema.graphql hand-edit pending](schema-hand-edit-pending.md) — schema.graphql hand-edited 2026-11-26/27 (StudyProgram descriptions only); re-sync with update-schema.graphql.
 - [User-facing texts](user-facing-texts.md) — writing rules for beginner-proof descriptions and messages; PageIntro/Term/glossary/workflow help blocks; error codes → German via plannerErrors.js, never match backend text
 - [exam follower constraint](exam-follower-constraint.md) — modal box "Prüfung ohne Anmeldungen", list/plan badges for sameTimeAndRoomAs; modal must always send both fields (2026-11-30)
 - [Abfragen gegen das Schema prüfen](validate-queries-against-schema.md) — `pnpm check` prüft die gql-Strings nicht; ein falsches Feld legt die ganze Seite lahm (2026-12-02); vier alte ungültige Abfragen gefunden

@@ -36,3 +36,14 @@ true, so the alert never showed.
 Browser check against a local backend: open the page as `http://localhost:5173`, not
 `127.0.0.1` — the backend's websocket origin check only allows `localhost`, and the
 subscription otherwise fails with a 400 that looks like a dropped connection.
+
+**Update 2026-12-07 — the phase A result survives closing the tab.** The backend keeps the
+report of the last run (dry or saved) and the load of `/plan/exams/roomsphase` asks for it:
+`lastExamRoomsPhaseRun { finishedAt startedBy report { … } }`. The page starts with that
+report and a note saying when and by whom the run was started (`keptRunLabel`), and that
+hand-made changes since then are not in it; starting a run clears both. Subscription and
+load share one selection set, `EXAM_ROOMS_PHASE_REPORT_FIELDS` in
+`src/lib/exam/roomsPhaseRun.js` — add a report field there, not in the page. The kept report
+never has `conflicts`/`resolvedConflicts` (the backend drops them), so do not ask for them
+here. The fade-out keeps the old report in the DOM for ~400 ms after a new run starts; a
+Playwright check that looks sooner still sees it. Phase B and the room run keep nothing yet.

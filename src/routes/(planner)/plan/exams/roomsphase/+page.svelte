@@ -16,6 +16,7 @@
 		TBAU_CAPACITY_FIELDS
 	} from '#lib/semester/generationConfig.ts';
 	import ExamRoomsPhaseDetail from '#lib/exam/ExamRoomsPhaseDetail.svelte';
+	import { EXAM_ROOMS_PHASE_REPORT_FIELDS, keptRunLabel } from '#lib/exam/roomsPhaseRun.js';
 	import ExamScheduleReportExtras from '#lib/exam/ExamScheduleReportExtras.svelte';
 	import ExamRoomsPhaseBadge from '#lib/exam/ExamRoomsPhaseBadge.svelte';
 	import PageIntro from '#lib/help/PageIntro.svelte';
@@ -59,8 +60,13 @@
 	let lines = $state([]);
 	/** @type {{ html: string } | null} */
 	let current = $state(null);
+	// The backend keeps the report of the last run (dry or saved), so the result is
+	// still here after the tab was closed. It stays until the next run starts.
 	/** @type {any} */
-	let examReport = $state(null);
+	let examReport = $state(data.lastExamRoomsPhaseRun?.report ?? null);
+	// Set while the report on screen is that kept one rather than this visit's run.
+	/** @type {{ finishedAt: string, startedBy?: string | null } | null} */
+	let keptRun = $state(data.lastExamRoomsPhaseRun ?? null);
 
 	/** @type {HTMLDivElement | undefined} */
 	let termEl = $state();
@@ -78,67 +84,7 @@
 				text
 				code
 				examReport {
-					units
-					fixed
-					placed
-					unplaced
-					unplacedAncodes
-					exahmNtaAncodes
-					unplacedReasons {
-						ancode
-						reason
-						module
-						mainExamer
-					}
-					hardViolations
-					cost
-					iterations
-					seed
-					stoppedEarly
-					written
-					roomsPhase {
-						reductionPercent
-						rbauSebSeats
-						roomsSaved
-						assumptions
-						warnings
-						slots {
-							starttime
-							tbauUsable
-							tbauUsed
-							exahmUsed
-							sebTbauUsed
-							rbauUsed
-							rooms {
-								name
-								seats
-								usableSeats
-								exahm
-								seb
-								used
-								exams {
-									ancode
-									seats
-								}
-							}
-							exams {
-								ancode
-								module
-								mainExamer
-								kind
-								seats
-								fixed
-								carriedOver
-								roomsFrom
-								roomsUntil
-								rbauSeats
-								rooms {
-									room
-									seats
-								}
-							}
-						}
-					}
+					${EXAM_ROOMS_PHASE_REPORT_FIELDS}
 				}
 			}
 		}
@@ -160,6 +106,7 @@
 		lines = [];
 		current = null;
 		examReport = null;
+		keptRun = null;
 		errorMsg = null;
 		done = false;
 		running = true;
@@ -493,6 +440,14 @@
 				{/if}
 				{#if r.stoppedEarly}<span class="badge badge-ghost">früh gestoppt</span>{/if}
 			</div>
+
+			{#if keptRun}
+				<div class="max-w-5xl rounded-lg border border-info/40 bg-info/10 px-3 py-2 text-sm">
+					Das ist das Ergebnis des letzten Laufs ({keptRunLabel(keptRun)}). Es bleibt hier stehen,
+					bis du einen neuen Lauf startest. Termine, die danach im Prüfungsplan von Hand geändert
+					wurden, zeigt es nicht.
+				</div>
+			{/if}
 
 			<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
 				{#each [{ label: 'Prüfungen', value: fmt(r.units) }, { label: 'eingeplant', value: fmt(r.placed) }, { label: 'fester Termin', value: fmt(r.fixed) }, { label: 'nicht eingeplant', value: fmt(r.unplaced) }, { label: 'Strafpunkte', value: fmt(r.cost) }, { label: 'Durchläufe', value: fmt(r.iterations) }] as stat}

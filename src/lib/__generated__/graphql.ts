@@ -676,6 +676,17 @@ export type ExamRoomsPhaseRoomSeats = {
   seats: Scalars['Int']['output'];
 };
 
+/** The kept report of an EXaHM/SEB phase run. */
+export type ExamRoomsPhaseRun = {
+  __typename?: 'ExamRoomsPhaseRun';
+  /** when the run finished. */
+  finishedAt: Scalars['Time']['output'];
+  /** the report as the run sent it, except for conflicts and resolvedConflicts: they are not kept and are always empty here. */
+  report: ExamScheduleReport;
+  /** display name of whoever started the run; empty when unknown. */
+  startedBy: Scalars['String']['output'];
+};
+
 export type ExamRoomsPhaseSeats = {
   __typename?: 'ExamRoomsPhaseSeats';
   ancode: Scalars['Int']['output'];
@@ -3559,6 +3570,13 @@ export type Query = {
    * module, then either. For the GUI to confirm/correct the link.
    */
   jointZpaCandidates: Array<ZpaExam>;
+  /**
+   * The last EXaHM/SEB phase run of the semester (dry or written), so its outcome can still
+   * be read after the page that started it was closed. Null before the first run. It is
+   * what that run reported, not the current plan: exams moved by hand afterwards do not
+   * show up in it. The next run replaces it.
+   */
+  lastExamRoomsPhaseRun?: Maybe<ExamRoomsPhaseRun>;
   loginAliases: Array<LoginAlias>;
   /**
    * The currently authenticated user — from the auth-proxy header, or the local dev
