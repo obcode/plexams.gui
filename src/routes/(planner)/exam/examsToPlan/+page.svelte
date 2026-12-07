@@ -7,6 +7,7 @@
 	import { page } from '$app/state';
 	import { refreshAll } from '$app/navigation';
 	import ConstraintsModal from '#lib/exam/ConstraintsModal.svelte';
+	import { starttimeLabel } from '#lib/exam/setExamTime.ts';
 	import DatasetCsvTransfer from '#lib/backup/DatasetCsvTransfer.svelte';
 	import StreamAction from '#lib/zpa/StreamAction.svelte';
 	import WriteButton from '#lib/WriteButton.svelte';
@@ -413,6 +414,13 @@
 		editExam = null;
 	}
 
+	/** A time was fixed or released in the dialog: show it in the row at once. The
+	 * dialog stays open -- the constraints form in it may still be unsaved.
+	 * @param {number} ancode @param {any} planEntry */
+	function onFixed(ancode, planEntry) {
+		patchItem(ancode, (it) => ({ ...it, planEntry }));
+	}
+
 	/** Kopie von `e` mit `ancode` in constraints.sameSlot ergänzt.
 	 * @param {any} e @param {number} ancode */
 	function withSameSlotPartner(e, ancode) {
@@ -466,8 +474,14 @@
 				</li>
 				<li>
 					Öffne bei jeder Prüfung mit einer Rückmeldung der Prüfenden die Vorgaben und trage ein,
-					was gemeldet wurde: fester Termin, ausgeschlossene Tage, gleichzeitig mit einer anderen
-					Prüfung, besondere Räume.
+					was gemeldet wurde: ausgeschlossene Tage, gleichzeitig mit einer anderen Prüfung,
+					besondere Räume.
+				</li>
+				<li>
+					Steht der Termin einer Prüfung schon fest, trägst du ihn in ihren Vorgaben unter „Termin
+					fixieren“ ein. Dort hebst du eine Fixierung auch wieder auf, egal ob sie von hier oder aus
+					der <a href="/preplan">SEB/EXaHM-Vorplanung</a> stammt. Fixierte Prüfungen erkennst du in der
+					Liste am 🔒.
 				</li>
 				<li>
 					Prüfungen, die eine andere Fakultät terminiert, bekommen die Vorgabe „nicht von mir
@@ -659,7 +673,18 @@
 						<span class="font-mono text-lg font-semibold tabular-nums">{e.ancode}</span>
 						<span class="font-medium">{e.module}</span>
 						{#if e.isRepeaterExam}<span title="Wiederholungsprüfung">🔁</span>{/if}
-						{#if e.preplanned}
+						{#if e.planEntry}
+							<button
+								class="badge badge-ghost badge-sm cursor-pointer tabular-nums"
+								title={e.planEntry.locked
+									? 'Termin fixiert: „Terminplan generieren“ lässt die Prüfung dort. Klicken zum Ändern oder Lösen.'
+									: 'Termin im Plan, nicht fixiert: „Terminplan generieren“ darf die Prüfung verschieben. Klicken zum Fixieren.'}
+								onclick={() => openEdit(e)}
+							>
+								{e.planEntry.locked ? '🔒' : '📌'}
+								{starttimeLabel(e.planEntry.starttime)}
+							</button>
+						{:else if e.preplanned}
 							<span class="badge badge-ghost badge-sm tabular-nums" title={slotTip(e)}>
 								📌{slotLabel(e) ? ` ${slotLabel(e)}` : ''}
 							</span>
@@ -873,9 +898,11 @@
 	<ConstraintsModal
 		exam={editExam}
 		days={data.days}
+		starttimes={data.starttimes}
 		rooms={data.rooms}
 		allExams={items}
 		onsaved={onSaved}
+		onfixed={onFixed}
 		onclose={() => (editExam = null)}
 	/>
 {/if}

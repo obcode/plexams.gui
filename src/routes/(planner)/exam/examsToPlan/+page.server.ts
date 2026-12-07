@@ -40,6 +40,11 @@ export const load: PageServerLoad = async () => {
 						postExamMinutes
 					}
 				}
+				planEntry {
+					starttime
+					locked
+					phaseFixed
+				}
 			}
 			notToPlan: zpaExamsNotToPlan {
 				${ZPA_FIELDS}
@@ -133,6 +138,9 @@ export const load: PageServerLoad = async () => {
 			...x.zpaExam,
 			status: 'toPlan',
 			constraints: x.constraints ?? null,
+			// The plan entry itself, not the planned exam: an exam whose time was fixed
+			// before the exams are assembled has an entry but is no planned exam yet.
+			planEntry: x.planEntry?.starttime ? x.planEntry : null,
 			examerFk: fkById[x.zpaExam.mainExamerID] ?? '',
 			slot: planned[x.zpaExam.ancode]?.slot ?? null,
 			preplanned: !!planned[x.zpaExam.ancode]?.preplanned,

@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { starttimeHHMM, isStandardStarttime, combineStarttime } from './setExamTime';
+import {
+	starttimeHHMM,
+	isStandardStarttime,
+	combineStarttime,
+	starttimeLabel
+} from './setExamTime';
 
 describe('starttimeHHMM', () => {
 	it('liest die Ortszeit-Uhrzeit aus einer absoluten Startzeit', () => {
@@ -48,5 +53,16 @@ describe('combineStarttime', () => {
 	});
 	it("'Z' als Fallback ohne tzRef", () => {
 		expect(combineStarttime('2026-07-06', '08:30', null)).toBe('2026-07-06T08:30:00Z');
+	});
+});
+
+describe('starttimeLabel', () => {
+	it('nennt Wochentag, Datum und Uhrzeit in der Zeitzone des Strings', () => {
+		expect(starttimeLabel('2027-01-25T10:30:00+01:00')).toBe('Mo 25.01. 10:30');
+		expect(starttimeLabel('2027-02-03T08:00:00+01:00')).toBe('Mi 03.02. 08:00');
+	});
+	it('leerer String bei fehlender oder unparsbarer Zeit', () => {
+		expect(starttimeLabel(null)).toBe('');
+		expect(starttimeLabel('2027-01-25')).toBe('');
 	});
 });

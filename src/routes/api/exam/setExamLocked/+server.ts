@@ -10,7 +10,9 @@ export const POST: RequestHandler = async ({ request }) => {
 		mutation ($ancode: Int!, $locked: Boolean!) {
 			setExamLocked(ancode: $ancode, locked: $locked) {
 				ancode
+				starttime
 				locked
+				phaseFixed
 			}
 		}
 	`;

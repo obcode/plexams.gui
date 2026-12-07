@@ -74,7 +74,8 @@ export const STEP_HELP = {
 	},
 	sebExahmZpaConnected: {
 		what: 'Auf „SEB/EXaHM-Vorplanung" jede vorgeplante Rechnerprüfung der passenden ZPA-Prüfung zuordnen (Ancode zuordnen).',
-		why: 'Die Vorplanung entstand, bevor es die ZPA-Prüfungen gab. Erst mit der Zuordnung übernimmt die echte Prüfung den vorgeplanten Termin.'
+		why: 'Die Vorplanung entstand, bevor es die ZPA-Prüfungen gab. Erst mit der Zuordnung übernimmt die echte Prüfung den vorgeplanten Termin.',
+		note: 'Kommt später noch eine Rechnerprüfung dazu, brauchst du dafür keine Vorplanungs-Prüfung: Ihren Termin fixierst du auf „Prüfungen auswählen & Vorgaben" in ihren Vorgaben.'
 	},
 	mucDaiImported: {
 		what: 'Auf „Prüfungen gemeinsamer Studiengänge" die CSV-Dateien der anderen Fakultäten importieren und die Prüfungen mit den ZPA-Prüfungen verknüpfen.',
@@ -99,7 +100,7 @@ export const STEP_HELP = {
 		why: 'Die beiden Systeme verwenden nicht immer denselben Ancode, vor allem in gemeinsamen Studiengängen. Eine falsche Zuordnung heißt: falsche Teilnehmerzahl und falsche Konflikte.'
 	},
 	constraintsEntered: {
-		what: 'Auf „Prüfungen auswählen & Vorgaben" die gemeldeten Vorgaben je Prüfung eintragen: fester Termin, ausgeschlossene Tage, „gleichzeitig mit", Raumanforderungen.',
+		what: 'Auf „Prüfungen auswählen & Vorgaben" die gemeldeten Vorgaben je Prüfung eintragen: ausgeschlossene Tage, „gleichzeitig mit", Raumanforderungen. Einen schon feststehenden Termin trägst du dort unter „Termin fixieren" ein.',
 		why: 'Generator und Validierung halten sich an diese Vorgaben. Was hier fehlt, wird beim Planen nicht berücksichtigt.'
 	},
 	assembledExams: {

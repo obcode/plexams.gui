@@ -2,23 +2,43 @@
 	import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	// Constraints-Editor als Popup. Ersetzt die alte Seite /exam/constraints/<ancode>.
+	import ExamFixTime from '#lib/exam/ExamFixTime.svelte';
 	import WriteButton from '#lib/WriteButton.svelte';
 
 	/**
 	 * @typedef {Object} Props
 	 * @property {any} exam
 	 * @property {{number:number, date:string}[]} [days]
+	 * @property {{start:string}[]} [starttimes] standard start times, for "Termin fixieren"
 	 * @property {string[]} [rooms]
 	 * @property {any[]} [allExams]
 	 * @property {(constraints: any) => void} [onsaved]
+	 * @property {(ancode: number, planEntry: any) => void} [onfixed] a time was fixed or released
 	 * @property {() => void} [onclose]
 	 */
 
 	/** @type {Props} */
-	let { exam, days = [], rooms = [], allExams = [], onsaved, onclose } = $props();
+	let {
+		exam,
+		days = [],
+		starttimes = [],
+		rooms = [],
+		allExams = [],
+		onsaved,
+		onfixed,
+		onclose
+	} = $props();
 
 	const c = exam.constraints ?? {};
 	const rc = c.roomConstraints ?? {};
+
+	// "Termin fixieren" works on what is saved, not on the unsaved form below: the
+	// backend refuses an exam another faculty plans and one that follows another exam.
+	const fixBlocked = c.notPlannedByMe
+		? 'Diese Prüfung plant eine andere Fakultät. Ihren Termin trägst du unter „Prüfungen anderer FKs“ ein.'
+		: c.sameTimeAndRoomAs
+			? `Diese Prüfung übernimmt Termin und Raum von Ancode ${c.sameTimeAndRoomAs}. Fixiere dort; sie zieht mit.`
+			: '';
 
 	/** @param {string} iso */
 	const dayPart = (iso) => (iso ?? '').slice(0, 10);
@@ -253,6 +273,19 @@
 				verschiedene Campus am selben Tag werden im Terminplan vermieden
 			</span>
 		</label>
+
+		{#if exam.status === 'toPlan'}
+			<ExamFixTime
+				ancode={exam.ancode}
+				name={`${exam.module} (${exam.mainExamer}, Ancode ${exam.ancode})`}
+				planEntry={exam.planEntry ?? null}
+				{days}
+				{starttimes}
+				blocked={fixBlocked}
+				computerExam={!!rc.exahm || !!rc.seb}
+				onchanged={(entry) => onfixed?.(exam.ancode, entry)}
+			/>
+		{/if}
 
 		<fieldset
 			class="mt-3 flex flex-col gap-4 transition-opacity"

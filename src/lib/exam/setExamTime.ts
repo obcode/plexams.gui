@@ -3,7 +3,7 @@
 // „keine Standard-Anfangszeit" ist rein client-seitig: hier geprüft gegen die
 // Standard-Anfangszeiten des Semesters (semesterConfig.starttimes[].start bzw. die
 // startTimes der Config).
-import { hhmm, minutesOfDay } from '#lib/date/calendar.ts';
+import { dateObj, ddmm, hhmm, isoWeekday, minutesOfDay } from '#lib/date/calendar.ts';
 
 /** Uhrzeit „HH:MM" (Ortszeit laut ISO-Offset) einer absoluten Startzeit; '' wenn unparsbar. */
 export function starttimeHHMM(iso: string | null | undefined): string {
@@ -42,4 +42,23 @@ export function isStandardStarttime(
 	return (standardStartTimes ?? []).some(
 		(s) => starttimeHHMM(s) === hm || (s ?? '').slice(0, 5) === hm
 	);
+}
+
+const WEEKDAYS_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+
+/** Tag eines Datums oder Time-Strings: „Mo 25.01."; leerer String, wenn unparsbar. */
+export function dayLabel(iso: string | null | undefined): string {
+	const dt = dateObj(iso);
+	return dt ? `${WEEKDAYS_DE[isoWeekday(dt) - 1]} ${ddmm(dt)}` : '';
+}
+
+/**
+ * Absolute Startzeit so, wie Planende sie lesen: „Mo 25.01. 10:30". Datum und Uhrzeit
+ * sind die Wanduhr-Ziffern des Time-Strings, also in der Zeitzone des Backends.
+ * Leerer String bei fehlender oder unparsbarer Zeit.
+ */
+export function starttimeLabel(iso: string | null | undefined): string {
+	const day = dayLabel(iso);
+	const time = starttimeHHMM(iso);
+	return day && time ? `${day} ${time}` : '';
 }

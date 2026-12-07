@@ -1695,6 +1695,13 @@ export type Mutation = {
    */
   fixExamRoomsPhase: Scalars['Int']['output'];
   /**
+   * Place an exam at an absolute start time and lock it there in one step. Unlike
+   * setExamTime it needs no assembled exam, only an exam that is to be planned -- so a
+   * fixed time can be set while the exams are still being selected. A pre-planned exam
+   * linked to the ancode follows (fixed, same time), as it does for setExamLocked.
+   */
+  fixExamTime: PlanEntry;
+  /**
    * Regenerate the cached assembled exams from the current data and clear the stale
    * flag. Fast (~100ms); returns the new state plus the list of changes vs the
    * previously cached assembled exams.
@@ -2214,6 +2221,12 @@ export type MutationDisconnectPrimussAncodeArgs = {
 
 export type MutationExahmArgs = {
   ancode: Scalars['Int']['input'];
+};
+
+
+export type MutationFixExamTimeArgs = {
+  ancode: Scalars['Int']['input'];
+  starttime: Scalars['Time']['input'];
 };
 
 
