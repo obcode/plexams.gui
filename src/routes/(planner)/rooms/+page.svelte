@@ -77,6 +77,19 @@
 			)
 	);
 
+	// capacity of the rooms the filters select
+	let totalSeats = $derived(
+		rooms.reduce((/** @type {number} */ s, /** @type {any} */ r) => s + (r.seats ?? 0), 0)
+	);
+	// SEB capacity as the planning counts it: sebSeats when set, at most seats
+	let totalSebSeats = $derived(
+		rooms.reduce(
+			(/** @type {number} */ s, /** @type {any} */ r) =>
+				r.seb ? s + Math.min(r.seats ?? 0, r.sebSeats ?? r.seats ?? 0) : s,
+			0
+		)
+	);
+
 	/** @type {string | null} */
 	let toggleError = $state(null);
 	/** @param {any} room */
@@ -113,6 +126,12 @@
 		{#if rooms.length !== data.rooms.length}
 			<span class="text-sm text-base-content/60">{rooms.length} angezeigt</span>
 		{/if}
+		<span
+			class="text-sm text-base-content/60 tabular-nums"
+			title="Summe der Plätze aller Räume, die die Filter gerade anzeigen"
+		>
+			{totalSeats} Plätze{#if activeFlags.has('seb')}, davon {totalSebSeats} SEB-Plätze{/if}
+		</span>
 		<div class="flex-1"></div>
 		<button class="btn btn-primary btn-sm gap-2" onclick={openAdd}>+ Neuer Raum</button>
 	</div>
