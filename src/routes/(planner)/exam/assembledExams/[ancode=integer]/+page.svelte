@@ -8,6 +8,8 @@
 	let { data } = $props();
 
 	let exam = $derived(data.assembledExam);
+	/** @type {Record<number, { ancode: number, module: string, mainExamer: string }>} */
+	let conflictExams = $derived(data.conflictExams ?? {});
 
 	// Einzelne Primuss-Anmeldungen korrigieren (add/removeStudentReg).
 	let busy = $state(false);
@@ -185,9 +187,20 @@
 		{#if (exam.conflicts ?? []).length}
 			<div class="flex flex-col gap-1 rounded-lg border border-warning/40 bg-warning/5 p-3">
 				<div class="text-sm font-medium">Konflikte ({exam.conflicts.length})</div>
-				{#each exam.conflicts as cf}
-					<div class="flex flex-wrap items-center gap-2 text-sm">
-						<span class="font-mono tabular-nums">{cf.ancode}</span>
+				{#each exam.conflicts as cf (cf.ancode)}
+					{@const other = conflictExams[cf.ancode]}
+					<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+						<a
+							href="/exam/assembledExams/{cf.ancode}"
+							class="link link-hover flex min-w-0 items-baseline gap-2"
+							title="zur Übersicht dieser Prüfung"
+						>
+							<span class="font-mono tabular-nums">{cf.ancode}</span>
+							{#if other}<span class="font-medium">{other.module}</span>{/if}
+						</a>
+						{#if other?.mainExamer}
+							<span class="text-base-content/60">{other.mainExamer}</span>
+						{/if}
 						<span class="badge badge-warning badge-sm tabular-nums">
 							{cf.numberOfStuds} gemeinsam
 						</span>

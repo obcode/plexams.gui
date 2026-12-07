@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { gql } from 'graphql-request';
 import { backendRequest } from '#lib/server/backend.js';
 import { NTA_FIELDS } from '#lib/gql/fragments.js';
+import { conflictExamsByAncode, conflictExamsQuery } from '#lib/exam/conflictExams.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
@@ -97,7 +98,11 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	const data = await backendRequest(query);
 	if (data.assembledExam) {
-		return { assembledExam: data.assembledExam, notAssembled: false };
+		return {
+			assembledExam: data.assembledExam,
+			conflictExams: await conflictExams(data.assembledExam.conflicts ?? []),
+			notAssembled: false
+		};
 	}
 
 	// Before the exams are assembled (e.g. during the Vorplanung) there is no
@@ -146,6 +151,22 @@ export const load: PageServerLoad = async ({ params }) => {
 			primussExams: [],
 			conflicts: []
 		},
+		conflictExams: {},
 		notAssembled: true
 	};
 };
+
+/**
+ * Module and examiner of the conflicting exams. The names only decorate the
+ * list: if they cannot be fetched, the page still shows the conflicts by ancode.
+ */
+async function conflictExams(conflicts: { ancode: number }[]) {
+	const namesQuery = conflictExamsQuery(conflicts.map((c) => c.ancode));
+	if (!namesQuery) return {};
+	try {
+		return conflictExamsByAncode(await backendRequest(namesQuery));
+	} catch (e) {
+		console.error('cannot fetch the names of the conflicting exams', e);
+		return {};
+	}
+}
