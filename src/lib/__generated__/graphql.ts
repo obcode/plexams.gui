@@ -220,6 +220,37 @@ export type BlockedRoom = {
   starttime?: Maybe<Scalars['Time']['output']>;
 };
 
+export type BuildingLoad = {
+  __typename?: 'BuildingLoad';
+  /**
+   * seats of all rooms allowed in the slot that are not booked via Anny (incl. NTA
+   * rooms, labs and requested rooms) — an upper bound.
+   */
+  rbauSeats: Scalars['Int']['output'];
+  /** students of our own exams (not online) that sit in the R-building. */
+  rbauStudents: Scalars['Int']['output'];
+  source: BuildingLoadSource;
+  starttime: Scalars['Time']['output'];
+  /** usable seats of the T-building rooms we booked for the slot (after the reserve tbauReductionPercent); 0 = nothing booked. */
+  tbauSeats: Scalars['Int']['output'];
+  /** physical seats of the booked T-building rooms. */
+  tbauSeatsPhysical: Scalars['Int']['output'];
+  /** students of our own exams that sit in the T-building. */
+  tbauStudents: Scalars['Int']['output'];
+};
+
+/**
+ * How the students of a slot were split between the buildings: ROOMS = from the room plan,
+ * PREPLAN = from pre-planned rooms (e.g. the EXaHM/SEB phase proposal), INFERRED = estimated
+ * (EXaHM/SEB exams in the T-building when it is booked, everything else in the R-building).
+ * A slot gets the least certain source of any of its exams.
+ */
+export enum BuildingLoadSource {
+  Inferred = 'INFERRED',
+  Preplan = 'PREPLAN',
+  Rooms = 'ROOMS'
+}
+
 export type Conflict = {
   __typename?: 'Conflict';
   ancode: Scalars['Int']['output'];
@@ -3467,6 +3498,11 @@ export type Query = {
   backupStatus: BackupStatus;
   /** All rooms blocked for a specific slot (not usable there, e.g. otherwise occupied). */
   blockedRooms: Array<BlockedRoom>;
+  /**
+   * Per slot of the exam period: the students of our own exams in the R- and in
+   * the T-building, against the seats of the rooms allowed in that slot.
+   */
+  buildingLoadPerSlot: Array<BuildingLoad>;
   /** Auto-detected canShareSlot candidates (same module+program, different examer) not yet declared. */
   canShareSlotSuggestions: Array<ExamPair>;
   conflictingAncodes?: Maybe<Array<Conflict>>;

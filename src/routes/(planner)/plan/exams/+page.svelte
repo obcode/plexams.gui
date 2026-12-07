@@ -859,6 +859,7 @@
 					{day}
 					{time}
 					forbiddenSlot={forbiddenSlot(day.number, time.number)}
+					buildingLoad={data.buildingLoad?.get(`${day.number},${time.number}`)}
 					exahmrooms={(data.roomsForSlots.get(`${day.number},${time.number}`) ?? []).filter(
 						(/** @type {any} */ r) => r.exahm
 					)}

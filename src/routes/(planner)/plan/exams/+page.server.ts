@@ -36,6 +36,15 @@ export const load: PageServerLoad = async () => {
 					needsRequest
 				}
 			}
+			buildingLoadPerSlot {
+				starttime
+				rbauStudents
+				rbauSeats
+				tbauStudents
+				tbauSeats
+				tbauSeatsPhysical
+				source
+			}
 		}
 	`;
 
@@ -333,6 +342,13 @@ export const load: PageServerLoad = async () => {
 		}
 	}
 
+	// R-/T-building load per slot, keyed like the grid.
+	const buildingLoadMap = new Map<string, any>();
+	for (const load of semesterData.buildingLoadPerSlot ?? []) {
+		const key = `${dayNumberForTime(load.starttime, semesterConfig.days)},${slotNumberForTime(load.starttime, semesterConfig.starttimes)}`;
+		buildingLoadMap.set(key, load);
+	}
+
 	return {
 		semesterConfig: semesterData.semesterConfig,
 		examsWithoutSlot: data.examsWithoutSlot,
@@ -340,6 +356,7 @@ export const load: PageServerLoad = async () => {
 		plannedExams,
 		otherFkExams,
 		globalSlotStatus: globalSlotStatus,
-		roomsForSlots: roomForSlotsMap
+		roomsForSlots: roomForSlotsMap,
+		buildingLoad: buildingLoadMap
 	};
 };

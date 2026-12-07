@@ -9,6 +9,7 @@
 		day,
 		time,
 		forbiddenSlot,
+		buildingLoad = null,
 		exahmrooms,
 		selectedExam,
 		selectedExamerID,
@@ -81,6 +82,40 @@
 		return 'badge-error';
 	}
 
+	// R-/T-building load (from the backend's buildingLoadPerSlot): students vs. seats.
+	function loadColor(students: number, seats: number) {
+		if (seats <= 0) return students > 0 ? 'text-error' : 'text-base-content/60';
+		const ratio = students / seats;
+		if (ratio > 1) return 'text-error font-semibold';
+		if (ratio > 0.8) return 'text-warning';
+		return 'text-base-content/70';
+	}
+
+	const SOURCE_TEXT: Record<string, string> = {
+		ROOMS: 'aus dem Raumplan',
+		PREPLAN: 'aus der Vorplanung (vorgeplante Räume), Rest im R-Bau',
+		INFERRED: 'geschätzt: EXaHM/SEB-Prüfungen im T-Bau, alle anderen im R-Bau'
+	};
+
+	let rbauTitle = $derived(
+		buildingLoad
+			? `R-Bau: ${buildingLoad.rbauStudents} Studierende auf ${buildingLoad.rbauSeats} Plätzen ` +
+					`(alle in diesem Slot verfügbaren Räume außer dem T-Bau, inkl. NTA-Räume und Labore — eine Obergrenze).` +
+					(buildingLoad.rbauStudents + buildingLoad.tbauStudents > 0
+						? `\nAufteilung ${SOURCE_TEXT[buildingLoad.source] ?? ''}.`
+						: '')
+			: ''
+	);
+	let tbauTitle = $derived(
+		buildingLoad
+			? `T-Bau (in Anny gebucht): ${buildingLoad.tbauStudents} Studierende auf ${buildingLoad.tbauSeats} nutzbaren Plätzen ` +
+					`(${buildingLoad.tbauSeatsPhysical} Plätze abzüglich Reserve für defekte Rechner).` +
+					(buildingLoad.rbauStudents + buildingLoad.tbauStudents > 0
+						? `\nAufteilung ${SOURCE_TEXT[buildingLoad.source] ?? ''}.`
+						: '')
+			: ''
+	);
+
 	onMount(() => {
 		fetchExams();
 	});
@@ -125,6 +160,27 @@
 				</div>
 			{/if}
 		</div>
+		{#if buildingLoad && !forbiddenSlot && (buildingLoad.rbauStudents > 0 || buildingLoad.tbauSeats > 0)}
+			<div class="mx-1 flex gap-3 text-xs tabular-nums">
+				<span
+					class={loadColor(buildingLoad.rbauStudents, buildingLoad.rbauSeats)}
+					title={rbauTitle}
+				>
+					R {buildingLoad.rbauStudents}/{buildingLoad.rbauSeats}
+				</span>
+				{#if buildingLoad.tbauSeats > 0 || buildingLoad.tbauStudents > 0}
+					<span
+						class={loadColor(buildingLoad.tbauStudents, buildingLoad.tbauSeats)}
+						title={tbauTitle}
+					>
+						T {buildingLoad.tbauStudents}/{buildingLoad.tbauSeats}
+					</span>
+				{/if}
+				{#if buildingLoad.source === 'INFERRED' && buildingLoad.rbauStudents + buildingLoad.tbauStudents > 0}
+					<span class="text-base-content/50" title={SOURCE_TEXT.INFERRED}>≈</span>
+				{/if}
+			</div>
+		{/if}
 		{#if showOnlyEXaHMRooms}
 			<div>
 				{#each exahm as room}
