@@ -1300,10 +1300,13 @@ type GenerationConfig {
   """down-weight applied to (likely) repeat-exam conflict pairs (0..1)."""
   examRepeatFactor: Float!
 
-  """
-  attract: pull parallel sections / small same-examer exams close together.
-  """
+  """attract: pull small exams of the same examer close together."""
   examAttract: Float!
+
+  """
+  parallel sections (Züge: same module, same program): per start time apart on the same day; another day costs at least 6×. 0 in a stored config = default.
+  """
+  examParallelSections: Float!
 
   """even distribution: convex penalty on the seat load per start time."""
   examSlotLoad: Float!
@@ -1426,6 +1429,9 @@ input GenerationConfigInput {
   examWorstCase: Float!
   examRepeatFactor: Float!
   examAttract: Float!
+
+  """optional: omitted or 0 = tuned default."""
+  examParallelSections: Float
   examSlotLoad: Float!
   examLoadThreshold: Int!
   examUnplaced: Float!
@@ -3595,7 +3601,7 @@ type Query {
   examsCanShareSlot: [ExamPair!]!
 
   """
-  Auto-detected canShareSlot candidates (same module+program, different examer) not yet declared.
+  Auto-detected canShareSlot candidates (parallel sections: same module in the same program) not yet declared.
   """
   canShareSlotSuggestions: [ExamPair!]!
 

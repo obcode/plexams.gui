@@ -36,6 +36,7 @@ export const GENERATION_CONFIG_FIELDS = `
 	examWorstCase
 	examRepeatFactor
 	examAttract
+	examParallelSections
 	examSlotLoad
 	examLoadThreshold
 	examUnplaced
@@ -110,9 +111,14 @@ export const EXAM_SCHEDULE_WEIGHT_FIELDS: GenerationConfigField[] = [
 		hint: 'Faktor (0 bis 1) für Konflikte, die wohl nur Wiederholer:innen betreffen; kleiner heißt weniger wichtig'
 	},
 	{
+		key: 'examParallelSections',
+		label: 'Parallelzüge zusammen',
+		hint: 'legt Züge derselben Prüfung (gleiches Modul im selben Studiengang) möglichst zur selben Zeit; Strafpunkte je Startzeit Abstand, an einem anderen Tag mindestens das Sechsfache'
+	},
+	{
 		key: 'examAttract',
-		label: 'Zusammenziehen',
-		hint: 'legt Parallelgruppen eines Moduls und kleine Prüfungen derselben Person möglichst zur selben Zeit'
+		label: 'Kleine Prüfungen zusammen',
+		hint: 'legt kleine Prüfungen derselben Person möglichst zur selben Zeit'
 	},
 	{
 		key: 'examSlotLoad',
@@ -366,6 +372,7 @@ export function toGenerationConfigInput(config: AnyConfig | null, overrides: Any
 		examWorstCase: num(c.examWorstCase),
 		examRepeatFactor: num(c.examRepeatFactor),
 		examAttract: num(c.examAttract),
+		examParallelSections: num(c.examParallelSections),
 		examSlotLoad: num(c.examSlotLoad),
 		examLoadThreshold: int(c.examLoadThreshold),
 		examUnplaced: num(c.examUnplaced),

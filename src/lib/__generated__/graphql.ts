@@ -1003,7 +1003,7 @@ export type GenerationConfig = {
   endTemp: Scalars['Float']['output'];
   /** spread: two exams of a student directly consecutive on the same day (very bad). */
   examAdjacent: Scalars['Float']['output'];
-  /** attract: pull parallel sections / small same-examer exams close together. */
+  /** attract: pull small exams of the same examer close together. */
   examAttract: Scalars['Float']['output'];
   /** 0 = tiered/grid-equivalent same-day cost; >0 = continuous falloff time constant (minutes) for finer start times. */
   examClosenessFalloffMin: Scalars['Float']['output'];
@@ -1015,6 +1015,8 @@ export type GenerationConfig = {
   examHole: Scalars['Float']['output'];
   /** soft seat threshold per start time for the slot-load term. */
   examLoadThreshold: Scalars['Int']['output'];
+  /** parallel sections (Züge: same module, same program): per start time apart on the same day; another day costs at least 6×. 0 in a stored config = default. */
+  examParallelSections: Scalars['Float']['output'];
   /** down-weight applied to (likely) repeat-exam conflict pairs (0..1). */
   examRepeatFactor: Scalars['Float']['output'];
   /** spread: two exams of a student on the same day but not consecutive. */
@@ -1108,6 +1110,8 @@ export type GenerationConfigInput = {
   examDayFactor: Scalars['Float']['input'];
   examHole: Scalars['Float']['input'];
   examLoadThreshold: Scalars['Int']['input'];
+  /** optional: omitted or 0 = tuned default. */
+  examParallelSections?: InputMaybe<Scalars['Float']['input']>;
   examRepeatFactor: Scalars['Float']['input'];
   examSameDay: Scalars['Float']['input'];
   examSlotLoad: Scalars['Float']['input'];
@@ -3503,7 +3507,7 @@ export type Query = {
    * the T-building, against the seats of the rooms allowed in that slot.
    */
   buildingLoadPerSlot: Array<BuildingLoad>;
-  /** Auto-detected canShareSlot candidates (same module+program, different examer) not yet declared. */
+  /** Auto-detected canShareSlot candidates (parallel sections: same module in the same program) not yet declared. */
   canShareSlotSuggestions: Array<ExamPair>;
   conflictingAncodes?: Maybe<Array<Conflict>>;
   connectedExam?: Maybe<ConnectedExam>;

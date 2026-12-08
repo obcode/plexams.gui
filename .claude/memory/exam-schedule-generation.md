@@ -58,3 +58,12 @@ red, and shows it as an info badge "+ n aus der Reserve" and "31/31 +1" under th
 report kept by an older backend has none of these fields in its data; the backend then
 answers 0. The settings box on the page explains its fields by position ("zweites Feld",
 "drittes Feld") — adding a field there means rewording that paragraph.
+
+**Update 2026-12-08 — parallel sections.** New generation-config weight `examParallelSections`
+(Feld „Parallelzüge zusammen" in `GENERATION_CONFIG` fields, `generationConfig.ts`); it is
+optional in `GenerationConfigInput` (0/omitted = backend default 400). `examAttract` is now
+only „Kleine Prüfungen zusammen". The solver lists a separate constraint `parallel-sections`
+in `examScheduleConstraints`; the log line „Parallelzüge: x von n Paaren zur selben Zeit"
+arrives as plain text. **`schema.graphql` was edited by hand** for this (backend not
+reachable in that session) — reconcile with `pnpm run update-schema.graphql` next time the
+backend runs.
