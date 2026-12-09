@@ -7,11 +7,12 @@
 
 	let { data } = $props();
 
-	// Download „Planned-Rooms-JSON" (für Deckblätter). REST direkt am Backend
-	// (gleicher Host/Port wie /query, NICHT über GraphQL); credentials wegen der
-	// CORS-Config (AllowCredentials). Dateiname kommt aus Content-Disposition.
-	let prDownloading = $state(false);
-	let prError = $state('');
+	// Downloads der erzeugten Deckblätter. REST direkt am Backend (gleicher
+	// Host/Port wie /query, NICHT über GraphQL); credentials wegen der CORS-Config
+	// (AllowCredentials). Dateiname kommt aus Content-Disposition.
+	/** @type {string} */
+	let downloading = $state('');
+	let downloadError = $state('');
 	/** @param {string} cd @param {string} fallback */
 	function filenameFromCD(cd, fallback) {
 		let m = /filename\*=(?:UTF-8'')?([^;]+)/i.exec(cd);
@@ -19,19 +20,18 @@
 		m = /filename="?([^";]+)"?/i.exec(cd);
 		return m ? m[1].trim() : fallback;
 	}
-	async function downloadPlannedRooms() {
-		if (prDownloading) return;
-		prDownloading = true;
-		prError = '';
+	/** @param {string} path @param {string} fallback */
+	async function download(path, fallback) {
+		if (downloading) return;
+		downloading = path;
+		downloadError = '';
 		try {
-			const res = await fetch(`${backendBase()}/download/planned-rooms.json`, {
-				credentials: 'include'
-			});
-			if (!res.ok) throw new Error(httpErrorMessage(res.status));
-			const filename = filenameFromCD(
-				res.headers.get('content-disposition') ?? '',
-				'planned-rooms.json'
-			);
+			const res = await fetch(`${backendBase()}${path}`, { credentials: 'include' });
+			if (!res.ok) {
+				const text = res.status === 404 ? (await res.text()).trim() : '';
+				throw new Error(text || httpErrorMessage(res.status));
+			}
+			const filename = filenameFromCD(res.headers.get('content-disposition') ?? '', fallback);
 			const blob = await res.blob();
 			const url = URL.createObjectURL(blob);
 			const a = document.createElement('a');
@@ -40,9 +40,9 @@
 			a.click();
 			URL.revokeObjectURL(url);
 		} catch (e) {
-			prError = clientErrorMessage(e);
+			downloadError = clientErrorMessage(e);
 		} finally {
-			prDownloading = false;
+			downloading = '';
 		}
 	}
 
@@ -52,16 +52,9 @@
 	let invigAttachments = $state([]);
 	let hasInvigImages = $derived(invigAttachments.length > 0);
 
-	// Hochgeladene Deckblätter (vom AttachmentManager gemeldet) → steuert, ob
-	// versendet werden kann und welche Prüfenden im Einzelversand wählbar sind.
-	/** @type {import('#lib/email/attachments.js').Attachment[]} */
-	let coverAttachments = $state([]);
-	let uploadedExamerKeys = $derived(new Set(coverAttachments.map((a) => String(a.key))));
-	let hasCovers = $derived(uploadedExamerKeys.size > 0);
-	// nur Prüfende, für die ein Deckblatt vorliegt
-	let availableExamers = $derived(
-		data.expectedExamers.filter((/** @type {any} */ e) => uploadedExamerKeys.has(String(e.key)))
-	);
+	// Deckblätter erzeugt der Server selbst; ein hochgeladenes PDF ersetzt nur das
+	// erzeugte. Wählbar sind deshalb alle Prüfenden mit von mir geplanten Prüfungen.
+	let availableExamers = $derived(data.expectedExamers);
 
 	// Auswahl für den Einzelversand eines Deckblatts.
 	let selectedExamerId = $state('');
@@ -135,38 +128,41 @@
 	<section class="flex flex-col gap-3">
 		<h2 class="text-lg font-semibold text-base-content/80">Deckblätter (cover-page)</h2>
 
-		<!-- Planned-Rooms-JSON als Input für die Deckblatt-Erzeugung -->
+		<p class="max-w-3xl text-sm text-base-content/60">
+			Plexams erzeugt die Deckblätter selbst aus dem Plan: je Prüfung und Raum eine Seite (auch
+			Reserveräume), je Prüfer:in ein PDF. Die zugelassenen Hilfsmittel bleiben leer, bis das ZPA
+			sie über seine Schnittstelle liefert.
+		</p>
 		<div
 			class="flex flex-wrap items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-3"
 		>
 			<button
 				class="btn btn-outline btn-sm gap-2"
-				disabled={prDownloading}
-				onclick={downloadPlannedRooms}
+				disabled={!!downloading}
+				onclick={() => download('/download/pdf/cover-pages', 'deckblaetter.zip')}
 			>
-				{#if prDownloading}<span class="loading loading-spinner loading-xs"></span>{/if}
-				⬇ Planned-Rooms-JSON (für Deckblätter)
+				{#if downloading === '/download/pdf/cover-pages'}<span
+						class="loading loading-spinner loading-xs"
+					></span>{/if}
+				⬇ Alle Deckblätter (ZIP)
 			</button>
 			<span class="text-xs text-base-content/50">
-				Export der geplanten Räume (<span class="font-mono">
-					&lt;semester&gt;_planned-rooms.json
-				</span>) — Eingabe für die Deckblatt-Erzeugung.
+				Eine Datei <span class="font-mono">deckblatt-&lt;ID&gt;.pdf</span> je Prüfer:in.
 			</span>
-			{#if prError}
-				<span class="text-xs text-error">{prError}</span>
+			{#if downloadError}
+				<span class="text-xs text-error">{downloadError}</span>
 			{/if}
 		</div>
 
 		<AttachmentManager
 			kind="cover-page"
 			title="Deckblätter"
-			description="ZIP mit allen Deckblatt-PDFs hochladen oder ein einzelnes PDF nachreichen. Der key (Lehrer-ID) wird aus der letzten Ziffernfolge des Dateinamens abgeleitet (z. B. Deckblatt_12345.pdf → 12345) oder beim Einzel-Upload direkt gewählt. Abgeglichen gegen die Prüfenden mit von mir geplanten Prüfungen."
+			description="Nur nötig, wenn ein Deckblatt von Hand geändert werden soll: Ein hochgeladenes PDF ersetzt beim Versand das erzeugte. Der key (Lehrer-ID) wird aus der letzten Ziffernfolge des Dateinamens abgeleitet (z. B. deckblatt-12345.pdf → 12345) oder beim Einzel-Upload direkt gewählt."
 			unitPlural="Deckblätter"
 			acceptZip={true}
 			acceptSingle={true}
 			singleAccept=".pdf"
 			expectedKeys={data.expectedExamers}
-			onchange={(a) => (coverAttachments = a)}
 		/>
 
 		<!-- Versand der Deckblätter -->
@@ -174,23 +170,16 @@
 			<h3 class="text-sm font-semibold text-base-content/70">Versenden</h3>
 			<p class="text-xs text-base-content/50">
 				Probelauf bündelt alle Mails als <span class="font-mono">.eml</span>-Anhänge an die
-				Testadresse. Findet der Server für einen Prüfer kein PDF (weder Upload noch
-				<span class="font-mono">coverPages.dir</span>), kommt dafür eine ERROR-Zeile — der Rest
-				läuft weiter.
+				Testadresse. Liegt für eine Person ein hochgeladenes PDF vor, geht dieses raus, sonst das
+				erzeugte. Hat eine Person keine Prüfung mit geplantem Raum, kommt dafür eine ERROR-Zeile —
+				der Rest läuft weiter.
 			</p>
 		</div>
-
-		{#if !hasCovers}
-			<div class="alert alert-warning py-2 text-sm">
-				<span>Es sind noch keine Deckblätter hochgeladen — Versand nicht möglich.</span>
-			</div>
-		{/if}
 
 		<EmailSender
 			emailKey="sendEmailCoverPages"
 			title="Alle Deckblätter versenden"
 			description="An alle Prüfenden mit von mir geplanten Prüfungen."
-			disabled={!hasCovers}
 			conditionsDone={data.conditionsDone}
 		/>
 
@@ -210,6 +199,19 @@
 						{/each}
 					</select>
 				</label>
+				<button
+					class="btn btn-outline btn-sm gap-2"
+					disabled={!selectedExamer || !!downloading}
+					onclick={() =>
+						download(
+							`/download/pdf/cover-pages?examer=${selectedExamer?.key}`,
+							`deckblatt-${selectedExamer?.key}.pdf`
+						)}
+				>
+					{#if downloading.includes('?examer=')}<span class="loading loading-spinner loading-xs"
+						></span>{/if}
+					⬇ Erzeugtes Deckblatt ansehen
+				</button>
 			</div>
 			<EmailSender
 				emailKey="sendEmailCoverPage"

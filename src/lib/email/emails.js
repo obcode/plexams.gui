@@ -140,9 +140,9 @@ export const coverPageEmails = [
 		key: 'sendEmailCoverPages',
 		title: 'Deckblätter (alle)',
 		description:
-			'Schickt allen Prüfenden unserer Prüfungen ihre Deckblätter als PDF. Hochladen (ZIP oder einzeln), Abgleich und Einzelversand unter „E-Mail-Anhänge“.',
+			'Schickt allen Prüfenden unserer Prüfungen ihre Deckblätter als PDF. Plexams erzeugt sie selbst; Download, Ersetzen per Upload und Einzelversand unter „E-Mail-Anhänge“.',
 		links: [
-			{ href: '/email/attachments', label: '→ Anhänge: Deckblätter (hochladen & einzeln senden)' }
+			{ href: '/email/attachments', label: '→ Anhänge: Deckblätter (ansehen & einzeln senden)' }
 		]
 	}
 ];
