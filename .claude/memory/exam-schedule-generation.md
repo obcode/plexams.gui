@@ -67,3 +67,14 @@ in `examScheduleConstraints`; the log line „Parallelzüge: x von n Paaren zur 
 arrives as plain text. **`schema.graphql` was edited by hand** for this (backend not
 reachable in that session) — reconcile with `pnpm run update-schema.graphql` next time the
 backend runs.
+
+**Update 2026-12-10 — moves and times.** `/plan/exams/generate` selects `examReport.moves`
+and renders `src/lib/exam/ExamScheduleMoves.svelte` ("Terminänderungen gegenüber dem Plan
+vor diesem Lauf", badges anderer Tag / gleicher Tag / neu eingeplant / nicht mehr
+eingeplant), on dry runs too — Michael's wish: see the consequences of a new constraint
+before saving. The detail page `/exam/assembledExams/[ancode]` loads `planEntries` for the
+exam and its conflicts: time badge next to the title (with "(andere FK)" and 🔒), each
+conflict with its time, red "selber Tag" when on the same Berlin day, count in the header.
+Time helpers in `src/lib/exam/planTime.ts` (`formatPlanTime`, `onSameDay`, `moveKind`).
+Browser check: click only after hydration (`waitUntil: 'networkidle'` + a short wait),
+otherwise the Probelauf click is lost silently.

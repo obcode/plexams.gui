@@ -838,6 +838,19 @@ export type ExamScheduleDiagnostics = {
   worstStudentPenalty: Scalars['Float']['output'];
 };
 
+/** An exam whose time in a generation run differs from the saved plan. */
+export type ExamScheduleMove = {
+  __typename?: 'ExamScheduleMove';
+  ancode: Scalars['Int']['output'];
+  /** time in the saved plan; null when the exam had none yet. */
+  from?: Maybe<Scalars['Time']['output']>;
+  mainExamer: Scalars['String']['output'];
+  /** module and main examer of the exam, for display (empty when unknown). */
+  module: Scalars['String']['output'];
+  /** time in this run; null when the run left the exam unplaced. */
+  to?: Maybe<Scalars['Time']['output']>;
+};
+
 export type ExamScheduleReport = {
   __typename?: 'ExamScheduleReport';
   /**
@@ -857,6 +870,12 @@ export type ExamScheduleReport = {
   fixed: Scalars['Int']['output'];
   hardViolations: Array<Scalars['String']['output']>;
   iterations: Scalars['Int']['output'];
+  /**
+   * exams whose time in this run differs from the saved plan (also on a dry run, so the
+   * consequences of a change can be seen before anything is written), ordered by the
+   * new time. Exams with a fixed time never show up here.
+   */
+  moves: Array<ExamScheduleMove>;
   placed: Scalars['Int']['output'];
   /** conflicts that were in the saved plan but are gone in the generated one (diffStatus "resolved"). */
   resolvedConflicts: Array<ExamScheduleConflict>;
@@ -3705,6 +3724,12 @@ export type Query = {
    */
   permanentNonInvigilators: Array<PermanentNonInvigilator>;
   /**
+   * The plan entries of the given exams, for showing their times next to them. Exams
+   * without a time are left out. For an exam planned by another faculty the entry holds
+   * the time entered for it (external = true).
+   */
+  planEntries: Array<PlanEntry>;
+  /**
    * The planner in force for the current semester: the resolved name + email plus the
    * semester's sender-identity overrides. The server config (planer.*) supplies the
    * default; a semester may override it (setSemesterPlaner).
@@ -3985,6 +4010,11 @@ export type QueryNtaArgs = {
 
 export type QueryOpenTodoCountsByLinkArgs = {
   kind: TodoLinkKind;
+};
+
+
+export type QueryPlanEntriesArgs = {
+  ancodes: Array<Scalars['Int']['input']>;
 };
 
 

@@ -4,12 +4,21 @@
 	import { refreshAll } from '$app/navigation';
 	import { checkStudentRegs } from '#lib/studentRegs/store.js';
 	import LinkedTodos from '#lib/todo/LinkedTodos.svelte';
+	import { formatPlanTime, onSameDay } from '#lib/exam/planTime.ts';
 
 	let { data } = $props();
 
 	let exam = $derived(data.assembledExam);
 	/** @type {Record<number, { ancode: number, module: string, mainExamer: string }>} */
 	let conflictExams = $derived(data.conflictExams ?? {});
+	/** @type {Record<number, { starttime: string, external: boolean, locked: boolean }>} */
+	let planTimes = $derived(data.planTimes ?? {});
+	let ownTime = $derived(exam ? planTimes[exam.ancode] : undefined);
+	/** @param {number} ancode */
+	const sameDayAsOwn = (ancode) => onSameDay(ownTime?.starttime, planTimes[ancode]?.starttime);
+	let sameDayCount = $derived(
+		(exam?.conflicts ?? []).filter((/** @type {any} */ cf) => sameDayAsOwn(cf.ancode)).length
+	);
 
 	// Einzelne Primuss-Anmeldungen korrigieren (add/removeStudentReg).
 	let busy = $state(false);
@@ -114,6 +123,20 @@
 				<span class="font-mono text-2xl font-bold tabular-nums">{exam.ancode}</span>
 				<span class="text-xl font-semibold">{exam.zpaExam.module}</span>
 				{#if exam.zpaExam.isRepeaterExam}<span title="Wiederholungsprüfung">🔁</span>{/if}
+				{#if ownTime}
+					<span
+						class="badge badge-lg badge-primary badge-outline gap-1 self-center tabular-nums"
+						title={ownTime.external
+							? 'Termin, den die andere Fakultät festgelegt hat'
+							: 'Termin im aktuellen Prüfungsplan'}
+					>
+						📅 {formatPlanTime(ownTime.starttime)}
+						{#if ownTime.external}<span class="text-xs font-normal">(andere FK)</span>{/if}
+						{#if ownTime.locked}<span title="Termin fixiert">🔒</span>{/if}
+					</span>
+				{:else}
+					<span class="badge badge-ghost self-center">noch kein Termin</span>
+				{/if}
 			</div>
 			<div class="text-base-content/70">
 				{exam.zpaExam.mainExamer} ·
@@ -186,7 +209,16 @@
 		<!-- Konflikte -->
 		{#if (exam.conflicts ?? []).length}
 			<div class="flex flex-col gap-1 rounded-lg border border-warning/40 bg-warning/5 p-3">
-				<div class="text-sm font-medium">Konflikte ({exam.conflicts.length})</div>
+				<div class="flex flex-wrap items-center gap-2 text-sm font-medium">
+					Konflikte ({exam.conflicts.length})
+					{#if sameDayCount}
+						<span class="badge badge-error badge-sm">{sameDayCount} am selben Tag</span>
+					{/if}
+				</div>
+				<p class="text-xs text-base-content/60">
+					Prüfungen, die Studierende dieser Prüfung ebenfalls schreiben, mit ihrem Termin im
+					aktuellen Plan. Rot markiert sind die am selben Tag wie diese Prüfung.
+				</p>
 				{#each exam.conflicts as cf (cf.ancode)}
 					{@const other = conflictExams[cf.ancode]}
 					<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
@@ -200,6 +232,24 @@
 						</a>
 						{#if other?.mainExamer}
 							<span class="text-base-content/60">{other.mainExamer}</span>
+						{/if}
+						{#if planTimes[cf.ancode]}
+							<span
+								class="badge badge-sm gap-1 tabular-nums {sameDayAsOwn(cf.ancode)
+									? 'badge-error'
+									: 'badge-ghost'}"
+								title={sameDayAsOwn(cf.ancode)
+									? 'am selben Tag wie diese Prüfung'
+									: planTimes[cf.ancode].external
+										? 'Termin, den die andere Fakultät festgelegt hat'
+										: 'Termin im aktuellen Prüfungsplan'}
+							>
+								{formatPlanTime(planTimes[cf.ancode].starttime)}
+								{#if planTimes[cf.ancode].external}(andere FK){/if}
+								{#if sameDayAsOwn(cf.ancode)}· selber Tag{/if}
+							</span>
+						{:else}
+							<span class="badge badge-ghost badge-sm text-base-content/50">kein Termin</span>
 						{/if}
 						<span class="badge badge-warning badge-sm tabular-nums">
 							{cf.numberOfStuds} gemeinsam

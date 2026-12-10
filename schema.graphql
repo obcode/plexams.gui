@@ -1023,6 +1023,21 @@ type ExamScheduleDiagnostics {
   maxExamsAt: Int!
 }
 
+"""An exam whose time in a generation run differs from the saved plan."""
+type ExamScheduleMove {
+  ancode: Int!
+
+  """module and main examer of the exam, for display (empty when unknown)."""
+  module: String!
+  mainExamer: String!
+
+  """time in the saved plan; null when the exam had none yet."""
+  from: Time
+
+  """time in this run; null when the run left the exam unplaced."""
+  to: Time
+}
+
 type ExamScheduleReport {
   units: Int!
   fixed: Int!
@@ -1050,6 +1065,13 @@ type ExamScheduleReport {
   conflicts that were in the saved plan but are gone in the generated one (diffStatus "resolved").
   """
   resolvedConflicts: [ExamScheduleConflict!]!
+
+  """
+  exams whose time in this run differs from the saved plan (also on a dry run, so the
+  consequences of a change can be seen before anything is written), ordered by the
+  new time. Exams with a fixed time never show up here.
+  """
+  moves: [ExamScheduleMove!]!
 
   """
   EXaHM/SEB exams (ancodes) that carry an NTA. Their NTA time extension is not
@@ -3776,6 +3798,13 @@ type Query {
   examersWithExamsPlannedByMe: [Teacher!]!
   preExamsAt(starttime: Time!): [PreExam!]
   examsAt(starttime: Time!): [PlannedExam!]
+
+  """
+  The plan entries of the given exams, for showing their times next to them. Exams
+  without a time are left out. For an exam planned by another faculty the entry holds
+  the time entered for it (external = true).
+  """
+  planEntries(ancodes: [Int!]!): [PlanEntry!]!
   examsWithoutSlot: [PlannedExam!]!
 
   """

@@ -14,6 +14,7 @@
 	import { refreshAll } from '$app/navigation';
 	import ExamConflictsPanel from '#lib/exam/ExamConflictsPanel.svelte';
 	import ExamScheduleReportExtras from '#lib/exam/ExamScheduleReportExtras.svelte';
+	import ExamScheduleMoves from '#lib/exam/ExamScheduleMoves.svelte';
 	import DatasetCsvTransfer from '#lib/backup/DatasetCsvTransfer.svelte';
 	import WriteButton from '#lib/WriteButton.svelte';
 	import GenerationConfigFields from '#lib/semester/GenerationConfigFields.svelte';
@@ -294,6 +295,13 @@
 							decision
 							accepted
 						}
+					}
+					moves {
+						ancode
+						module
+						mainExamer
+						from
+						to
 					}
 					resolvedConflicts {
 						ancode1
@@ -674,7 +682,8 @@
 			</span>
 			<span class="text-xs text-base-content/50">
 				Geht vom gespeicherten Plan aus und übernimmt nur Änderungen, die ihn besser machen.
-				Sinnvoll nach kleinen Anpassungen von Hand; für einen ganz neuen Plan ausgeschaltet lassen.
+				Sinnvoll nach kleinen Anpassungen von Hand oder neuen Vorgaben; für einen ganz neuen Plan
+				ausgeschaltet lassen. Welche Prüfungen sich dadurch verschieben, zeigt schon der Probelauf.
 			</span>
 		</label>
 	</div>
@@ -862,6 +871,9 @@
 					<span>Alle harten Regeln sind eingehalten.</span>
 				</div>
 			{/if}
+
+			<!-- Terminänderungen gegenüber dem Plan vor dem Lauf -->
+			<ExamScheduleMoves moves={r.moves ?? []} written={r.written} />
 
 			<!-- NTA-Raum-Hinweis + Gründe für nicht geplante Prüfungen -->
 			<ExamScheduleReportExtras

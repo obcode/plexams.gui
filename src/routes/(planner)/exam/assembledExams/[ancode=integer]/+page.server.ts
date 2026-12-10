@@ -98,9 +98,11 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	const data = await backendRequest(query);
 	if (data.assembledExam) {
+		const conflicts: { ancode: number }[] = data.assembledExam.conflicts ?? [];
 		return {
 			assembledExam: data.assembledExam,
-			conflictExams: await conflictExams(data.assembledExam.conflicts ?? []),
+			conflictExams: await conflictExams(conflicts),
+			planTimes: await planTimes([Number(params.ancode), ...conflicts.map((c) => c.ancode)]),
 			notAssembled: false
 		};
 	}
@@ -152,6 +154,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			conflicts: []
 		},
 		conflictExams: {},
+		planTimes: await planTimes([Number(params.ancode)]),
 		notAssembled: true
 	};
 };
@@ -167,6 +170,38 @@ async function conflictExams(conflicts: { ancode: number }[]) {
 		return conflictExamsByAncode(await backendRequest(namesQuery));
 	} catch (e) {
 		console.error('cannot fetch the names of the conflicting exams', e);
+		return {};
+	}
+}
+
+export type PlanTime = { starttime: string; external: boolean; locked: boolean };
+
+/**
+ * The planned times of the exam and its conflicting exams, by ancode. For an exam of
+ * another faculty it is the time entered for it. Exams without a time are missing. Only
+ * decoration: if the plan cannot be read, the page shows no times rather than failing.
+ */
+async function planTimes(ancodes: number[]): Promise<Record<number, PlanTime>> {
+	const valid = [...new Set(ancodes.filter((a) => Number.isInteger(a) && a > 0))];
+	if (!valid.length) return {};
+	try {
+		const data = await backendRequest(gql`
+			query {
+				planEntries(ancodes: [${valid.join(', ')}]) {
+					ancode
+					starttime
+					external
+					locked
+				}
+			}
+		`);
+		const byAncode: Record<number, PlanTime> = {};
+		for (const e of data.planEntries ?? []) {
+			byAncode[e.ancode] = { starttime: e.starttime, external: e.external, locked: e.locked };
+		}
+		return byAncode;
+	} catch (e) {
+		console.error('cannot fetch the planned times', e);
 		return {};
 	}
 }
