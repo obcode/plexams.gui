@@ -1,4 +1,5 @@
 <script>
+	import { readToggle, writeToggle } from '#lib/rememberedToggle.js';
 	import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	import {
@@ -29,7 +30,10 @@
 	const ITER_MAX = 1_000_000;
 	const ITER_STEP = 10_000;
 	// Warm-Start: bestehende Raumzuteilung als Ausgangspunkt behalten (nur verbessern).
-	let keepAssigned = $state(false);
+	// Bleibt eingeschaltet, bis man es ausschaltet (je Browser gemerkt).
+	const KEEP_ASSIGNED_KEY = 'plexams.roomPlan.keepAssigned';
+	let keepAssigned = $state(readToggle(KEEP_ASSIGNED_KEY));
+	$effect(() => writeToggle(KEEP_ASSIGNED_KEY, keepAssigned));
 
 	// --- Laufzeit-Status ---
 	let running = $state(false);

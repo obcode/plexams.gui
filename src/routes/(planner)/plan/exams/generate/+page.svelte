@@ -1,4 +1,5 @@
 <script>
+	import { readToggle, writeToggle } from '#lib/rememberedToggle.js';
 	import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	import PageIntro from '#lib/help/PageIntro.svelte';
@@ -75,7 +76,10 @@
 	const ITER_MAX = 2_000_000;
 	const ITER_STEP = 100_000;
 	// Warm-Start: bestehenden Plan als Ausgangspunkt behalten (nur verbessern).
-	let keepAssigned = $state(false);
+	// Bleibt eingeschaltet, bis man es ausschaltet (je Browser gemerkt).
+	const KEEP_ASSIGNED_KEY = 'plexams.examSchedule.keepAssigned';
+	let keepAssigned = $state(readToggle(KEEP_ASSIGNED_KEY));
+	$effect(() => writeToggle(KEEP_ASSIGNED_KEY, keepAssigned));
 
 	// Zwischenzeit zwischen Prüfungen (Semester-Config; wirkt bei der Generierung).
 	// Bearbeiten via Round-Trip über setSemesterConfigInput (kein Einzelfeld-Setter).
