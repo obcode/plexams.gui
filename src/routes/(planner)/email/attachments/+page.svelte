@@ -130,8 +130,8 @@
 
 		<p class="max-w-3xl text-sm text-base-content/60">
 			Plexams erzeugt die Deckblätter selbst aus dem Plan: je Prüfung und Raum eine Seite (auch
-			Reserveräume), je Prüfer:in ein PDF. Die zugelassenen Hilfsmittel bleiben leer, bis das ZPA
-			sie über seine Schnittstelle liefert.
+			Reserveräume), je Prüfer:in ein PDF. Die zugelassenen Hilfsmittel kommen aus dem ZPA; neu
+			eingetragene erscheinen erst nach dem nächsten ZPA-Import der Prüfungen.
 		</p>
 		<div
 			class="flex flex-wrap items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-3"
