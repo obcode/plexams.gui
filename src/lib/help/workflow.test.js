@@ -43,6 +43,7 @@ const BACKEND_STEPS = [
 	'ntaPlannedSent',
 	'invigSecretariatSent',
 	'lbaRepeatersSent',
+	'coverPagesChecked',
 	'coverPagesSent'
 ];
 const BACKEND_PHASES = ['phaseMinus1', 'phase0', 'phase1', 'phase2', 'phase3'];

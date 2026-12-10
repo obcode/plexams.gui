@@ -209,6 +209,11 @@ export const STEP_HELP = {
 		what: 'Auf „E-Mails" die Übersicht der Wiederholungsprüfungen von Lehrbeauftragten verschicken.',
 		why: 'Die für Lehrbeauftragte zuständige Stelle der Fakultät bekommt damit die Termine und Aufsichten dieser Prüfungen.'
 	},
+	coverPagesChecked: {
+		what: 'Auf „E-Mail-Anhänge" mit „⬇ Alle Deckblätter (ZIP)" die Deckblätter herunterladen und durchsehen. Der Download hakt diesen Schritt ab.',
+		why: 'Plexams erzeugt die Deckblätter selbst aus dem Plan: je Prüfung und Raum eine Seite, mit Aufsicht, NTAs und den zugelassenen Hilfsmitteln aus dem ZPA. Hochladen ist nicht mehr nötig.',
+		note: 'Hat jemand die Hilfsmittel im ZPA gerade geändert, vorher die Prüfungen erneut aus dem ZPA laden. Ein hochgeladenes PDF ersetzt nur das erzeugte Deckblatt dieser Person.'
+	},
 	coverPagesSent: {
 		what: 'Auf „E-Mails" die Deckblätter an alle Prüfenden verschicken.',
 		why: 'Jede:r Prüfende bekommt die Deckblätter für die eigenen Prüfungen als Anhang.',
