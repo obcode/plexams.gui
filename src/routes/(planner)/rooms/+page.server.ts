@@ -18,6 +18,8 @@ export async function load() {
 				hmebSeats
 				deactivated
 				hitzewert
+				annyResourceId
+				requestPriority
 			}
 		}
 	`;

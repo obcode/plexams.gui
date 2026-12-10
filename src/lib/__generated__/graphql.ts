@@ -1015,7 +1015,10 @@ export type GenerationConfig = {
   examHole: Scalars['Float']['output'];
   /** soft seat threshold per start time for the slot-load term. */
   examLoadThreshold: Scalars['Int']['output'];
-  /** parallel sections (Züge: same module, same program): per start time apart on the same day; another day costs at least 6×. 0 in a stored config = default. */
+  /**
+   * parallel sections (Züge: same module, same program): per start time apart on
+   * the same day; another day costs at least 6×. 0 in a stored config = default.
+   */
   examParallelSections: Scalars['Float']['output'];
   /** down-weight applied to (likely) repeat-exam conflict pairs (0..1). */
   examRepeatFactor: Scalars['Float']['output'];
@@ -4181,6 +4184,12 @@ export type RoleCounts = {
 
 export type Room = {
   __typename?: 'Room';
+  /**
+   * Id of the Anny resource this room is booked as (from the booking group
+   * identifier, e.g. 109361). Bookings of that resource are mapped to this room.
+   * Null = unknown; the room name is then only taken from the booking note.
+   */
+  annyResourceId?: Maybe<Scalars['String']['output']>;
   deactivated: Scalars['Boolean']['output'];
   exahm: Scalars['Boolean']['output'];
   handicap: Scalars['Boolean']['output'];
@@ -4255,6 +4264,12 @@ export type RoomInSlotUsage = {
 };
 
 export type RoomInput = {
+  /**
+   * Id of the Anny resource this room is booked as (from the booking group
+   * identifier, e.g. 109361). Bookings of that resource are mapped to this room.
+   * Null = unknown; the room name is then only taken from the booking note.
+   */
+  annyResourceId?: InputMaybe<Scalars['String']['input']>;
   exahm: Scalars['Boolean']['input'];
   handicap: Scalars['Boolean']['input'];
   /**
@@ -5324,8 +5339,12 @@ export type ZpaExam = {
   __typename?: 'ZPAExam';
   ancode: Scalars['Int']['output'];
   duration: Scalars['Int']['output'];
+  /** Allowed aids (Hilfsmittel) the examer selected in the ZPA. */
+  examMeans: Array<ZpaExamMean>;
   examType: Scalars['String']['output'];
   examTypeFull: Scalars['String']['output'];
+  /** Additional aids as free text entered by the examer (may contain Markdown). */
+  extraExamMeans: Scalars['String']['output'];
   /**
    * Responsible faculty (Prüfungsplanung), e.g. FK03/FK08/FK12 for external MUC.DAI
    * exams. Empty for our own FK07 exams — the GUI can treat empty as FK07.
@@ -5339,6 +5358,13 @@ export type ZpaExam = {
   primussAncodes: Array<ZpaPrimussAncodes>;
   semester: Scalars['String']['output'];
   zpaID: Scalars['Int']['output'];
+};
+
+export type ZpaExamMean = {
+  __typename?: 'ZPAExamMean';
+  id: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  shortName: Scalars['String']['output'];
 };
 
 export type ZpaExamWithConstraints = {

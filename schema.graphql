@@ -1304,7 +1304,8 @@ type GenerationConfig {
   examAttract: Float!
 
   """
-  parallel sections (Züge: same module, same program): per start time apart on the same day; another day costs at least 6×. 0 in a stored config = default.
+  parallel sections (Züge: same module, same program): per start time apart on
+  the same day; another day costs at least 6×. 0 in a stored config = default.
   """
   examParallelSections: Float!
 
@@ -4078,6 +4079,13 @@ type Room {
   R-building floor in the name. Only used for own (non-booked) rooms.
   """
   hitzewert: Int
+
+  """
+  Id of the Anny resource this room is booked as (from the booking group
+  identifier, e.g. 109361). Bookings of that resource are mapped to this room.
+  Null = unknown; the room name is then only taken from the booking note.
+  """
+  annyResourceId: String
 }
 
 type RoomAndExam {
@@ -4147,6 +4155,13 @@ input RoomInput {
   R-building floor in the name. Only used for own (non-booked) rooms.
   """
   hitzewert: Int
+
+  """
+  Id of the Anny resource this room is booked as (from the booking group
+  identifier, e.g. 109361). Bookings of that resource are mapped to this room.
+  Null = unknown; the room name is then only taken from the booking note.
+  """
+  annyResourceId: String
 }
 
 """One exam's use of a room in a slot."""
@@ -5228,6 +5243,20 @@ type ZPAExam {
   exams. Empty for our own FK07 exams — the GUI can treat empty as FK07.
   """
   faculty: String!
+
+  """Allowed aids (Hilfsmittel) the examer selected in the ZPA."""
+  examMeans: [ZPAExamMean!]!
+
+  """
+  Additional aids as free text entered by the examer (may contain Markdown).
+  """
+  extraExamMeans: String!
+}
+
+type ZPAExamMean {
+  id: Int!
+  shortName: String!
+  name: String!
 }
 
 type ZPAExamsForType {

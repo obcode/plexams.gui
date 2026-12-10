@@ -31,7 +31,11 @@
 		sebSeats: 0,
 		hmebSeats: 0,
 		// leer = Hitzewert aus dem Stockwerk im Namen ableiten
-		hitzewert: ''
+		hitzewert: '',
+		// nur für Anny-Räume: ID der Anny-Ressource, über die Buchungen dem Raum zugeordnet werden
+		annyResourceId: '',
+		// kein Formularfeld, wird beim Bearbeiten nur unverändert durchgereicht
+		requestPriority: 0
 	};
 
 	function pick(r: any) {
@@ -46,7 +50,9 @@
 			seb: !!r.seb,
 			sebSeats: r.sebSeats ?? 0,
 			hmebSeats: r.hmebSeats ?? 0,
-			hitzewert: r.hitzewert ?? ''
+			hitzewert: r.hitzewert ?? '',
+			annyResourceId: r.annyResourceId ?? '',
+			requestPriority: r.requestPriority ?? 0
 		};
 	}
 
@@ -85,6 +91,12 @@
 			lab: form.lab,
 			placesWithSocket: form.placesWithSocket,
 			requestWith: form.requestWith,
+			requestPriority: Number(form.requestPriority) || 0,
+			// leer → null: Buchungen werden dann nur über die Notiz in Anny zugeordnet
+			annyResourceId:
+				form.requestWith === 'ANNY' && String(form.annyResourceId ?? '').trim() !== ''
+					? String(form.annyResourceId).trim()
+					: null,
 			exahm: form.exahm,
 			seb: form.seb,
 			// leer → null: Backend leitet den Hitzewert aus dem Stockwerk im Namen ab
@@ -170,6 +182,23 @@
 				Steuert den Hitze-Term der Raumplanung. Leer lassen = aus dem Stockwerk im Namen ableiten.
 			</span>
 		</label>
+
+		{#if form.requestWith === 'ANNY'}
+			<label class="flex flex-col gap-1">
+				<span class="text-xs font-medium text-base-content/60">Anny-Ressourcen-ID</span>
+				<input
+					type="text"
+					inputmode="numeric"
+					placeholder="z. B. 109361"
+					class="input input-bordered input-sm"
+					bind:value={form.annyResourceId}
+				/>
+				<span class="text-[10px] leading-tight text-base-content/40">
+					Darüber ordnet Plexams die Anny-Buchungen diesem Raum zu. Fehlt sie, nennt der Anny-Abruf
+					die ID im Hinweis. Danach die Anny-Buchungen neu abrufen.
+				</span>
+			</label>
+		{/if}
 	</div>
 
 	<div class="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">

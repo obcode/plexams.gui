@@ -247,6 +247,12 @@
 									>
 										🌡 {room.hitzewert}
 									</span>{/if}
+								{#if room.requestWith === 'ANNY' && !room.annyResourceId}<span
+										class="badge badge-error badge-outline badge-sm"
+										title="Ohne Anny-Ressourcen-ID werden die Buchungen dieses Raums nur erkannt, wenn die Notiz in Anny den Raum nennt."
+									>
+										Anny-ID fehlt
+									</span>{/if}
 							</div>
 						</td>
 						<td>
