@@ -78,3 +78,12 @@ conflict with its time, red "selber Tag" when on the same Berlin day, count in t
 Time helpers in `src/lib/exam/planTime.ts` (`formatPlanTime`, `onSameDay`, `moveKind`).
 Browser check: click only after hydration (`waitUntil: 'networkidle'` + a short wait),
 otherwise the Probelauf click is lost silently.
+
+**Update 2026-12-10 — "Studiengänge festhalten".** Box `src/lib/exam/ProgramPinsBox.svelte`
+on `/exam/external` (one toggle per joint program, count of our exams, "welche?" list),
+data from `#lib/server/programPins.ts` (`loadProgramPins`, loaded separately so a failure
+only hides the box), mutation via `/api/exam/setProgramPinned`. `/plan/exams/generate`
+shows "Festgehalten: GS (8 Prüfungen)" under "nur verbessern" (`data.heldPrograms`).
+Backend: [[terminplan-generator-design]] in plexams.go. Playwright: `uncheck()` on the toggle
+reports "did not change its state" because it is disabled while the request runs — use
+`click()` and wait.

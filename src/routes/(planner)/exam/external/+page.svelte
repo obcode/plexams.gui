@@ -5,6 +5,7 @@
 	import { buildGroups, hasTime } from '#lib/exam/otherFkGroups.ts';
 	import PageIntro from '#lib/help/PageIntro.svelte';
 	import Term from '#lib/help/Term.svelte';
+	import ProgramPinsBox from '#lib/exam/ProgramPinsBox.svelte';
 
 	let { data } = $props();
 
@@ -65,6 +66,8 @@
 			{missing === 1 ? 'Eine Prüfung hat' : `${missing} Prüfungen haben`} noch keinen Termin.
 		</p>
 	{/if}
+
+	<ProgramPinsBox pins={data.pins} pinsError={data.pinsError} />
 
 	<details class="w-fit">
 		<summary class="cursor-pointer text-sm text-base-content/60">

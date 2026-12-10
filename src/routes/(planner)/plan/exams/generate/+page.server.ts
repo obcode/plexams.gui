@@ -2,6 +2,7 @@ import { gql } from 'graphql-request';
 import { backendRequest } from '#lib/server/backend.js';
 import { gqlErrorMessage } from '#lib/gqlError.js';
 import { GENERATION_CONFIG_FIELDS } from '#lib/semester/generationConfig.ts';
+import { loadProgramPins } from '#lib/server/programPins.ts';
 import type { PageServerLoad } from './$types';
 
 // Terminplan-Generierung: Gate (EXAMS in blockedAreas → Schreiben gesperrt), die
@@ -17,7 +18,10 @@ const PAIR_FIELDS = `
 `;
 
 export const load: PageServerLoad = async () => {
+	const { pins } = await loadProgramPins();
 	const out = {
+		// festgehaltene gemeinsame Studiengänge (nur zur Anzeige)
+		heldPrograms: pins.filter((p) => p.pinned),
 		blockedAreas: [] as string[],
 		constraints: [] as any[],
 		// volles Config-Input für den examGapMinutes-Round-Trip

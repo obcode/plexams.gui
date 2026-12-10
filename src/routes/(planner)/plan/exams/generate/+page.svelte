@@ -689,6 +689,18 @@
 				Sinnvoll nach kleinen Anpassungen von Hand oder neuen Vorgaben; für einen ganz neuen Plan
 				ausgeschaltet lassen. Welche Prüfungen sich dadurch verschieben, zeigt schon der Probelauf.
 			</span>
+			{#if (data.heldPrograms ?? []).length}
+				<span class="text-xs text-base-content/70">
+					Festgehalten:
+					{#each data.heldPrograms as hp, i (hp.program)}{i ? ', ' : ''}<strong>
+							{hp.program}
+						</strong>
+						({hp.withTime}
+						{hp.withTime === 1 ? 'Prüfung' : 'Prüfungen'}){/each}. Die bleiben in jedem Fall an
+					ihrem Termin; lösen unter
+					<a href="/exam/external" class="link">Prüfungen anderer FKs</a>.
+				</span>
+			{/if}
 		</label>
 	</div>
 

@@ -2008,6 +2008,14 @@ export type Mutation = {
    * must be a real slot start of this semester.
    */
   setPreplanExamTime: PreplanExam;
+  /**
+   * Hold or release a joint study program. While held, "Terminplan generieren" (also
+   * with "nur verbessern") and resetting the generated plan leave every exam of ours that
+   * students of the program write where it is -- once its time is agreed with the other
+   * faculties' planners. Releasing never touches an exam locked by hand. Refused for a
+   * program that is not a joint one. Returns all programs.
+   */
+  setProgramPinned: Array<ProgramPin>;
   /** Activate/deactivate a room (key: name). A deactivated room is not used for planning. */
   setRoomActive: Room;
   /** Activate/deactivate a room request; inactive requests are not used for room planning. */
@@ -2614,6 +2622,12 @@ export type MutationSetPreplanExamNotSameSlotArgs = {
 export type MutationSetPreplanExamTimeArgs = {
   id: Scalars['Int']['input'];
   starttime?: InputMaybe<Scalars['Time']['input']>;
+};
+
+
+export type MutationSetProgramPinnedArgs = {
+  pinned: Scalars['Boolean']['input'];
+  program: Scalars['String']['input'];
 };
 
 
@@ -3469,6 +3483,19 @@ export type PrimussExamWithCount = {
   studentRegsCount: Scalars['Int']['output'];
 };
 
+/** A joint study program and the exams of ours its students write. */
+export type ProgramPin = {
+  __typename?: 'ProgramPin';
+  /** our exams (not those of other faculties) with students of this program, sorted. */
+  ancodes: Array<Scalars['Int']['output']>;
+  /** the joint faculty, e.g. MUC.DAI. */
+  jointFaculty?: Maybe<Scalars['String']['output']>;
+  pinned: Scalars['Boolean']['output'];
+  program: Scalars['String']['output'];
+  /** how many of them have a time -- only those can be held. */
+  withTime: Scalars['Int']['output'];
+};
+
 export type ProgramSpread = {
   __typename?: 'ProgramSpread';
   avgExamsPerStudent: Scalars['Float']['output'];
@@ -3786,6 +3813,11 @@ export type Query = {
   primussExam: PrimussExam;
   primussExams?: Maybe<Array<Maybe<PrimussExamByProgram>>>;
   primussExamsForAnCode?: Maybe<Array<PrimussExam>>;
+  /**
+   * The joint study programs (MUC.DAI, MUC.HEALTH ...) with the exams of ours their
+   * students write, and whether the program is held for "Terminplan generieren".
+   */
+  programPins: Array<ProgramPin>;
   rejectedLogins: Array<RejectedLogin>;
   /**
    * Render the given Markdown for the named template against representative sample data and

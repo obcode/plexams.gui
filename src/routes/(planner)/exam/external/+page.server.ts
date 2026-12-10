@@ -1,6 +1,7 @@
 import { gql } from 'graphql-request';
 import { backendRequest } from '#lib/server/backend.js';
 import { gqlErrorMessage } from '#lib/gqlError.js';
+import { loadProgramPins } from '#lib/server/programPins.ts';
 import type { PageServerLoad } from './$types';
 
 // „Prüfungen anderer FKs": Termine für Prüfungen, die eine andere Fakultät plant.
@@ -66,6 +67,7 @@ export type OtherFkItem = {
 };
 
 export const load: PageServerLoad = async () => {
+	const pins = await loadProgramPins();
 	try {
 		const data = await backendRequest<QueryResult>(gql`
 			query {
@@ -167,12 +169,13 @@ export const load: PageServerLoad = async () => {
 			});
 		}
 
-		return { items, days: data.semesterConfig?.days ?? [], loadError: '' };
+		return { items, days: data.semesterConfig?.days ?? [], loadError: '', ...pins };
 	} catch (e) {
 		return {
 			items: [] as OtherFkItem[],
 			days: [] as { date: string }[],
-			loadError: gqlErrorMessage(e)
+			loadError: gqlErrorMessage(e),
+			...pins
 		};
 	}
 };
