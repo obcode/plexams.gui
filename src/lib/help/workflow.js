@@ -142,15 +142,25 @@ export const STEP_HELP = {
 		why: 'Der Generator verteilt alle übrigen Prüfungen so, dass möglichst wenige Studierende zwei Prüfungen gleichzeitig oder am selben Tag haben.',
 		note: 'Danach auf „Prüfungsplan" nachbessern und auf „Terminplanung validieren" prüfen.'
 	},
+	draftUploaded: {
+		what: 'Auf „ZPA-Import & Veröffentlichung" unter „Ins ZPA übertragen" die „Prüfungen" übertragen (erst Probelauf).',
+		why: 'Die Entwurfs-E-Mail verweist auf das ZPA; dort müssen die Prüfenden die vorläufigen Termine sehen.',
+		note: 'Hakt sich beim ersten echten Übertragen vor der Entwurfs-E-Mail selbst ab.'
+	},
 	draftSent: {
 		what: 'Auf „E-Mails" den Entwurf des Terminplans an die Prüfenden verschicken.',
 		why: 'Die Prüfenden können Einwände melden, bevor der Plan verbindlich wird.',
 		note: 'Ab hier ist das Neu-Generieren des Terminplans gesperrt. Änderungen von Hand bleiben möglich.'
 	},
+	examPlanUploaded: {
+		what: 'Nach der Abstimmung auf „ZPA-Import & Veröffentlichung" die „Prüfungen" noch einmal übertragen.',
+		why: 'Erst damit steht im ZPA der endgültige Terminplan mit allen Änderungen aus der Rückmeldung.',
+		note: 'Hakt sich beim echten Übertragen ab, sobald die Entwurfs-E-Mail verschickt ist.'
+	},
 	examPlanPublished: {
-		what: 'Nach der Abstimmung den Terminplan ins ZPA übertragen und auf „E-Mails" die Veröffentlichung verschicken.',
+		what: 'Auf „E-Mails" die Veröffentlichung des Terminplans verschicken.',
 		why: 'Damit ist der Terminplan offiziell.',
-		note: '„Veröffentlicht" heißt hier: die E-Mail ist verschickt. Das Übertragen ins ZPA ist ein eigener Schritt und bleibt immer möglich.'
+		note: '„Veröffentlicht" heißt hier: die E-Mail ist verschickt. Das Übertragen ins ZPA ist der Schritt davor und bleibt immer möglich.'
 	},
 
 	// --- Phase 2 ---
@@ -168,8 +178,13 @@ export const STEP_HELP = {
 		what: 'Auf „E-Mails" die Raumbelegung ans Sekretariat verschicken.',
 		why: 'Das Sekretariat erfährt, welche Räume wann für Prüfungen belegt sind.'
 	},
+	roomPlanUploaded: {
+		what: 'Auf „ZPA-Import & Veröffentlichung" die „Prüfungen mit Räumen" übertragen (erst Probelauf).',
+		why: 'Die Veröffentlichungs-E-Mail verweist auf die Räume im ZPA.',
+		note: 'Hakt sich beim echten Übertragen selbst ab.'
+	},
 	roomPlanPublished: {
-		what: 'Den Plan mit Räumen ins ZPA übertragen und auf „E-Mails" die Veröffentlichung verschicken.',
+		what: 'Auf „E-Mails" die Veröffentlichung des Raumplans verschicken.',
 		why: 'Damit ist der Raumplan offiziell.',
 		note: 'Ab hier ist das Neu-Generieren der Räume gesperrt. Einzelne Räume lassen sich weiter von Hand ändern.'
 	},
@@ -192,8 +207,13 @@ export const STEP_HELP = {
 		what: 'Auf „Aufsichten einteilen" erst einen Probelauf starten und dann die Einteilung speichern.',
 		why: 'Plexams verteilt die Aufsichten so, dass jede:r etwa so viele Minuten leistet wie vorgesehen und niemand an zu vielen Tagen kommen muss.'
 	},
+	invigilationPlanUploaded: {
+		what: 'Auf „ZPA-Import & Veröffentlichung" die „Prüfungen mit Räumen & Aufsichten" übertragen (erst Probelauf).',
+		why: 'Damit stehen die Aufsichten im ZPA, bevor die Aufsichtführenden ihren Plan bekommen.',
+		note: 'Hakt sich beim echten Übertragen selbst ab.'
+	},
 	invigilationPlanPublished: {
-		what: 'Den Plan mit Aufsichten ins ZPA übertragen und auf „E-Mails" die Veröffentlichung verschicken.',
+		what: 'Auf „E-Mails" die Veröffentlichung des Aufsichtenplans verschicken.',
 		why: 'Jede:r Aufsichtführende bekommt den persönlichen Plan.',
 		note: 'Ab hier ist das Neu-Einteilen gesperrt. Einzelne Aufsichten lassen sich weiter von Hand ändern.'
 	},

@@ -659,6 +659,12 @@
 			description="Verschickt alle aktiven Anforderungen (nach Raum gruppiert). Probelauf geht an die Testadresse."
 			conditionsDone={data.conditionsDone}
 		/>
+		<a
+			class="link link-hover w-fit text-sm text-base-content/60"
+			href="/email/templates?vorlage=roomRequestEmail.md.tmpl"
+		>
+			📝 Text der Anfrage bearbeiten (E-Mail-Vorlage) →
+		</a>
 	{/if}
 </div>
 

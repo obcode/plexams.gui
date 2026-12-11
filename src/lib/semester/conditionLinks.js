@@ -28,11 +28,15 @@ const PAGE_LINK = {
 	exahmSebPlanned: '/plan/exams/roomsphase',
 	exahmSebFixed: '/plan/exams/roomsphase',
 	examScheduleGenerated: '/plan/exams/generate',
+	draftUploaded: '/zpa/publish',
+	examPlanUploaded: '/zpa/publish',
 	// Phase 2
 	roomsAssigned: '/plan/rooms/generate',
+	roomPlanUploaded: '/zpa/publish',
 	// Phase 3
 	invigReqsImported: '/zpa/publish',
-	invigilationsAssigned: '/plan/invigilation/generate'
+	invigilationsAssigned: '/plan/invigilation/generate',
+	invigilationPlanUploaded: '/zpa/publish'
 };
 
 // Email conditions are derived from the email definitions, so a new mail is linked

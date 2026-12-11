@@ -8,13 +8,15 @@
 <script>
 	import EmailTemplateEditor from '#lib/email/EmailTemplateEditor.svelte';
 	import { groupTemplates } from '#lib/email/templateGroups.js';
+	import { page } from '$app/state';
 
 	let { data } = $props();
 
 	// lokale Kopie, damit Speichern/Zurücksetzen die Liste sofort aktualisiert
 	let templates = $state(data.templates);
+	// ?vorlage=<name> öffnet eine Vorlage direkt (Link von der Seite, die sie verschickt).
 	/** @type {string | null} */
-	let selectedName = $state(null);
+	let selectedName = $state(page.url.searchParams.get('vorlage'));
 	let q = $state('');
 
 	let selected = $derived(templates.find((/** @type {any} */ t) => t.name === selectedName));
