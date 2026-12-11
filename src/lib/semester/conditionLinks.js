@@ -31,6 +31,9 @@ const PAGE_LINK = {
 	draftUploaded: '/zpa/publish',
 	examPlanUploaded: '/zpa/publish',
 	// Phase 2
+	// The mail is the last of three steps there (preview, apply, send), so the step
+	// links to that page rather than to the mail's card on /email.
+	roomRequestsSent: '/plan/roomRequests',
 	roomsAssigned: '/plan/rooms/generate',
 	roomPlanUploaded: '/zpa/publish',
 	// Phase 3

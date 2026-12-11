@@ -15,8 +15,12 @@ describe('conditionLinks', () => {
 	});
 
 	it('links every email condition to its card on /email', () => {
+		// Conditions whose mail is only the last step of a page of its own link there.
+		const ownPage = { roomRequestsSent: '/plan/roomRequests' };
 		for (const [emailKey, cond] of Object.entries(EMAIL_CONDITION)) {
-			expect(conditionLink(cond)).toBe(`/email#${emailKey}`);
+			expect(conditionLink(cond)).toBe(
+				ownPage[/** @type {keyof typeof ownPage} */ (cond)] ?? `/email#${emailKey}`
+			);
 		}
 		expect(conditionLink('ntaRoomAloneSent')).toBe('/email#sendEmailNTARoomAlone');
 	});
