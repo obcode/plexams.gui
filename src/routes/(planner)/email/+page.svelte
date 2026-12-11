@@ -14,6 +14,8 @@
 	let allRequirementsPresent = $state(false);
 	/** @type {any[]} */
 	let examPlanningMailRecipients = $state([]);
+	/** @type {string | null} */
+	let defaultFeedbackDate = $state(null);
 
 	// Einzelversand mit Argumenten (wiederholbar, kein Gate)
 	let pdAncode = $state('');
@@ -36,6 +38,9 @@
 		return !!k && conditionsDone[k] === true;
 	});
 	let sentEmails = $derived(emailGroups.flatMap((g) => g.emails).filter(isSent));
+	$effect(() => {
+		data.defaultFeedbackDate.then((/** @type {string | null} */ v) => (defaultFeedbackDate = v));
+	});
 	$effect(() => {
 		data.allRequirementsPresent.then((/** @type {boolean} */ v) => (allRequirementsPresent = v));
 	});
@@ -72,7 +77,7 @@
 				{#if open.length}
 					<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
 						{#each open as email (email.key)}
-							<EmailCard {email} {conditionsDone} {allRequirementsPresent} />
+							<EmailCard {email} {conditionsDone} {allRequirementsPresent} {defaultFeedbackDate} />
 						{/each}
 					</div>
 				{/if}
@@ -196,7 +201,7 @@
 			</p>
 			<div class="grid grid-cols-1 gap-3 opacity-80 xl:grid-cols-2">
 				{#each sentEmails as email (email.key)}
-					<EmailCard {email} {conditionsDone} {allRequirementsPresent} />
+					<EmailCard {email} {conditionsDone} {allRequirementsPresent} {defaultFeedbackDate} />
 				{/each}
 			</div>
 		</section>

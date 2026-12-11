@@ -3601,6 +3601,11 @@ type Query {
   buildingLoadPerSlot: [BuildingLoad!]!
   constraintForAncode(ancode: Int!): Constraints
   zpaExamsToPlanWithConstraints: [ZPAExamWithConstraints!]!
+
+  """
+  The feedback deadline proposed for a mail sent today (today + 7 days, noon local time).
+  """
+  defaultEmailFeedbackDate: Time!
   emailAttachments(kind: String!): [EmailAttachmentInfo!]!
 
   """
@@ -4796,10 +4801,20 @@ type Subscription {
   or — for FK07 examers I plan nothing for — a note that I plan none of their exams.
   """
   sendEmailExamPlanningInfo(run: Boolean!, teacherIDs: [Int!]): LogLine!
-  sendEmailDraft(run: Boolean!): LogLine!
+
+  """
+  Announce the draft plan to the examers and send it to the Fachschaft. feedbackDate is
+  the deadline for feedback both mails name; null means defaultEmailFeedbackDate.
+  """
+  sendEmailDraft(run: Boolean!, feedbackDate: Time): LogLine!
   sendEmailPublishedExams(run: Boolean!): LogLine!
   sendEmailPublishedRooms(run: Boolean!): LogLine!
-  sendEmailInvigilations(run: Boolean!): LogLine!
+
+  """
+  Ask the examers to enter their invigilation requirements in ZPA by feedbackDate;
+  null means defaultEmailFeedbackDate.
+  """
+  sendEmailInvigilations(run: Boolean!, feedbackDate: Time): LogLine!
   sendEmailInvigilationsMissing(run: Boolean!): LogLine!
 
   """

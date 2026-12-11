@@ -33,6 +33,8 @@ versenden ist; optionaler Hinweistext dazu
 	 * @property {boolean} [repeatable] - wiederholbar: kein „bereits gesendet"-Block nach echtem Versand
 (z. B. Versand an wechselnde Teilmengen)
 	 * @property {string} [confirmText] - Text der Bestätigungs-Rückfrage vor dem echten Versand
+	 * @property {import('svelte').Snippet} [children] - zusätzliche Eingaben zwischen Kopf und
+Aktionen (z. B. die Rückmeldefrist)
 	 */
 
 	/** @type {Props} */
@@ -47,7 +49,8 @@ versenden ist; optionaler Hinweistext dazu
 		hideRealSend = false,
 		hideRealSendHint = 'kein Versand nötig',
 		repeatable = false,
-		confirmText = 'Wirklich an alle Empfänger senden?'
+		confirmText = 'Wirklich an alle Empfänger senden?',
+		children
 	} = $props();
 
 	// „bereits gesendet": zugehörige Bedingung ist done (oder gerade real
@@ -239,6 +242,8 @@ versenden ist; optionaler Hinweistext dazu
 			{/if}
 		</div>
 	</div>
+
+	{@render children?.()}
 
 	<!-- Aktionen -->
 	<div class="flex flex-wrap items-center gap-2">

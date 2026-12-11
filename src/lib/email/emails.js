@@ -8,10 +8,13 @@
 // Versände mit Anhängen (Deckblätter, Aufsichtskalender) tragen zusätzlich
 // `links` auf die Seiten, wo Upload/Einzelversand/Erzeugung passieren.
 // Noch NICHT angeboten (Backend folgt später): primuss-data, nta-*.
+//
+// `feedbackDate: true` = die Mail nennt eine Rückmeldefrist; die Karte zeigt dafür ein
+// Datumsfeld, vorbelegt mit dem Default des Backends (defaultEmailFeedbackDate).
 
 /**
  * @typedef {{ href: string, label: string, primary?: boolean }} EmailLink
- * @typedef {{ key: string, title: string, description: string, links?: EmailLink[], extraArgs?: Record<string, { type: string, value: any }>, conditionKey?: string }} EmailDef
+ * @typedef {{ key: string, title: string, description: string, links?: EmailLink[], extraArgs?: Record<string, { type: string, value: any }>, conditionKey?: string, feedbackDate?: boolean }} EmailDef
  * @typedef {{ id: string, title: string, emails: EmailDef[] }} EmailGroup
  */
 
@@ -39,7 +42,8 @@ export const planningEmails = [
 		key: 'sendEmailDraft',
 		title: 'Planentwurf',
 		description:
-			'Kündigt den Entwurf des Prüfungsplans zur Kontrolle an. Geht an „Profs“, „LBAs“, „LBAs (letztes Sem.)“ und die zusätzlichen Prüfenden; die Fachschaft bekommt eine eigene E-Mail.'
+			'Kündigt den Entwurf des Prüfungsplans zur Kontrolle an. Geht an „Profs“, „LBAs“, „LBAs (letztes Sem.)“ und die zusätzlichen Prüfenden; die Fachschaft bekommt eine eigene E-Mail. Beide nennen die Rückmeldefrist.',
+		feedbackDate: true
 	},
 	{
 		key: 'sendEmailPublishedExams',
@@ -76,7 +80,8 @@ export const invigilationEmails = [
 		key: 'sendEmailInvigilations',
 		title: 'Anforderungen für Aufsichten',
 		description:
-			'Fordert dazu auf, im ZPA die Aufsichts-Anforderungen (Sperrtage usw.) einzutragen. Geht an „Profs“.'
+			'Fordert dazu auf, im ZPA die Aufsichts-Anforderungen (Sperrtage usw.) bis zur Rückmeldefrist einzutragen. Geht an „Profs“.',
+		feedbackDate: true
 	},
 	{
 		key: 'sendEmailInvigilationsMissing',

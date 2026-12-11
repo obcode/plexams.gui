@@ -3562,6 +3562,8 @@ export type Query = {
   connectedExam?: Maybe<ConnectedExam>;
   connectedExams: Array<ConnectedExam>;
   constraintForAncode?: Maybe<Constraints>;
+  /** The feedback deadline proposed for a mail sent today (today + 7 days, noon local time). */
+  defaultEmailFeedbackDate: Scalars['Time']['output'];
   /** The current dry-run recipient status (session override vs. configured default) for the Probeläufe page. */
   dryRunTestMail: DryRunTestMailStatus;
   emailAttachments: Array<EmailAttachmentInfo>;
@@ -4838,6 +4840,10 @@ export type Subscription = {
   sendEmailCoverPage: LogLine;
   /** Send cover-page emails to all examers with exams planned by me. */
   sendEmailCoverPages: LogLine;
+  /**
+   * Announce the draft plan to the examers and send it to the Fachschaft. feedbackDate is
+   * the deadline for feedback both mails name; null means defaultEmailFeedbackDate.
+   */
   sendEmailDraft: LogLine;
   sendEmailExaHM: LogLine;
   /**
@@ -4847,6 +4853,10 @@ export type Subscription = {
    * or — for FK07 examers I plan nothing for — a note that I plan none of their exams.
    */
   sendEmailExamPlanningInfo: LogLine;
+  /**
+   * Ask the examers to enter their invigilation requirements in ZPA by feedbackDate;
+   * null means defaultEmailFeedbackDate.
+   */
   sendEmailInvigilations: LogLine;
   sendEmailInvigilationsMissing: LogLine;
   /**
@@ -4985,6 +4995,7 @@ export type SubscriptionSendEmailCoverPagesArgs = {
 
 
 export type SubscriptionSendEmailDraftArgs = {
+  feedbackDate?: InputMaybe<Scalars['Time']['input']>;
   run: Scalars['Boolean']['input'];
 };
 
@@ -5001,6 +5012,7 @@ export type SubscriptionSendEmailExamPlanningInfoArgs = {
 
 
 export type SubscriptionSendEmailInvigilationsArgs = {
+  feedbackDate?: InputMaybe<Scalars['Time']['input']>;
   run: Scalars['Boolean']['input'];
 };
 

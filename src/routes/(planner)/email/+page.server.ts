@@ -59,5 +59,19 @@ export const load: PageServerLoad = () => {
 		.then((d) => d.examPlanningMailRecipients ?? [])
 		.catch(() => [] as any[]);
 
-	return { conditionsDone, allRequirementsPresent, examPlanningMailRecipients };
+	// Vorgeschlagene Rückmeldefrist (Planentwurf, Aufsichts-Anforderungen).
+	const defaultFeedbackDate = backendRequest(gql`
+		query {
+			defaultEmailFeedbackDate
+		}
+	`)
+		.then((d) => (d.defaultEmailFeedbackDate as string) ?? null)
+		.catch(() => null as string | null);
+
+	return {
+		conditionsDone,
+		allRequirementsPresent,
+		examPlanningMailRecipients,
+		defaultFeedbackDate
+	};
 };
