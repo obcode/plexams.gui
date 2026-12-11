@@ -405,7 +405,8 @@
 					</div>
 				</div>
 				<p class="text-xs text-base-content/50">
-					Beispielwerte — die echte E-Mail nutzt die tatsächlichen Empfänger- und Prüfungsdaten.
+					Prüfungszeitraum, Planer und Rückmeldefrist (Standard: eine Woche ab heute) kommen aus dem
+					aktuellen Semester; Empfänger, Prüfungen und Räume sind Beispielwerte.
 				</p>
 
 				<div class="h-[55vh] overflow-hidden rounded-md border border-base-300 bg-white text-black">
