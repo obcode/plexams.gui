@@ -56,6 +56,16 @@ export const planningEmails = [
 /** @type {EmailDef[]} */
 export const roomEmails = [
 	{
+		key: 'sendEmailRoomRequests',
+		title: 'Raum-Anfragen ans Gebäudemanagement',
+		description:
+			'Schickt dem Gebäudemanagement alle aktiven Raum-Anfragen, nach Raum gruppiert mit Tagen und Zeiten. Die Anfragen legst du vorher unter „Raum-Anfragen (Gebäudemanagement)“ an; dort trägst du auch die Zusagen ein.',
+		links: [
+			{ href: '/plan/roomRequests', label: '→ Raum-Anfragen (Gebäudemanagement)' },
+			{ href: '/email/templates?vorlage=roomRequestEmail.md.tmpl', label: '→ Vorlage bearbeiten' }
+		]
+	},
+	{
 		key: 'sendEmailRoomsSecretariat',
 		title: 'Räume ans Sekretariat',
 		description:
