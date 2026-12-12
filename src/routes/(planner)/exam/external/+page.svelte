@@ -69,6 +69,13 @@
 
 	<ProgramPinsBox pins={data.pins} pinsError={data.pinsError} />
 
+	<p class="max-w-3xl text-sm text-base-content/70">
+		Die Prüfungsliste einer anderen Fakultät (Spalten Nr, Modulname, …, Studiengruppe,
+		Prüfungsplanung) wird nicht hier eingelesen, sondern unter
+		<a class="link" href="/primuss/joint">Prüfungen gemeinsamer Studiengänge</a> mit „Prüfungsliste einer
+		Fakultät importieren“. Danach stehen ihre Prüfungen hier und bekommen ihre Termine.
+	</p>
+
 	<details class="w-fit">
 		<summary class="cursor-pointer text-sm text-base-content/60">
 			📄 Als CSV exportieren / importieren

@@ -15,6 +15,7 @@
 -->
 <script>
 	import { refreshAll } from '$app/navigation';
+	import CsvFormatHint from '#lib/backup/CsvFormatHint.svelte';
 	import WriteButton from '#lib/WriteButton.svelte';
 	import { datasetCsvDownloadUrl, uploadDatasetCsv } from '#lib/backup/transfer.js';
 
@@ -110,6 +111,8 @@
 		<WriteButton class="btn btn-primary btn-sm" disabled={busy || !file} onclick={upload}>
 			{busy ? 'liest ein …' : `⬆️ ${buttonLabel} einlesen`}
 		</WriteButton>
+
+		<CsvFormatHint {name} />
 	</div>
 
 	{#if error}

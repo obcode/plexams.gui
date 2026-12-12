@@ -11,7 +11,32 @@ import type { PageServerLoad } from './$types';
 // höchstens maxRegularNonRepeatExams Nicht-Wiederholungsprüfungen. Wiederholungs-
 // lastige Ausreißer (excludedStudentCount) sind ausgeblendet; allFreeDayShare gibt
 // den freeDayShare über alle Studierenden für einen „kaum abweichend"-Hinweis an.
+// registrationCounts (the headline tiles: how many exams and registrations the
+// semester has) does not depend on a generated plan, so it is loaded on its own and
+// still shows when the spread statistics fail or are empty.
+async function loadCounts() {
+	try {
+		const data = await backendRequest(gql`
+			query {
+				registrationCounts {
+					ownExams
+					otherFkExams
+					ownRegistrations
+					otherFkRegistrations
+					totalRegistrations
+					students
+					ownStudents
+				}
+			}
+		`);
+		return { counts: data.registrationCounts ?? null, countsError: '' };
+	} catch (e) {
+		return { counts: null, countsError: gqlErrorMessage(e) };
+	}
+}
+
 export const load: PageServerLoad = async () => {
+	const counts = await loadCounts();
 	try {
 		const data = await backendRequest(gql`
 			query {
@@ -81,8 +106,8 @@ export const load: PageServerLoad = async () => {
 				}
 			}
 		`);
-		return { stats: data.examSpreadStatistics ?? null, loadError: '' };
+		return { stats: data.examSpreadStatistics ?? null, loadError: '', ...counts };
 	} catch (e) {
-		return { stats: null, loadError: gqlErrorMessage(e) };
+		return { stats: null, loadError: gqlErrorMessage(e), ...counts };
 	}
 };

@@ -5,6 +5,7 @@
 	import { refreshAll } from '$app/navigation';
 	import WriteButton from '#lib/WriteButton.svelte';
 	import DatasetCsvTransfer from '#lib/backup/DatasetCsvTransfer.svelte';
+	import CsvFormatHint from '#lib/backup/CsvFormatHint.svelte';
 	import { dayNumberForTime, slotNumberForTime } from '#lib/slot/derive.ts';
 
 	let { data } = $props();
@@ -420,6 +421,7 @@
 				disabled={importing}
 			/>
 		</label>
+		<CsvFormatHint name="joint-exam-list" />
 	</div>
 
 	<p class="max-w-3xl text-sm text-base-content/70">

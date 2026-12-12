@@ -443,6 +443,22 @@ export type CoverageReport = {
   unfilled: Scalars['Int']['output'];
 };
 
+export type CsvFormat = {
+  __typename?: 'CsvFormat';
+  /** Column names in the order of the header line. */
+  columns: Array<Scalars['String']['output']>;
+  /** Field delimiter the import expects. */
+  delimiter: Scalars['String']['output'];
+  /** One made-up data row, cell by cell (same length as columns). */
+  example: Array<Scalars['String']['output']>;
+  /** Dataset key as used by /upload/dataset-csv/{name}; "joint-exam-list" for the faculty exam list. */
+  name: Scalars['String']['output'];
+  /** Optional German remark on the format (e.g. alternative delimiters or optional columns). */
+  note?: Maybe<Scalars['String']['output']>;
+  /** German title of the dataset. */
+  title: Scalars['String']['output'];
+};
+
 export type DeleteJointResult = {
   __typename?: 'DeleteJointResult';
   /** imported exam rows deleted. */
@@ -3562,6 +3578,13 @@ export type Query = {
   connectedExam?: Maybe<ConnectedExam>;
   connectedExams: Array<ConnectedExam>;
   constraintForAncode?: Maybe<Constraints>;
+  /**
+   * The expected layout of every CSV the GUI lets a planner upload: the dataset CSVs
+   * (backup/restore of the planner's inputs) and the exam list of a faculty for the joint
+   * study programs. The GUI shows it next to each upload, so a file meant for another
+   * import is noticed before it is uploaded. The example rows are made up.
+   */
+  csvFormats: Array<CsvFormat>;
   /** The feedback deadline proposed for a mail sent today (today + 7 days, noon local time). */
   defaultEmailFeedbackDate: Scalars['Time']['output'];
   /** The current dry-run recipient status (session override vs. configured default) for the Probeläufe page. */
@@ -3820,6 +3843,14 @@ export type Query = {
    * students write, and whether the program is held for "Terminplan generieren".
    */
   programPins: Array<ProgramPin>;
+  /**
+   * Headline numbers of the semester for the statistics page: how many exams we plan
+   * ourselves, how many exams of other faculties we have to take into account, and how
+   * many registrations fall on each. Unlike examSpreadStatistics this does not depend on
+   * a generated plan and counts every student (also repeaters and students of other
+   * faculties sitting our exams).
+   */
+  registrationCounts: RegistrationCounts;
   rejectedLogins: Array<RejectedLogin>;
   /**
    * Render the given Markdown for the named template against representative sample data and
@@ -4201,6 +4232,27 @@ export type RegWithProgram = {
   primussAncode: Scalars['Int']['output'];
   program: Scalars['String']['output'];
   zpaAncode: Scalars['Int']['output'];
+};
+
+export type RegistrationCounts = {
+  __typename?: 'RegistrationCounts';
+  /**
+   * Exams of other faculties to take into account: to-plan ZPA exams with
+   * notPlannedByMe plus the exams of joint study programs planned by another faculty.
+   */
+  otherFkExams: Scalars['Int']['output'];
+  /** Registrations on exams of other faculties that are to be taken into account. */
+  otherFkRegistrations: Scalars['Int']['output'];
+  /** ZPA exams selected for planning that we plan ourselves (no constraint notPlannedByMe). */
+  ownExams: Scalars['Int']['output'];
+  /** Registrations on our own exams. */
+  ownRegistrations: Scalars['Int']['output'];
+  /** Students with at least one registration on our own exams. */
+  ownStudents: Scalars['Int']['output'];
+  /** Students with at least one counted registration. */
+  students: Scalars['Int']['output'];
+  /** ownRegistrations + otherFkRegistrations. */
+  totalRegistrations: Scalars['Int']['output'];
 };
 
 /** A login the server turned away recently (in memory, cleared on restart). */

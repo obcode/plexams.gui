@@ -527,6 +527,30 @@ type CoverageReport {
   unfilled: Int!
 }
 
+type CsvFormat {
+  """
+  Dataset key as used by /upload/dataset-csv/{name}; "joint-exam-list" for the faculty exam list.
+  """
+  name: String!
+
+  """German title of the dataset."""
+  title: String!
+
+  """Column names in the order of the header line."""
+  columns: [String!]!
+
+  """One made-up data row, cell by cell (same length as columns)."""
+  example: [String!]!
+
+  """Field delimiter the import expects."""
+  delimiter: String!
+
+  """
+  Optional German remark on the format (e.g. alternative delimiters or optional columns).
+  """
+  note: String
+}
+
 type DeleteJointResult {
   """programs whose imported exams were deleted."""
   programs: [String!]!
@@ -3603,6 +3627,14 @@ type Query {
   zpaExamsToPlanWithConstraints: [ZPAExamWithConstraints!]!
 
   """
+  The expected layout of every CSV the GUI lets a planner upload: the dataset CSVs
+  (backup/restore of the planner's inputs) and the exam list of a faculty for the joint
+  study programs. The GUI shows it next to each upload, so a file meant for another
+  import is noticed before it is uploaded. The example rows are made up.
+  """
+  csvFormats: [CsvFormat!]!
+
+  """
   The feedback deadline proposed for a mail sent today (today + 7 days, noon local time).
   """
   defaultEmailFeedbackDate: Time!
@@ -3917,6 +3949,15 @@ type Query {
   students write, and whether the program is held for "Terminplan generieren".
   """
   programPins: [ProgramPin!]!
+
+  """
+  Headline numbers of the semester for the statistics page: how many exams we plan
+  ourselves, how many exams of other faculties we have to take into account, and how
+  many registrations fall on each. Unlike examSpreadStatistics this does not depend on
+  a generated plan and counts every student (also repeaters and students of other
+  faculties sitting our exams).
+  """
+  registrationCounts: RegistrationCounts!
   rooms: [Room!]!
   prePlannedRooms: [PrePlannedRoom!]!
   roomsAt(starttime: Time!): RoomsForSlot
@@ -4058,6 +4099,36 @@ type Query {
   The whole history since the start of the semester is kept; pass limit to cap it.
   """
   syncLog(limit: Int): [SyncLogEntry!]!
+}
+
+type RegistrationCounts {
+  """
+  ZPA exams selected for planning that we plan ourselves (no constraint notPlannedByMe).
+  """
+  ownExams: Int!
+
+  """
+  Exams of other faculties to take into account: to-plan ZPA exams with
+  notPlannedByMe plus the exams of joint study programs planned by another faculty.
+  """
+  otherFkExams: Int!
+
+  """Registrations on our own exams."""
+  ownRegistrations: Int!
+
+  """
+  Registrations on exams of other faculties that are to be taken into account.
+  """
+  otherFkRegistrations: Int!
+
+  """ownRegistrations + otherFkRegistrations."""
+  totalRegistrations: Int!
+
+  """Students with at least one counted registration."""
+  students: Int!
+
+  """Students with at least one registration on our own exams."""
+  ownStudents: Int!
 }
 
 type RegWithError {

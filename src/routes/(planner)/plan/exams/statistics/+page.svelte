@@ -17,6 +17,11 @@
 
 	/** @type {any} */
 	let stats = $derived(data.stats);
+	/** @type {any} */
+	let counts = $derived(data.counts);
+
+	/** @param {number} n */
+	const fmtInt = (n) => n.toLocaleString('de-DE');
 
 	// Feste Reihenfolge (OVERLAP→THREE_PLUS_FREE) für beide Verteilungs-Diagramme.
 	let studentBuckets = $derived(orderBuckets(stats?.studentBuckets));
@@ -83,6 +88,49 @@
 			🖨️ Als PDF (für E-Mail)
 		</a>
 	</div>
+
+	<!-- Umfang des Semesters: unabhängig vom generierten Plan -->
+	{#if counts}
+		<section class="flex flex-col gap-2">
+			<h2 class="text-lg font-semibold">Umfang des Semesters</h2>
+			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+				{@render kpi(
+					'Zu berücksichtigende Anmeldungen',
+					fmtInt(counts.totalRegistrations),
+					`insgesamt, inkl. ${fmtInt(counts.otherFkRegistrations)} auf Prüfungen anderer FKs; ${fmtInt(counts.students)} Studierende`,
+					'neutral',
+					'Alle Anmeldungen auf Prüfungen, die wir planen, und auf Prüfungen anderer Fakultäten, die wir berücksichtigen müssen. Wiederholer:innen und Studierende anderer Fakultäten eingeschlossen.'
+				)}
+				{@render kpi(
+					'Anmeldungen nur FK07',
+					fmtInt(counts.ownRegistrations),
+					`auf Prüfungen, die wir planen; ${fmtInt(counts.ownStudents)} Studierende`,
+					'neutral',
+					'Anmeldungen auf die Prüfungen, die die FK07 selbst plant, auch von Studierenden anderer Fakultäten.'
+				)}
+				{@render kpi(
+					'Zentral zu planende Prüfungen FK07',
+					fmtInt(counts.ownExams),
+					'ausgewählt, ohne „nicht von mir geplant“',
+					'neutral',
+					'Prüfungen unter „Prüfungen auswählen & Vorgaben“, die zu planen sind und nicht die Vorgabe „nicht von mir geplant“ haben.'
+				)}
+				{@render kpi(
+					'Zu berücksichtigende Prüfungen anderer FKs',
+					fmtInt(counts.otherFkExams),
+					'wie unter „Prüfungen anderer FKs“',
+					'neutral',
+					'Ausgewählte Prüfungen mit „nicht von mir geplant“ und Prüfungen gemeinsamer Studiengänge, die eine andere Fakultät plant.'
+				)}
+			</div>
+		</section>
+	{:else if data.countsError}
+		<div class="alert alert-warning">
+			<span>
+				Die Zahlen zum Umfang des Semesters konnten nicht geladen werden: {data.countsError}
+			</span>
+		</div>
+	{/if}
 
 	{#if data.loadError}
 		<div class="alert alert-error">
