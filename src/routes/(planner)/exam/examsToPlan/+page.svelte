@@ -517,13 +517,13 @@
 			📄 Als CSV sichern oder aus CSV einlesen (Vorgaben, Auswahl, Dauer)
 		</summary>
 		<div class="mt-2 flex flex-col gap-3">
-			<DatasetCsvTransfer name="constraints" title="Vorgaben">
+			<DatasetCsvTransfer name="constraints" title="Vorgaben" label="Vorgaben">
 				Alle Vorgaben aller Prüfungen, einschließlich „nicht von mir geplant".
 			</DatasetCsvTransfer>
-			<DatasetCsvTransfer name="exams-to-plan" title="Prüfungsauswahl">
+			<DatasetCsvTransfer name="exams-to-plan" title="Prüfungsauswahl" label="Prüfungsauswahl">
 				Welche Prüfungen zu planen sind bzw. nicht geplant werden.
 			</DatasetCsvTransfer>
-			<DatasetCsvTransfer name="duration-overrides" title="Dauer-Overrides">
+			<DatasetCsvTransfer name="duration-overrides" title="Dauer-Overrides" label="Dauer-Overrides">
 				Abweichende Prüfungsdauern (Overrides, z. B. bei ZPA-Dauer 0).
 			</DatasetCsvTransfer>
 		</div>

@@ -411,7 +411,7 @@
 			</WriteButton>
 		{/if}
 		<label class="btn btn-outline btn-sm" class:btn-disabled={importing}>
-			{importing ? 'importiert …' : 'CSV importieren'}
+			{importing ? 'importiert …' : 'Prüfungsliste einer Fakultät importieren'}
 			<input
 				type="file"
 				accept=".csv,text/csv"
@@ -433,12 +433,18 @@
 
 	<details class="w-fit">
 		<summary class="cursor-pointer text-sm text-base-content/60">
-			📄 Verknüpfungen als CSV sichern oder aus CSV einlesen
+			📄 Verknüpfungen sichern oder einlesen (CSV)
 		</summary>
 		<div class="mt-2">
-			<DatasetCsvTransfer name="joint-links" title="Verknüpfungen gemeinsamer Studiengänge">
+			<DatasetCsvTransfer
+				name="joint-links"
+				title="Verknüpfungen gemeinsamer Studiengänge"
+				label="Verknüpfungen"
+			>
 				Die Verknüpfungen der gemeinsamen Studiengänge (Studiengang + Primuss-Ancode → Prüfung). Der
-				Upload aktualisiert je Zeile; nicht enthaltene Verknüpfungen bleiben unverändert.
+				Einlesen aktualisiert je Zeile; nicht enthaltene Verknüpfungen bleiben unverändert. Die
+				Prüfungsliste einer Fakultät gehört nicht hierher, sondern oben rechts in „Prüfungsliste
+				einer Fakultät importieren“.
 			</DatasetCsvTransfer>
 		</div>
 	</details>
@@ -458,8 +464,8 @@
 
 	{#if data.jointExams.length === 0}
 		<div class="text-sm text-base-content/50">
-			Noch keine Prüfungen gemeinsamer Studiengänge. Importiere oben rechts mit „CSV importieren“
-			die Datei einer anderen Fakultät.
+			Noch keine Prüfungen gemeinsamer Studiengänge. Importiere oben rechts mit „Prüfungsliste einer
+			Fakultät importieren“ die Datei einer anderen Fakultät.
 		</div>
 	{:else}
 		<!-- Filter + Sortierung -->

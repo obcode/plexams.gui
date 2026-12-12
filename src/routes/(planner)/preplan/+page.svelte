@@ -832,7 +832,7 @@
 			📄 CSV Export / Import (Vorplanung)
 		</summary>
 		<div class="mt-2">
-			<DatasetCsvTransfer name="preplan" title="SEB/EXaHM-Vorplanung">
+			<DatasetCsvTransfer name="preplan" title="SEB/EXaHM-Vorplanung" label="Vorplanung">
 				Die SEB/EXaHM-Vorplanung.
 			</DatasetCsvTransfer>
 		</div>

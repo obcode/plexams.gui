@@ -612,10 +612,18 @@
 			📄 Als CSV exportieren / importieren (Bewertungen der Konflikte, „darf zeitgleich“)
 		</summary>
 		<div class="mt-2 flex flex-col gap-3">
-			<DatasetCsvTransfer name="conflict-ratings" title="Bewertungen der Konflikte">
+			<DatasetCsvTransfer
+				name="conflict-ratings"
+				title="Bewertungen der Konflikte"
+				label="Konfliktbewertungen"
+			>
 				Je Studierende:r und Prüfungspaar: akzeptiert (ACCEPT) oder ausdrücklich nicht (VETO).
 			</DatasetCsvTransfer>
-			<DatasetCsvTransfer name="can-share-slot" title="„darf zeitgleich“">
+			<DatasetCsvTransfer
+				name="can-share-slot"
+				title="„darf zeitgleich“"
+				label="„darf zeitgleich“-Paare"
+			>
 				Prüfungspaare, die zur selben Zeit liegen dürfen.
 			</DatasetCsvTransfer>
 		</div>

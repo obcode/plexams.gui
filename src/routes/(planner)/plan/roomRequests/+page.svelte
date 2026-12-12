@@ -373,7 +373,12 @@
 			📄 Als CSV exportieren / importieren
 		</summary>
 		<div class="mt-2">
-			<DatasetCsvTransfer name="room-requests" title="Raumanfragen" fullReplace>
+			<DatasetCsvTransfer
+				name="room-requests"
+				title="Raumanfragen"
+				label="Raumanfragen"
+				fullReplace
+			>
 				Die Raumanfragen (Gebäudemanagement).
 			</DatasetCsvTransfer>
 		</div>

@@ -22,13 +22,17 @@
 	 * @typedef {Object} Props
 	 * @property {string} name Datensatz-Name (z. B. 'constraints')
 	 * @property {string} [title] Überschrift; ohne Angabe wird `name` genutzt
+	 * @property {string} [label] kurzer Name für die Buttons („{label} herunterladen“ /
+	 *   „{label} einlesen“); ohne Angabe wird `title` genutzt
 	 * @property {boolean} [fullReplace] Import ersetzt die ganze Sammlung (room-requests)
 	 * @property {() => void} [onsuccess] statt refreshAll nach Erfolg
 	 * @property {import('svelte').Snippet} [children] erläuternder Hinweistext
 	 */
 
 	/** @type {Props} */
-	let { name, title = '', fullReplace = false, onsuccess, children } = $props();
+	let { name, title = '', label = '', fullReplace = false, onsuccess, children } = $props();
+
+	let buttonLabel = $derived(label || title || name);
 
 	let fileInput = $state(/** @type {HTMLInputElement | undefined} */ (undefined));
 	let file = $state(/** @type {File | null} */ (null));
@@ -52,9 +56,10 @@
 		const r = await uploadDatasetCsv(name, file);
 		busy = false;
 		if (!r.ok) {
-			const prefix =
-				r.status === 409 ? 'Nicht möglich' : r.status === 400 ? 'Ungültige Datei' : 'Fehler';
-			error = `${prefix}: ${r.error}`;
+			// 400: the server explains in German what is wrong with the file (wrong
+			// columns, a file that belongs to another import) — show it as is.
+			error =
+				r.status === 400 ? r.error : `${r.status === 409 ? 'Nicht möglich' : 'Fehler'}: ${r.error}`;
 			return;
 		}
 		done = r.result;
@@ -69,7 +74,7 @@
 
 <div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 	<div class="flex items-center gap-2">
-		<span class="font-semibold">CSV Export / Import</span>
+		<span class="font-semibold">Sichern und einlesen (CSV)</span>
 		<span class="badge badge-ghost badge-sm">{title || name}</span>
 		{#if fullReplace}<span class="badge badge-warning badge-sm">Voll-Ersatz</span>{/if}
 	</div>
@@ -87,7 +92,9 @@
 	</p>
 
 	<div class="flex flex-wrap items-end gap-3">
-		<a class="btn btn-outline btn-sm" href={datasetCsvDownloadUrl(name)}>⬇️ Herunterladen (CSV)</a>
+		<a class="btn btn-outline btn-sm" href={datasetCsvDownloadUrl(name)}>
+			⬇️ {buttonLabel} herunterladen
+		</a>
 
 		<label class="flex flex-col gap-1">
 			<span class="text-xs font-medium text-base-content/60">Datei wählen (CSV)</span>
@@ -101,7 +108,7 @@
 		</label>
 
 		<WriteButton class="btn btn-primary btn-sm" disabled={busy || !file} onclick={upload}>
-			{busy ? 'importiert …' : '⬆️ Importieren'}
+			{busy ? 'liest ein …' : `⬆️ ${buttonLabel} einlesen`}
 		</WriteButton>
 	</div>
 

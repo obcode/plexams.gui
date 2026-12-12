@@ -74,10 +74,14 @@
 			📄 Als CSV exportieren / importieren
 		</summary>
 		<div class="mt-2 flex flex-col gap-3">
-			<DatasetCsvTransfer name="external-exams" title="Prüfungen anderer FKs (ohne Termine)">
+			<DatasetCsvTransfer
+				name="external-exams"
+				title="Prüfungen anderer FKs (ohne Termine)"
+				label="Prüfungen anderer FKs"
+			>
 				Modul, Prüfende und Art der Prüfungen anderer Fakultäten, <strong>ohne Termin</strong>.
 			</DatasetCsvTransfer>
-			<DatasetCsvTransfer name="exam-times" title="Prüfungszeiten">
+			<DatasetCsvTransfer name="exam-times" title="Prüfungszeiten" label="Prüfungszeiten">
 				Datum und Uhrzeit dieser Prüfungen, auch der gemeinsamen Studiengänge. Der Import setzt für
 				jede Zeile den Termin der Prüfung mit diesem Ancode; Zeilen ohne Datum oder Uhrzeit werden
 				übersprungen.
