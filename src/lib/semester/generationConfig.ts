@@ -44,6 +44,9 @@ export const GENERATION_CONFIG_FIELDS = `
 	examTbauFill
 	examHole
 	examClosenessFalloffMin
+	examCorrectionExamer
+	examCorrectionEnd
+	examCorrectionEndDays
 	preplanCapacityFactor
 	tbauReductionPercent
 	tbauBorrowSeats
@@ -141,6 +144,22 @@ export const EXAM_SCHEDULE_WEIGHT_FIELDS: GenerationConfigField[] = [
 		key: 'examCrossCampus',
 		label: 'Standortwechsel',
 		hint: 'zusätzliche Strafpunkte, wenn eine Person am selben Tag an zwei Standorten geprüft wird'
+	},
+	{
+		key: 'examCorrectionExamer',
+		label: 'Korrekturlast je Prüfer',
+		hint: 'hat eine Person mehrere große Prüfungen und liegt eine davon spät, soll die andere möglichst früh liegen; Strafpunkte je Paar: Anmeldungen × Anmeldungen × beide Spätlagen (erster Prüfungstag 0, letzter 1). 0 = aus'
+	},
+	{
+		key: 'examCorrectionEnd',
+		label: 'Große Prüfungen nicht ans Ende',
+		hint: 'Strafpunkte für eine Prüfung in den letzten Prüfungstagen, überproportional zu den Anmeldungen und steigend bis zum letzten Tag: ans Ende kommen lieber kleine Prüfungen. 0 = aus'
+	},
+	{
+		key: 'examCorrectionEndDays',
+		label: 'Späte Prüfungstage',
+		int: true,
+		hint: 'wie viele Prüfungstage am Ende als spät gelten (für „Große Prüfungen nicht ans Ende“ und die Zeile „Korrekturlast“ im Protokoll); 0 = aus'
 	},
 	{
 		key: 'examHole',
@@ -380,6 +399,19 @@ export function toGenerationConfigInput(config: AnyConfig | null, overrides: Any
 		examTbauFill: num(c.examTbauFill),
 		examHole: num(c.examHole),
 		examClosenessFalloffMin: num(c.examClosenessFalloffMin),
+		// optional im Input: fehlt der Wert, behält das Backend den gespeicherten (0 = aus)
+		examCorrectionExamer:
+			c.examCorrectionExamer === null || c.examCorrectionExamer === undefined
+				? null
+				: num(c.examCorrectionExamer),
+		examCorrectionEnd:
+			c.examCorrectionEnd === null || c.examCorrectionEnd === undefined
+				? null
+				: num(c.examCorrectionEnd),
+		examCorrectionEndDays:
+			c.examCorrectionEndDays === null || c.examCorrectionEndDays === undefined
+				? null
+				: int(c.examCorrectionEndDays),
 		// Pre-Plan
 		preplanCapacityFactor: num(c.preplanCapacityFactor),
 		// optional im Input: fehlt der Wert (alte Config im Speicher), behält das Backend den gespeicherten

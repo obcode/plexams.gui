@@ -1078,6 +1078,26 @@ export type GenerationConfig = {
   examAttract: Scalars['Float']['output'];
   /** 0 = tiered/grid-equivalent same-day cost; >0 = continuous falloff time constant (minutes) for finer start times. */
   examClosenessFalloffMin: Scalars['Float']['output'];
+  /**
+   * Terminplan, correction time at the end: an exam in the last
+   * examCorrectionEndDays exam days costs seats^1.5 times this weight, rising to
+   * the last day, so small exams go to the end. 0 = off. Always set when read
+   * (default 3); nullable like examCorrectionExamer.
+   */
+  examCorrectionEnd?: Maybe<Scalars['Float']['output']>;
+  /**
+   * Terminplan: how many exam days at the end of the period count as late
+   * (correction-end term and the generation report). 0 = off. Always set when read (default 5).
+   */
+  examCorrectionEndDays?: Maybe<Scalars['Int']['output']>;
+  /**
+   * Terminplan, correction load per examer: for every pair of exams of the same
+   * examer, seats·seats·lateness·lateness (lateness 0 on the first, 1 on the last
+   * exam day) times this weight. One exam at the end pulls the examer's other
+   * exams as far forward as possible. 0 = off. Always set when read (default 3);
+   * nullable so that a stored 0 can be told from a config that predates the field.
+   */
+  examCorrectionExamer?: Maybe<Scalars['Float']['output']>;
   /** extra penalty for a same-day student pair across campuses (travel gap). */
   examCrossCampus: Scalars['Float']['output'];
   /** spread across days: DayFactor · 24 / hours between the two exams. */
@@ -1180,6 +1200,12 @@ export type GenerationConfigInput = {
   examAdjacent: Scalars['Float']['input'];
   examAttract: Scalars['Float']['input'];
   examClosenessFalloffMin: Scalars['Float']['input'];
+  /** optional; omitted = keep the stored value. */
+  examCorrectionEnd?: InputMaybe<Scalars['Float']['input']>;
+  /** optional; omitted = keep the stored value. */
+  examCorrectionEndDays?: InputMaybe<Scalars['Int']['input']>;
+  /** optional; omitted = keep the stored value. */
+  examCorrectionExamer?: InputMaybe<Scalars['Float']['input']>;
   examCrossCampus: Scalars['Float']['input'];
   examDayFactor: Scalars['Float']['input'];
   examHole: Scalars['Float']['input'];
