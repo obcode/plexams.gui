@@ -223,6 +223,17 @@ export type BlockedRoom = {
 export type BuildingLoad = {
   __typename?: 'BuildingLoad';
   /**
+   * seats of the ordinary rooms allowed in the slot outside the T-building: no
+   * lab, SEB, EXaHM or NTA room. Only these can take an exam without special room
+   * needs; requested rooms count only when requested for this slot.
+   */
+  rbauPlainSeats: Scalars['Int']['output'];
+  /**
+   * students of our own exams without special room needs (no lab, EXaHM or SEB)
+   * that sit in ordinary R-building rooms; NTAs in a room of their own are not counted.
+   */
+  rbauPlainStudents: Scalars['Int']['output'];
+  /**
    * seats of all rooms allowed in the slot that are not booked via Anny (incl. NTA
    * rooms, labs and requested rooms) — an upper bound.
    */

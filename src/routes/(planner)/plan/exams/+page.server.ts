@@ -40,6 +40,8 @@ export const load: PageServerLoad = async () => {
 				starttime
 				rbauStudents
 				rbauSeats
+				rbauPlainStudents
+				rbauPlainSeats
 				tbauStudents
 				tbauSeats
 				tbauSeatsPhysical

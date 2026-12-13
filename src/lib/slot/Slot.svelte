@@ -86,7 +86,10 @@
 	// with the R/T figures below it. Without building figures the old fixed thresholds apply.
 	function badgeColor(count: number) {
 		if (buildingLoad) {
-			const levels = [loadLevel(buildingLoad.rbauStudents, buildingLoad.rbauSeats)];
+			const levels = [
+				loadLevel(buildingLoad.rbauStudents, buildingLoad.rbauSeats),
+				loadLevel(buildingLoad.rbauPlainStudents, buildingLoad.rbauPlainSeats)
+			];
 			if (buildingLoad.tbauSeats > 0 || buildingLoad.tbauStudents > 0) {
 				levels.push(loadLevel(buildingLoad.tbauStudents, buildingLoad.tbauSeats));
 			}
@@ -112,10 +115,21 @@
 		INFERRED: 'geschätzt: EXaHM/SEB-Prüfungen im T-Bau, alle anderen im R-Bau'
 	};
 
+	// R-building: the ordinary rooms are what counts for most exams. Labs, SEB and NTA rooms
+	// are shown separately, because an exam without special room needs cannot use them.
+	let rbauSpecialStudents = $derived(
+		buildingLoad ? buildingLoad.rbauStudents - buildingLoad.rbauPlainStudents : 0
+	);
+	let rbauSpecialSeats = $derived(
+		buildingLoad ? buildingLoad.rbauSeats - buildingLoad.rbauPlainSeats : 0
+	);
 	let rbauTitle = $derived(
 		buildingLoad
-			? `R-Bau: ${buildingLoad.rbauStudents} Studierende auf ${buildingLoad.rbauSeats} Plätzen ` +
-					`(alle in diesem Slot verfügbaren Räume außer dem T-Bau, inkl. NTA-Räume und Labore — eine Obergrenze).` +
+			? `R-Bau, normale Räume: ${buildingLoad.rbauPlainStudents} Studierende auf ${buildingLoad.rbauPlainSeats} Plätzen. ` +
+					`Nur diese Räume kann eine Prüfung ohne besondere Raumanforderungen nutzen; ` +
+					`angefragte Räume (z. B. R1.046) zählen nur, wenn sie für diesen Slot angefragt sind.\n` +
+					`Dazu Labore, SEB- und NTA-Räume: ${rbauSpecialStudents} Studierende auf ${rbauSpecialSeats} Plätzen ` +
+					`(R-Bau insgesamt ${buildingLoad.rbauStudents} auf ${buildingLoad.rbauSeats}).` +
 					(buildingLoad.rbauStudents + buildingLoad.tbauStudents > 0
 						? `\nAufteilung ${SOURCE_TEXT[buildingLoad.source] ?? ''}.`
 						: '')
@@ -183,11 +197,16 @@
 		{#if buildingLoad && !forbiddenSlot && (buildingLoad.rbauStudents > 0 || buildingLoad.tbauSeats > 0)}
 			<div class="mx-1 flex gap-3 text-xs tabular-nums">
 				<span
-					class={loadColor(buildingLoad.rbauStudents, buildingLoad.rbauSeats)}
+					class={loadColor(buildingLoad.rbauPlainStudents, buildingLoad.rbauPlainSeats)}
 					title={rbauTitle}
 				>
-					R {buildingLoad.rbauStudents}/{buildingLoad.rbauSeats}
+					R {buildingLoad.rbauPlainStudents}/{buildingLoad.rbauPlainSeats}
 				</span>
+				{#if rbauSpecialStudents > 0}
+					<span class={loadColor(rbauSpecialStudents, rbauSpecialSeats)} title={rbauTitle}>
+						Lab/NTA {rbauSpecialStudents}/{rbauSpecialSeats}
+					</span>
+				{/if}
 				{#if buildingLoad.tbauSeats > 0 || buildingLoad.tbauStudents > 0}
 					<span
 						class={loadColor(buildingLoad.tbauStudents, buildingLoad.tbauSeats)}
