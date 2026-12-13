@@ -15,6 +15,7 @@
 	} from '#lib/date/calendar.ts';
 	import { filterPlanned } from '#lib/exam/examFilter.ts';
 	import ExamsWithoutSlot from '#lib/examsInPlan/ExamsWithoutSlot.svelte';
+	import ExamTimeChanges from '#lib/exam/ExamTimeChanges.svelte';
 	import NoSemesterConfig from '#lib/config/NoSemesterConfig.svelte';
 	import { combineStarttime, isStandardStarttime } from '#lib/exam/setExamTime.ts';
 	import { inPeriod, dayNumberForTime, slotNumberForTime } from '#lib/slot/derive.ts';
@@ -619,13 +620,16 @@
 			an, färben sich die Zellen: grün erlaubt, gelb ungünstig, rot verboten; dann „＋ hier“ in
 			einer Zelle oder unten eine freie Zeit wählen. Mit „🔒 Termin fixieren“ hältst du den Termin
 			einer gewählten Prüfung fest; „Terminplan generieren“ verschiebt sie dann nicht mehr. Jede
-			Änderung ist sofort gespeichert. Danach „Terminplanung validieren“ laufen lassen. Den Entwurf
-			je Studiengang als CSV oder PDF gibt es unter
+			Änderung ist sofort gespeichert und lässt sich unter „Letzte Änderungen von Hand“ rückgängig
+			machen. Danach „Terminplanung validieren“ laufen lassen. Den Entwurf je Studiengang als CSV
+			oder PDF gibt es unter
 			<a class="link" href="/exports">Downloads & Exporte</a>.
 			<a class="link link-hover whitespace-nowrap text-base-content/50" href="/hilfe#phase1">
 				Mehr dazu in der Hilfe →
 			</a>
 		</p>
+
+		<ExamTimeChanges changes={data.examTimeChanges ?? []} onundone={() => placeNonce++} />
 
 		<!-- Platzierungsleiste: bei gewählter Prüfung „＋ hier" im Slot oder freie Zeit -->
 		{#if selectedExam !== -1}

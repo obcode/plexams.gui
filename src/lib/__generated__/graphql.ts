@@ -989,6 +989,31 @@ export type ExamTime = {
   until: Scalars['Time']['output'];
 };
 
+export type ExamTimeChange = {
+  __typename?: 'ExamTimeChange';
+  ancode: Scalars['Int']['output'];
+  id: Scalars['Int']['output'];
+  mainExamer?: Maybe<Scalars['String']['output']>;
+  module?: Maybe<Scalars['String']['output']>;
+  newLocked: Scalars['Boolean']['output'];
+  /** The time after the change; null when an undo took the exam out of the plan. */
+  newStarttime?: Maybe<Scalars['Time']['output']>;
+  oldLocked: Scalars['Boolean']['output'];
+  /** The time before the change; null when the exam had no time. */
+  oldStarttime?: Maybe<Scalars['Time']['output']>;
+  /** setExamTime | fixExamTime | undo */
+  operation: Scalars['String']['output'];
+  time: Scalars['Time']['output'];
+  /** Not undone yet and the exam still sits where this change put it. */
+  undoable: Scalars['Boolean']['output'];
+  /** For an undo: the change it reverted. */
+  undoesId?: Maybe<Scalars['Int']['output']>;
+  undoneAt?: Maybe<Scalars['Time']['output']>;
+  undoneBy?: Maybe<Scalars['String']['output']>;
+  /** Who made the change (mail address on the server, operator.* locally). */
+  user?: Maybe<Scalars['String']['output']>;
+};
+
 export type ExamWithRegsAndRooms = {
   __typename?: 'ExamWithRegsAndRooms';
   exam: PlannedExam;
@@ -2097,6 +2122,13 @@ export type Mutation = {
   unblockRoomAt: Scalars['Boolean']['output'];
   /** Remove the room blocks at several times at once. Returns how many blocks were removed. */
   unblockRoomAtTimes: Scalars['Int']['output'];
+  /**
+   * Undo a manual change to an exam time: the exam goes back to its old time (or out of
+   * the plan, if it had none) with its old lock. Refused when the change is already
+   * undone or the exam has been moved since. The undo is recorded as a change of its
+   * own, so undoing it again is a redo.
+   */
+  undoExamTimeChange: ExamTimeChange;
   /** unfixExamRoomsPhase clears the phase-A freeze on all exams (manual Locked stays). */
   unfixExamRoomsPhase: Scalars['Boolean']['output'];
   /** Update the editable fields of an existing NTA (key: mtknr). Errors if it does not exist. */
@@ -2739,6 +2771,11 @@ export type MutationUnblockRoomAtArgs = {
 export type MutationUnblockRoomAtTimesArgs = {
   room: Scalars['String']['input'];
   starttimes: Array<Scalars['Time']['input']>;
+};
+
+
+export type MutationUndoExamTimeChangeArgs = {
+  id: Scalars['Int']['input'];
 };
 
 
@@ -3654,6 +3691,11 @@ export type Query = {
    * Same data feeds the GUI and the printable PDF (/download/pdf/spread-statistics).
    */
   examSpreadStatistics: ExamSpreadStatistics;
+  /**
+   * The latest manual changes to exam times (setExamTime, fixExamTime and undos of
+   * them), newest first. A limit of 0 or less returns all of them; default 20.
+   */
+  examTimeChanges: Array<ExamTimeChange>;
   examerInPlan?: Maybe<Array<ExamerInPlan>>;
   /**
    * examersWithExamsPlannedByMe returns the main examers of all planned exams that
@@ -4002,6 +4044,11 @@ export type QueryConstraintForAncodeArgs = {
 
 export type QueryEmailAttachmentsArgs = {
   kind: Scalars['String']['input'];
+};
+
+
+export type QueryExamTimeChangesArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 

@@ -292,6 +292,36 @@ export const load: PageServerLoad = async () => {
 		if (resp?.data?.examsNotOnSlotGrid) examsNotOnGrid = resp.data.examsNotOnSlotGrid;
 	}
 
+	// The latest manual moves, with undo. Tolerant like examsNotOnSlotGrid: an older
+	// backend has no examTimeChanges, and the plan must still render.
+	let examTimeChanges: any[] = [];
+	try {
+		const tc = await backendRequest(gql`
+			query {
+				examTimeChanges(limit: 15) {
+					id
+					time
+					user
+					operation
+					ancode
+					module
+					mainExamer
+					oldStarttime
+					oldLocked
+					newStarttime
+					newLocked
+					undoesId
+					undoneAt
+					undoneBy
+					undoable
+				}
+			}
+		`);
+		examTimeChanges = tc.examTimeChanges ?? [];
+	} catch {
+		// older backend without examTimeChanges: show no list
+	}
+
 	const semesterConfig = semesterData.semesterConfig;
 
 	// Semester noch nicht konfiguriert → leer zurück, die Seite zeigt einen Hinweis
@@ -300,6 +330,7 @@ export const load: PageServerLoad = async () => {
 			semesterConfig: null,
 			examsWithoutSlot: [] as any[],
 			examsNotOnGrid: [] as any[],
+			examTimeChanges,
 			globalSlotStatus: new Map<string, string>(),
 			roomsForSlots: new Map<string, any>()
 		};
@@ -355,6 +386,7 @@ export const load: PageServerLoad = async () => {
 		semesterConfig: semesterData.semesterConfig,
 		examsWithoutSlot: data.examsWithoutSlot,
 		examsNotOnGrid,
+		examTimeChanges,
 		plannedExams,
 		otherFkExams,
 		globalSlotStatus: globalSlotStatus,
