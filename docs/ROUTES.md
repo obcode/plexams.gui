@@ -58,6 +58,7 @@ prüft, dass jedes Ziel als Route existiert.
 |                  | EXaHM/SEB in T-Bau planen           | `plan/exams/roomsphase/`         | `room/`, `slot/`              | `api/room/`, `api/plan/`                       |
 |                  | Terminplan generieren               | `plan/exams/generate/`           | `exam/`, `validation/`        | `api/exam/`, `api/semester/`                   |
 |                  | Prüfungsplan                        | `plan/exams/`                    | `slot/`, `exam/`              | `api/slot/`, `api/plan/`                       |
+|                  | Änderungen seit ZPA-Upload          | `plan/exams/changes/`            | `zpa/`                        | `api/zpaexams/`                                |
 |                  | Prüfungsverteilung / Statistik      | `plan/exams/statistics/`         | `statistics/`                 | —                                              |
 |                  | Terminplanung validieren            | `plan/exams/validate/`           | `validation/`                 | —                                              |
 | **Räume**        | Raum-Anfragen (Gebäudemanagement)   | `plan/roomRequests/`             | `room/`                       | `api/room/`                                    |
@@ -105,7 +106,7 @@ Endpunkte in den passenden Ordner legen — flach unter `api/` **nichts** mehr.
 | `api/slot/`         |         5 | Erlaubte/heikle Slots, Prüfungen im Slot, Terminplan-Reset                                                                                         |
 | `api/email/`        |         7 | Anhänge (Liste/Löschen), Special Interests, E-Mail-Vorlagen (Vorschau/Speichern/Zurücksetzen)                                                      |
 | `api/studyprogram/` |         3 | Studiengänge (Upsert/Delete), Seed aus Config                                                                                                      |
-| `api/zpaexams/`     |         2 | ZPA-Prüfung in Plan / aus Plan                                                                                                                     |
+| `api/zpaexams/`     |         3 | ZPA-Prüfung in Plan / aus Plan, Plan-Stand aus dem ZPA als Vergleichsbasis                                                                         |
 | `api/log/`          |         1 | Mutations-Log                                                                                                                                      |
 | `api/todo/`         |        12 | Todos: Liste/Labels/Link-Vorschläge (Lesen), Anlegen/Ändern/Erledigen/Löschen, Kommentare, Links, Übernahme aus dem Vorsemester                    |
 | `api/jira/`         |         7 | Jira: Verbindung/Issue-Detail/offene Issues/Transitions (Lesen), Issue anlegen/kommentieren/Status (Mutation); Anhang per REST-Upload              |

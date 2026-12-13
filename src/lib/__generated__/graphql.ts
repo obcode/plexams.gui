@@ -1896,6 +1896,11 @@ export type Mutation = {
    * it as reviewed.
    */
   reapplyInquirySubmission: Scalars['Boolean']['output'];
+  /**
+   * Record the plan as it stands in the ZPA right now as a comparison base -- for an upload
+   * made before uploads were recorded. Reads the times live from the ZPA.
+   */
+  recordZPAPlanFromZPA: ZpaPlanUpload;
   /** Remove the duration override for an ancode. Returns false if there was none. */
   removeExamDuration: Scalars['Boolean']['output'];
   removeExamsCanShareSlot: Scalars['Boolean']['output'];
@@ -4015,6 +4020,15 @@ export type Query = {
   zpaExamsPlaningStatusUnknown: Array<ZpaExam>;
   zpaExamsToPlanWithConstraints: Array<ZpaExamWithConstraints>;
   /**
+   * What changed in the plan since an upload to the ZPA (default: the first recorded one):
+   * exams with another time, exams added to or taken out of the plan and -- if that upload
+   * carried rooms -- exams with other rooms. The current plan is taken as the upload would
+   * send it now. Null when no upload is recorded yet.
+   */
+  zpaPlanChanges?: Maybe<ZpaPlanChanges>;
+  /** The recorded plan uploads to the ZPA of the semester, newest first: the bases zpaPlanChanges can compare against. */
+  zpaPlanUploads: Array<ZpaPlanUpload>;
+  /**
    * The registrations the ZPA refused on the last upload of the registrations,
    * one entry per reason, with exam and student resolved.
    */
@@ -4298,6 +4312,11 @@ export type QueryZpaExamArgs = {
 
 export type QueryZpaExamsArgs = {
   fromZPA?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryZpaPlanChangesArgs = {
+  uploadId?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type RegWithError = {
@@ -5594,6 +5613,56 @@ export type ZpaInvigilator = {
   __typename?: 'ZPAInvigilator';
   hasSubmittedRequirements: Scalars['Boolean']['output'];
   teacher: Teacher;
+};
+
+export type ZpaPlanChange = {
+  __typename?: 'ZPAPlanChange';
+  /** time now; null for REMOVED */
+  after?: Maybe<Scalars['Time']['output']>;
+  /** the ZPA ancode */
+  ancode: Scalars['Int']['output'];
+  /** time in the upload; null for ADDED */
+  before?: Maybe<Scalars['Time']['output']>;
+  kind: ZpaPlanChangeKind;
+  mainExamer: Scalars['String']['output'];
+  module: Scalars['String']['output'];
+  /** the programs (ZPA groups) of the exam */
+  programs: Array<Scalars['String']['output']>;
+  roomsAfter: Array<Scalars['String']['output']>;
+  roomsBefore: Array<Scalars['String']['output']>;
+};
+
+export enum ZpaPlanChangeKind {
+  /** planned now, not in the upload */
+  Added = 'ADDED',
+  /** another time */
+  Moved = 'MOVED',
+  /** in the upload, not planned (or not published) now */
+  Removed = 'REMOVED',
+  /** same time, other rooms */
+  Rooms = 'ROOMS'
+}
+
+export type ZpaPlanChanges = {
+  __typename?: 'ZPAPlanChanges';
+  base: ZpaPlanUpload;
+  /** sorted by the earlier of before and after, then ancode */
+  changes: Array<ZpaPlanChange>;
+};
+
+/** A recorded plan upload to the ZPA, or a base read back from the ZPA (scope zpa). */
+export type ZpaPlanUpload = {
+  __typename?: 'ZPAPlanUpload';
+  /** number of exams in the upload */
+  exams: Scalars['Int']['output'];
+  id: Scalars['Int']['output'];
+  /** exams | exams-rooms | exams-rooms-invigilators | zpa */
+  scope: Scalars['String']['output'];
+  uploadedAt: Scalars['Time']['output'];
+  /** Who uploaded (mail address on the server, operator.* locally). */
+  user?: Maybe<Scalars['String']['output']>;
+  /** whether the upload carried rooms, so rooms are compared too */
+  withRooms: Scalars['Boolean']['output'];
 };
 
 export type ZpaPrimussAncodes = {

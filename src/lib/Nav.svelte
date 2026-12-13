@@ -312,6 +312,7 @@
 				{ href: '/plan/exams/roomsphase', label: '🏗️ EXaHM/SEB in T-Bau planen' },
 				{ href: '/plan/exams/generate', label: '✨ Terminplan generieren' },
 				{ href: '/plan/exams', label: '🗓️ Prüfungsplan' },
+				{ href: '/plan/exams/changes', label: '🔀 Änderungen seit ZPA-Upload' },
 				{ href: '/plan/exams/statistics', label: '📊 Prüfungsverteilung / Statistik' },
 				{ href: '/plan/exams/validate', label: '✅ Terminplanung validieren' }
 			]
