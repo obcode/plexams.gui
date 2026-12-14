@@ -138,12 +138,19 @@
 	>
 		{#if showConflictCount}
 			<div class="mb-1">
+				<!-- severity by number of shared students: <5 grey, 5–14 amber, ≥15 red -->
 				<span
 					class="badge badge-sm gap-1 {conflictCount >= 15
-						? 'badge-info'
+						? 'badge-error'
 						: conflictCount >= 5
-							? 'badge-success'
+							? 'badge-warning'
 							: 'badge-ghost'}"
+					title="{conflictCount} gemeinsame Studierende mit der gewählten Prüfung ({conflictCount >=
+					15
+						? 'viele'
+						: conflictCount >= 5
+							? 'mittel'
+							: 'wenige'}: unter 5 grau, 5–14 gelb, ab 15 rot)"
 				>
 					⚠️ {conflictCount}
 					{#if details || !inSlot}{conflictCount == 1 ? 'Konflikt' : 'Konflikte'}{/if}
