@@ -17,3 +17,6 @@ node_modules
 
 # Von Claude Code geschrieben, gehört nicht ins Repo
 .claude/settings.local.json
+
+# vitest coverage report (pnpm test:coverage)
+/coverage
