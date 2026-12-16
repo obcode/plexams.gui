@@ -2,6 +2,7 @@
 	import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	import { classifyRoom } from '#lib/room/roomCategories.js';
+	import { sharedWith } from '#lib/room/sharedRooms.js';
 	import WriteButton from '#lib/WriteButton.svelte';
 
 	/**
@@ -18,6 +19,7 @@
 	 * @property {boolean} [highlightNotPrePlanned] - nicht fixierte (nicht vorgeplante) Räume hervorheben, fixierte gedimmt
 	 * @property {Record<string, number>} [prePlannedSeats] - fix vorgeplante Platzzahlen je „ancode|raum|mtknr"
 	 * @property {Set<number>} [unplacedAncodes] - Ancodes mit nicht zugeordneten Studierenden (für „nur ohne Raum")
+	 * @property {Map<string, {ancode: number, students: number}[]>} [occupancy] - Prüfungen je Raum zu dieser Startzeit (geteilte Räume)
 	 */
 
 	/** @type {Props} */
@@ -33,7 +35,8 @@
 		showOnlyWithoutRoom = false,
 		highlightNotPrePlanned = false,
 		prePlannedSeats = {},
-		unplacedAncodes = new Set()
+		unplacedAncodes = new Set(),
+		occupancy = new Map()
 	} = $props();
 
 	let exam = plannedExam.zpaExam;
@@ -371,6 +374,15 @@
 									<span class="text-base-content/60">
 										({room.studentsInRoom.length}/{room.room.seats})
 									</span>
+									{#each sharedWith(occupancy, room.room.name, exam.ancode) as other (other.ancode)}
+										<span
+											class="badge badge-sm badge-warning"
+											title="Raum geteilt: zur selben Zeit sitzen hier auch {other.students} Studierende der Prüfung {other.ancode}. Belegt sind damit {room
+												.studentsInRoom.length + other.students} von {room.room.seats} Plätzen."
+										>
+											+ {other.students} aus {other.ancode}
+										</span>
+									{/each}
 									{#if room.reserve}<span class="badge badge-info badge-sm">Reserve</span>{/if}
 									{#if fixedSeatsFor(room) != null}
 										<span class="badge badge-neutral badge-sm">

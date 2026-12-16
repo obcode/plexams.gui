@@ -2,6 +2,7 @@
 	import ExamWithNTAsForRoomPlanning from '#lib/exam/ExamWithNTAsForRoomPlanning.svelte';
 	import { onMount } from 'svelte';
 	import { errorMessage, postApi } from '#lib/apiClient.js';
+	import { roomOccupancy } from '#lib/room/sharedRooms.js';
 
 	let {
 		day,
@@ -34,6 +35,9 @@
 	let examsInSlot = $state<any[]>([]);
 
 	let loadError = $state('');
+
+	// which exams sit in which room at this start time (shows shared rooms on the cards)
+	let occupancy = $derived(roomOccupancy(examsInSlot));
 
 	async function fetchExamsInSlot() {
 		try {
@@ -70,6 +74,7 @@
 			{highlightNotPrePlanned}
 			{prePlannedSeats}
 			{unplacedAncodes}
+			{occupancy}
 		/>
 	{/if}
 {/each}
