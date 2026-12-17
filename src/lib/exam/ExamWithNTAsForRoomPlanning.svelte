@@ -2,7 +2,7 @@
 	import { clientErrorMessage } from '#lib/errors/clientErrors.js';
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	import { classifyRoom } from '#lib/room/roomCategories.js';
-	import { sharedWith } from '#lib/room/sharedRooms.js';
+	import { seatsTaken, sharedWith } from '#lib/room/sharedRooms.js';
 	import WriteButton from '#lib/WriteButton.svelte';
 
 	/**
@@ -19,7 +19,7 @@
 	 * @property {boolean} [highlightNotPrePlanned] - nicht fixierte (nicht vorgeplante) Räume hervorheben, fixierte gedimmt
 	 * @property {Record<string, number>} [prePlannedSeats] - fix vorgeplante Platzzahlen je „ancode|raum|mtknr"
 	 * @property {Set<number>} [unplacedAncodes] - Ancodes mit nicht zugeordneten Studierenden (für „nur ohne Raum")
-	 * @property {Map<string, {ancode: number, students: number}[]>} [occupancy] - Prüfungen je Raum zu dieser Startzeit (geteilte Räume)
+	 * @property {Map<string, import('#lib/room/sharedRooms.js').Occupant[]>} [occupancy] - Prüfungen je Raum zu dieser Startzeit (geteilte Räume)
 	 */
 
 	/** @type {Props} */
@@ -374,11 +374,25 @@
 									<span class="text-base-content/60">
 										({room.studentsInRoom.length}/{room.room.seats})
 									</span>
+									{#if room.bufferSeats > 0}
+										<span
+											class="badge badge-sm badge-info"
+											title="Platz-Puffer: {room.bufferSeats} {room.bufferSeats === 1
+												? 'Platz bleibt'
+												: 'Plätze bleiben'} in diesem Raum für die Prüfung frei. Belegt sind damit {room
+												.studentsInRoom.length + room.bufferSeats} von {room.room.seats} Plätzen."
+										>
+											+ {room.bufferSeats} Puffer
+										</span>
+									{/if}
 									{#each sharedWith(occupancy, room.room.name, exam.ancode) as other (other.ancode)}
 										<span
 											class="badge badge-sm badge-warning"
-											title="Raum geteilt: zur selben Zeit sitzen hier auch {other.students} Studierende der Prüfung {other.ancode}. Belegt sind damit {room
-												.studentsInRoom.length + other.students} von {room.room.seats} Plätzen."
+											title="Raum geteilt: zur selben Zeit sitzen hier auch {other.students} Studierende der Prüfung {other.ancode}{other.buffer >
+											0
+												? ` (dazu ${other.buffer} Platz-Puffer)`
+												: ''}. Belegt sind damit {seatsTaken(occupancy, room.room.name)} von {room
+												.room.seats} Plätzen."
 										>
 											+ {other.students} aus {other.ancode}
 										</span>

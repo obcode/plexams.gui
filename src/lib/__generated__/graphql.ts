@@ -3220,6 +3220,8 @@ export type PlannedExam = {
 export type PlannedRoom = {
   __typename?: 'PlannedRoom';
   ancode: Scalars['Int']['output'];
+  /** Seats of the exam's free-seat buffer (Platz-Puffer) in this room: taken, but no student sits there. */
+  bufferSeats: Scalars['Int']['output'];
   duration: Scalars['Int']['output'];
   handicap: Scalars['Boolean']['output'];
   handicapRoomAlone: Scalars['Boolean']['output'];

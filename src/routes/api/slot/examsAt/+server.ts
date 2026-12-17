@@ -114,6 +114,7 @@ export const POST: RequestHandler = async ({ request }) => {
 						studentsInRoom
 						ntaMtknr
 						prePlanned
+						bufferSeats
 					}
 				}
 			}
