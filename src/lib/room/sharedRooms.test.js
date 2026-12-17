@@ -48,4 +48,16 @@ describe('sharedRooms', () => {
 		expect(seatsTaken(occ, 'R0.009')).toBe(13);
 		expect(seatsTaken(occ, 'nowhere')).toBe(0);
 	});
+
+	it('ignores a follower without seats of its own', () => {
+		const occ = roomOccupancy([
+			{
+				zpaExam: { ancode: 294 },
+				plannedRooms: [{ room: { name: 'R1.008' }, studentsInRoom: [1, 2] }]
+			},
+			{ zpaExam: { ancode: 297 }, plannedRooms: [{ room: { name: 'R1.008' }, studentsInRoom: [] }] }
+		]);
+		expect(sharedWith(occ, 'R1.008', 294)).toEqual([]);
+		expect(sharedWith(occ, 'R1.008', 297)).toEqual([{ ancode: 294, students: 2, buffer: 0 }]);
+	});
 });

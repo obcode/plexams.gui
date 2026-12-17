@@ -35,7 +35,9 @@ export function roomOccupancy(examsInSlot) {
 }
 
 /**
- * The other exams sharing `roomName` with exam `ancode`, sorted by ancode.
+ * The other exams sharing `roomName` with exam `ancode`, sorted by ancode. An exam taking no
+ * seat there (a follower — "gleicher Termin und Raum wie" — writes with its host's students)
+ * does not count as sharing.
  *
  * @param {Map<string, Occupant[]>} occupancy from roomOccupancy
  * @param {string} roomName
@@ -43,7 +45,7 @@ export function roomOccupancy(examsInSlot) {
  */
 export function sharedWith(occupancy, roomName, ancode) {
 	return (occupancy.get(roomName) ?? [])
-		.filter((x) => x.ancode !== ancode)
+		.filter((x) => x.ancode !== ancode && x.students + x.buffer > 0)
 		.sort((a, b) => a.ancode - b.ancode);
 }
 
