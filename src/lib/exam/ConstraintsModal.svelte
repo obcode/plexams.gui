@@ -323,8 +323,10 @@
 					</select>
 					<span class="text-xs text-base-content/50">
 						Für eine Prüfung, die zusammen mit einer anderen geschrieben wird, z. B. eine vergessene
-						zweite ZPA-Prüfung ohne Anmeldungen. Termin und Räume werden von der anderen Prüfung
-						übernommen und mit ihr im ZPA veröffentlicht; verschoben wird nur die andere.
+						zweite ZPA-Prüfung ohne Anmeldungen oder eine andere SPO-Version derselben Prüfung.
+						Termin und Räume werden von der anderen Prüfung übernommen und mit ihr im ZPA
+						veröffentlicht; verschoben wird nur die andere. Wer für beide angemeldet ist, schreibt
+						einmal und hat den Platz bei der anderen Prüfung.
 					</span>
 				</label>
 			</div>

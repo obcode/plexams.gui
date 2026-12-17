@@ -67,7 +67,7 @@ export const GLOSSARY = [
 		term: 'gleicher Termin und Raum wie',
 		short:
 			'Eine Prüfung übernimmt Termin und Räume einer anderen und wird mit ihr im ZPA veröffentlicht.',
-		long: 'Gedacht für eine Prüfung ohne eigene Anmeldungen, die zusammen mit einer anderen geschrieben wird, etwa eine vergessene zweite ZPA-Prüfung mit umgekehrter Prüferreihenfolge. Sie wird nie selbst eingeplant: Termin und Räume (ohne Studierende) kommen von der anderen Prüfung, auch wenn diese später verschoben wird. Verschieben und Fixieren geht deshalb nur über die andere Prüfung. Ohne diese Vorgabe lässt der Generator Prüfungen ohne Anmeldungen weg; „trotz 0 Anmeldungen planen" nimmt eine solche Prüfung dagegen als eigene Prüfung in den Terminplan auf.'
+		long: 'Gedacht für eine Prüfung ohne eigene Studierende, die zusammen mit einer anderen geschrieben wird, etwa eine vergessene zweite ZPA-Prüfung mit umgekehrter Prüferreihenfolge oder eine andere SPO-Version derselben Prüfung. Wer für beide angemeldet ist, schreibt einmal und hat den Platz bei der anderen Prüfung; das ist kein Konflikt. Wer nur für diese Prüfung angemeldet ist, bekommt keinen Platz, das meldet die Prüfung der Vorgaben als Fehler. Die Prüfung wird nie selbst eingeplant: Termin und Räume (ohne Studierende) kommen von der anderen Prüfung, auch wenn diese später verschoben wird. Verschieben und Fixieren geht deshalb nur über die andere Prüfung. Ohne diese Vorgabe lässt der Generator Prüfungen ohne Anmeldungen weg; „trotz 0 Anmeldungen planen" nimmt eine solche Prüfung dagegen als eigene Prüfung in den Terminplan auf.'
 	},
 	{
 		id: 'nta',
