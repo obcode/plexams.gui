@@ -81,7 +81,22 @@
 	const mtknrError = $derived(
 		form.mtknr && !/^\d+$/.test(form.mtknr) ? 'Nur Ziffern erlaubt.' : ''
 	);
-	const formValid = $derived(form.name.trim() !== '' && /^\d+$/.test(form.mtknr) && !emailError);
+	// Whole percent only: the backend stores an Int.
+	const percentError = $derived(
+		Number.isInteger(Number(form.deltaDurationPercent)) &&
+			Number(form.deltaDurationPercent) >= 0 &&
+			Number(form.deltaDurationPercent) <= 100
+			? ''
+			: 'Ganze Zahl von 0 bis 100.'
+	);
+	const formValid = $derived(
+		form.name.trim() !== '' && /^\d+$/.test(form.mtknr) && !emailError && !percentError
+	);
+
+	// Same rounding as the backend: duration * (100 + p) / 100, rounded down.
+	function extended(duration: number): number {
+		return Math.floor((duration * (100 + (Number(form.deltaDurationPercent) || 0))) / 100);
+	}
 
 	async function submit() {
 		if (!formValid) {
@@ -182,19 +197,39 @@
 			bind:value={form.compensation}></textarea>
 	</label>
 
-	<label class="flex flex-col gap-1">
-		<span class="text-xs font-medium text-base-content/60">
-			Verlängerung ({form.deltaDurationPercent} %)
+	<div class="flex flex-col gap-1">
+		<label for="nta-delta-percent" class="text-xs font-medium text-base-content/60">
+			Verlängerung in %
+		</label>
+		<div class="flex items-center gap-3">
+			<input
+				type="range"
+				min="0"
+				max="100"
+				step="1"
+				class="range range-sm"
+				aria-label="Verlängerung in %"
+				bind:value={form.deltaDurationPercent}
+			/>
+			<input
+				id="nta-delta-percent"
+				type="number"
+				min="0"
+				max="100"
+				step="1"
+				class="input input-bordered input-sm w-20 tabular-nums"
+				bind:value={form.deltaDurationPercent}
+			/>
+		</div>
+		{#if percentError}
+			<span class="text-xs text-error">{percentError}</span>
+		{/if}
+		<!-- Plexams rounds the extended duration down to whole minutes. -->
+		<span class="text-xs text-base-content/60">
+			60 → {extended(60)} Min., 90 → {extended(90)} Min. · Ein Drittel mehr Zeit: 34 % eintragen (33 %
+			ergäbe 90 → 119 Min.)
 		</span>
-		<input
-			type="range"
-			min="0"
-			max="100"
-			step="5"
-			class="range range-sm"
-			bind:value={form.deltaDurationPercent}
-		/>
-	</label>
+	</div>
 
 	<div class="flex flex-wrap gap-6">
 		<label class="label cursor-pointer justify-start gap-3 px-0">
