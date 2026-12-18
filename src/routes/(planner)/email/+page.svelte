@@ -110,6 +110,7 @@
 						updated: { type: 'Boolean!', value: pdUpdated }
 					}}
 					disabled={!pdAncode}
+					repeatable
 					{conditionsDone}
 				/>
 			</div>
@@ -140,6 +141,7 @@
 						email: { type: 'String!', value: puEmail }
 					}}
 					disabled={!(puProgram && puAncode && puEmail)}
+					repeatable
 					{conditionsDone}
 				/>
 			</div>
@@ -161,6 +163,7 @@
 					description="Info an die betroffenen Prüfenden über einen nachträglich eingegangenen NTA-Bescheid (mtknr)."
 					extraArgs={{ mtknr: { type: 'String!', value: newNtaMtknr } }}
 					disabled={!newNtaMtknr}
+					repeatable
 					{conditionsDone}
 				/>
 			</div>
@@ -182,6 +185,7 @@
 					description="Info zum eigenen Raum für eine/n NTA-Studierende/n."
 					extraArgs={{ mtknr: { type: 'String!', value: roomAloneMtknr } }}
 					disabled={!roomAloneMtknr}
+					repeatable
 					{conditionsDone}
 				/>
 			</div>

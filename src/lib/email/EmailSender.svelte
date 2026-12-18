@@ -60,6 +60,13 @@ Aktionen (z. B. die Rückmeldefrist)
 	let alreadySent = $derived(
 		!repeatable && (sentOverride || (condKey ? conditionsDone[condKey] === true : false))
 	);
+	// A local "sent" holds for the target it was sent to: choosing another one (another
+	// ancode, another person) offers the real send again.
+	let argsKey = $derived(JSON.stringify(extraArgs));
+	let sentForArgs = '';
+	$effect(() => {
+		if (argsKey !== sentForArgs) sentOverride = false;
+	});
 
 	// --- Laufzeit-Status ---
 	let running = $state(false);
@@ -97,6 +104,11 @@ Aktionen (z. B. die Rückmeldefrist)
 	async function scrollToBottom() {
 		await tick();
 		if (termEl) termEl.scrollTop = termEl.scrollHeight;
+	}
+
+	function markSent() {
+		sentForArgs = argsKey;
+		sentOverride = true;
 	}
 
 	/** @param {boolean} run */
@@ -162,12 +174,12 @@ Aktionen (z. B. die Rückmeldefrist)
 								const message = streamErrorMessage(line);
 								errorMsg = errorMsg ? `${errorMsg}\n${message}` : message;
 							}
-							if (line.code === 'ALREADY_SENT') sentOverride = true;
+							if (line.code === 'ALREADY_SENT') markSent();
 						}
 						if (line.level === 'DONE') {
 							done = true;
 							// echter Versand erfolgreich → Bedingung ist jetzt gesetzt
-							if (lastReal && !blocked && !hadError) sentOverride = true;
+							if (lastReal && !blocked && !hadError) markSent();
 						}
 					}
 					scrollToBottom();
