@@ -12,7 +12,7 @@
 
 	/**
 	 * @typedef {Object} Props
-	 * @property {Array<{ teacher: { id: number, shortname: string, fullname: string, email: string, fk: string, isLBA: boolean }, category: string, exams: { ancode: number, module: string }[] }>} [recipients]
+	 * @property {Array<{ teacher: { id: number, shortname: string, fullname: string, email: string, fk: string, isLBA: boolean }, category: string, exams: { ancode: number, module: string, meansHint?: string | null }[] }>} [recipients]
 	 * @property {Record<string, boolean>} [conditionsDone]
 	 */
 
@@ -53,6 +53,11 @@
 	const selectNone = () => (selected = new Set());
 
 	let selectedIds = $derived([...selected]);
+
+	// Exams whose aids do not match the EXaHM/SEB marking: the mail asks about them.
+	let meansHints = $derived(
+		recipients.reduce((n, r) => n + (r.exams ?? []).filter((e) => e.meansHint).length, 0)
+	);
 </script>
 
 <div
@@ -94,6 +99,15 @@
 		/>
 	</div>
 
+	{#if meansHints}
+		<p class="text-sm text-warning">
+			{meansHints === 1 ? 'Bei einer Prüfung passen' : `Bei ${meansHints} Prüfungen passen`} die Hilfsmittel
+			im ZPA nicht zu unserer EXaHM/SEB-Kennzeichnung. Die E-Mail fragt danach („Bitte prüfen“). Lieber
+			vorher klären? Auf
+			<a class="link" href="/exam/examMeans">Hilfsmittel ↔ EXaHM/SEB</a>.
+		</p>
+	{/if}
+
 	<div class="max-h-64 overflow-y-auto rounded-lg border border-base-200 divide-y divide-base-200">
 		{#each filtered as r (r.teacher.id)}
 			{@const noMail = !r.teacher?.email}
@@ -132,6 +146,12 @@
 					<div class="truncate text-xs text-base-content/50" title={examList(r.exams)}>
 						{examList(r.exams) || '—'}
 					</div>
+					{#each (r.exams ?? []).filter((e) => e.meansHint) as e (e.ancode)}
+						<div class="text-xs text-warning" title={e.meansHint}>
+							Hilfsmittel prüfen: {e.ancode}
+							{e.module}
+						</div>
+					{/each}
 				</div>
 				{#if hasExams}
 					<span class="mt-0.5 shrink-0 tabular-nums text-base-content/40">

@@ -52,6 +52,7 @@ export const load: PageServerLoad = () => {
 				exams {
 					ancode
 					module
+					meansHint
 				}
 			}
 		}
