@@ -656,6 +656,87 @@ export type ExamDurationOverride = {
   duration: Scalars['Int']['output'];
 };
 
+export type ExamMeansAcceptance = {
+  __typename?: 'ExamMeansAcceptance';
+  at: Scalars['Time']['output'];
+  by?: Maybe<Scalars['String']['output']>;
+  note: Scalars['String']['output'];
+  /** The aids or the marking changed since the acceptance: it no longer applies. */
+  stale: Scalars['Boolean']['output'];
+};
+
+export type ExamMeansCheck = {
+  __typename?: 'ExamMeansCheck';
+  acceptance?: Maybe<ExamMeansAcceptance>;
+  ancode: Scalars['Int']['output'];
+  detected: ExamMeansKind;
+  /** The status needs a decision (MISSING, COMPUTER, KIND_DIFFERS, NOT_IN_MEANS). */
+  deviation: Scalars['Boolean']['output'];
+  /** EXaHM/SEB in the exam's constraints. */
+  exahm: Scalars['Boolean']['output'];
+  /** The phrases that matched, as the examer wrote them. */
+  hits: Array<Scalars['String']['output']>;
+  inquirySentAt?: Maybe<Scalars['Time']['output']>;
+  inquirySentBy?: Maybe<Scalars['String']['output']>;
+  /** Our marking from the constraints as a kind (NONE, EXAHM, SEB, DIGITAL = both). */
+  marked: ExamMeansKind;
+  /** The status in German, for the GUI and the mails. */
+  message: Scalars['String']['output'];
+  /** A planned exam with a deviation and no valid acceptance. */
+  open: Scalars['Boolean']['output'];
+  /** The exam is to be planned and not planned by another faculty: only then a deviation is open. */
+  planned: Scalars['Boolean']['output'];
+  /**
+   * The linked pre-planned exam has another kind than the constraints (e.g. the examer
+   * changed their mind after the pre-planning). A hint only: the constraints count.
+   */
+  preplanDiffers: Scalars['Boolean']['output'];
+  /** Kind of the linked pre-planned exam (EXaHM | SEB), null when none is linked. */
+  preplanKind?: Maybe<Scalars['String']['output']>;
+  seb: Scalars['Boolean']['output'];
+  status: ExamMeansStatus;
+  zpaExam: ZpaExam;
+};
+
+export type ExamMeansCheckOverview = {
+  __typename?: 'ExamMeansCheckOverview';
+  examsTotal: Scalars['Int']['output'];
+  /** Exams (ZPA, not withdrawn) with any aids entered. */
+  examsWithMeans: Scalars['Int']['output'];
+  /** Every exam that is digital by its aids or by our marking (status OK included). */
+  items: Array<ExamMeansCheck>;
+  /** Number of open deviations. */
+  open: Scalars['Int']['output'];
+};
+
+/** What the aids say about the exam form. */
+export enum ExamMeansKind {
+  /** A computer is used (own laptop, provided PC) but no digital exam is named. */
+  Computer = 'COMPUTER',
+  /** A digital exam; neither EXaHM nor SEB is named (or both are). */
+  Digital = 'DIGITAL',
+  Exahm = 'EXAHM',
+  /** Nothing in the aids points to a computer. */
+  None = 'NONE',
+  /** SEB, Safe Exam Browser, HMEB or a Moodle exam. */
+  Seb = 'SEB'
+}
+
+export enum ExamMeansStatus {
+  /** The aids name a computer but no digital exam, we plan it on paper. */
+  Computer = 'COMPUTER',
+  /** The aids name EXaHM and we plan SEB, or the other way round. */
+  KindDiffers = 'KIND_DIFFERS',
+  /** The aids name a digital exam, we plan it on paper. */
+  Missing = 'MISSING',
+  /** We plan EXaHM/SEB, the aids say nothing digital. */
+  NotInMeans = 'NOT_IN_MEANS',
+  /** We plan EXaHM/SEB, the examer entered no aids at all (no deviation). */
+  NoMeans = 'NO_MEANS',
+  /** Aids and marking agree. */
+  Ok = 'OK'
+}
+
 /** ExamPair is a pair of exams with display info (for canShareSlot lists/suggestions). */
 export type ExamPair = {
   __typename?: 'ExamPair';
@@ -674,6 +755,11 @@ export type ExamPlanningMailExam = {
   constraints?: Maybe<Constraints>;
   /** Human-readable exam type (ZPA full name). */
   examType: Scalars['String']['output'];
+  /**
+   * An open deviation between the exam's aids (Hilfsmittel) and our EXaHM/SEB marking, as a
+   * German sentence for the mail; null when there is none (see examMeansCheck).
+   */
+  meansHint?: Maybe<Scalars['String']['output']>;
   module: Scalars['String']['output'];
 };
 
@@ -1716,6 +1802,8 @@ export type MinutesReport = {
 
 export type Mutation = {
   __typename?: 'Mutation';
+  /** Accept a deviation as fitting (note required). Applies until the aids or the marking change. */
+  acceptExamMeansCheck: ExamMeansCheck;
   addConstraints: Constraints;
   /** Add a plain-text comment to an issue. Returns true on success. */
   addJiraComment: Scalars['Boolean']['output'];
@@ -1903,6 +1991,8 @@ export type Mutation = {
   recordZPAPlanFromZPA: ZpaPlanUpload;
   /** Remove the duration override for an ancode. Returns false if there was none. */
   removeExamDuration: Scalars['Boolean']['output'];
+  /** Withdraw an acceptance. */
+  removeExamMeansCheckAcceptance: ExamMeansCheck;
   removeExamsCanShareSlot: Scalars['Boolean']['output'];
   /** Remove the (manual) link of a MUC.DAI exam and fall back to automatic detection. */
   removeJointLink: JointExam;
@@ -2012,6 +2102,12 @@ export type Mutation = {
    * has no time yet.
    */
   setExamLocked: PlanEntry;
+  /**
+   * Set our marking from the overview: EXAHM, SEB or NONE (paper) in the exam's constraints;
+   * the other flag is cleared. DIGITAL and COMPUTER are refused. A linked pre-planned exam
+   * keeps its kind (see preplanDiffers).
+   */
+  setExamMeansMarking: ExamMeansCheck;
   /**
    * Place an exam at an absolute start time (the source of truth). Any time is accepted;
    * the GUI should warn — but still allow — when the time is not one of the semester's
@@ -2181,6 +2277,12 @@ export type Mutation = {
   upsertSpecialInterest: SpecialInterest;
   /** Create or update a study program (key: shortname/Kürzel). */
   upsertStudyProgram: StudyProgram;
+};
+
+
+export type MutationAcceptExamMeansCheckArgs = {
+  ancode: Scalars['Int']['input'];
+  note: Scalars['String']['input'];
 };
 
 
@@ -2453,6 +2555,11 @@ export type MutationRemoveExamDurationArgs = {
 };
 
 
+export type MutationRemoveExamMeansCheckAcceptanceArgs = {
+  ancode: Scalars['Int']['input'];
+};
+
+
 export type MutationRemoveExamsCanShareSlotArgs = {
   ancode1: Scalars['Int']['input'];
   ancode2: Scalars['Int']['input'];
@@ -2589,6 +2696,12 @@ export type MutationSetExamDurationArgs = {
 export type MutationSetExamLockedArgs = {
   ancode: Scalars['Int']['input'];
   locked: Scalars['Boolean']['input'];
+};
+
+
+export type MutationSetExamMeansMarkingArgs = {
+  ancode: Scalars['Int']['input'];
+  kind: ExamMeansKind;
 };
 
 
@@ -3680,6 +3793,8 @@ export type Query = {
    * duration is 0 (i.e. not set in the ZPA); they feed the assembled exams.
    */
   examDurationOverrides: Array<ExamDurationOverride>;
+  /** Compare the aids of all ZPA exams with our EXaHM/SEB marking. */
+  examMeansCheck: ExamMeansCheckOverview;
   /**
    * Candidates for the consolidated exam-planning info email (replacing the separate
    * constraints + prepared emails): one entry per examer — every examer with at least one
@@ -5003,6 +5118,8 @@ export type Subscription = {
    */
   sendEmailDraft: LogLine;
   sendEmailExaHM: LogLine;
+  /** Ask the main examer of one exam about a deviation between aids and EXaHM/SEB marking. Repeatable. */
+  sendEmailExamMeansInquiry: LogLine;
   /**
    * Send the consolidated exam-planning info email to the selected examers (teacherIDs;
    * null/empty = all candidates from examPlanningMailRecipients). Per examer: the exams I
@@ -5158,6 +5275,12 @@ export type SubscriptionSendEmailDraftArgs = {
 
 
 export type SubscriptionSendEmailExaHmArgs = {
+  run: Scalars['Boolean']['input'];
+};
+
+
+export type SubscriptionSendEmailExamMeansInquiryArgs = {
+  ancode: Scalars['Int']['input'];
   run: Scalars['Boolean']['input'];
 };
 
