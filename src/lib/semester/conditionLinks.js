@@ -15,6 +15,7 @@ const PAGE_LINK = {
 	// Phase 0
 	zpaImported: '/zpa/publish',
 	sebExahmZpaConnected: '/preplan',
+	examMeansChecked: '/exam/examMeans',
 	zpaExamsSelected: '/exam/examsToPlan',
 	mucDaiImported: '/primuss/joint',
 	primussImported: '/primuss/exams',

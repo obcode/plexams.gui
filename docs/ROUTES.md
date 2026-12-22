@@ -46,6 +46,7 @@ prüft, dass jedes Ziel als Route existiert.
 |                  | Anny-Buchungen                      | `rooms/annyBookings/`            | `room/`                       | `api/room/`                                    |
 |                  | SEB/EXaHM-Vorplanung                | `preplan/`                       | `exam/`, `slot/`              | `api/preplan/`                                 |
 |                  | ZPA-Import & Veröffentlichung       | `zpa/publish/`                   | `zpa/`                        | `api/zpaexams/`                                |
+|                  | Hilfsmittel ↔ EXaHM/SEB             | `exam/examMeans/`                | `exam/`, `email/`             | `api/exam/`                                    |
 |                  | Abgelehnte Anmeldungen              | `zpa/rejections/`                | `zpa/`                        | —                                              |
 |                  | Prüfungen auswählen & Vorgaben      | `exam/examsToPlan/`              | `exam/`, `zpa/`               | `api/exam/`, `api/zpaexams/`                   |
 |                  | Prüfende mit zu planenden Prüfungen | `exam/examersToPlan/`            | `exam/`                       | `api/exam/`                                    |
@@ -96,7 +97,7 @@ Endpunkte in den passenden Ordner legen — flach unter `api/` **nichts** mehr.
 
 | Ordner              | Endpunkte | Inhalt                                                                                                                                             |
 | ------------------- | --------: | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api/exam/`         |        25 | Prüfungs-Constraints/Dauer, aufbereitete Prüfungen (Generieren/Reset), MUC.DAI-Verknüpfung, externe Termine                                        |
+| `api/exam/`         |        28 | Prüfungs-Constraints/Dauer, aufbereitete Prüfungen (Generieren/Reset), MUC.DAI-Verknüpfung, externe Termine, Hilfsmittel-Abgleich                  |
 | `api/room/`         |        19 | Räume (CRUD), Raum-Anforderungen, Slot-Blockaden, Anny, Raumphasen-Fixierung                                                                       |
 | `api/preplan/`      |        14 | SEB/EXaHM-Vorplanung (Anlegen, Ancode-Verknüpfung, Constraints, Generierung, Buchungsvorschlag)                                                    |
 | `api/semester/`     |        10 | Semester wechseln & anlegen, Read-only-Schutz, Config, Planer (setzen/zurücksetzen), Generierungs-Config                                           |

@@ -77,6 +77,11 @@ export const STEP_HELP = {
 		why: 'Die Vorplanung entstand, bevor es die ZPA-Prüfungen gab. Erst mit der Zuordnung übernimmt die echte Prüfung den vorgeplanten Termin.',
 		note: 'Kommt später noch eine Rechnerprüfung dazu, brauchst du dafür keine Vorplanungs-Prüfung: Ihren Termin fixierst du auf „Prüfungen auswählen & Vorgaben" in ihren Vorgaben.'
 	},
+	examMeansChecked: {
+		what: 'Auf „Hilfsmittel ↔ EXaHM/SEB" jede offene Abweichung klären: umkennzeichnen (EXaHM, SEB, Papier), mit Begründung „Passt so" setzen oder bei der/dem Prüfenden nachfragen.',
+		why: 'Die Hilfsmittel legen die Prüfenden in den ersten Semesterwochen im ZPA fest, lange vor den Anmeldungen. Steht dort „digitale Prüfung", EXaHM, SEB oder Moodle, braucht die Prüfung einen Rechnerraum; umgekehrt kann eine vorgeplante Rechnerprüfung inzwischen auf Papier stattfinden.',
+		note: 'Der Haken setzt sich von selbst, sobald Hilfsmittel eingetragen sind und nichts mehr offen ist. Die Nacht-Mail meldet, wenn die Hilfsmittel zum ersten Mal da sind. Offene Abweichungen stehen auch in der Prüfungsplanungs-Info an die Prüfenden.'
+	},
 	mucDaiImported: {
 		what: 'Auf „Prüfungen gemeinsamer Studiengänge" die CSV-Dateien der anderen Fakultäten importieren und die Prüfungen mit den ZPA-Prüfungen verknüpfen.',
 		why: 'In gemeinsamen Studiengängen (zum Beispiel MUC.DAI) schreiben Studierende auch Prüfungen anderer Fakultäten. Nur wenn Plexams sie kennt, kann es Überschneidungen vermeiden.'

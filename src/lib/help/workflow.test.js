@@ -15,6 +15,7 @@ const BACKEND_STEPS = [
 	'sebExahmPreplanned',
 	'zpaImported',
 	'sebExahmZpaConnected',
+	'examMeansChecked',
 	'zpaExamsSelected',
 	'mucDaiImported',
 	'primussImported',
