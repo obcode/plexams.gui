@@ -141,14 +141,17 @@
 			const ids = dotFilter.ids;
 			tmp = tmp.filter((/** @type {any} */ invig) => ids.has(invig.teacher.id));
 		}
+		// Sort explicitly in both modes: the backend order is not alphabetical.
+		const byName = (/** @type {any} */ a, /** @type {any} */ b) =>
+			a.teacher.fullname.localeCompare(b.teacher.fullname, 'de');
 		if (sortOpen) {
 			tmp.sort((/** @type {any} */ a, /** @type {any} */ b) => {
 				const x = a.todos.totalMinutes - a.todos.doingMinutes;
 				const y = b.todos.totalMinutes - b.todos.doingMinutes;
-				if (x < y) return 1;
-				if (x > y) return -1;
-				return 0;
+				return y - x || byName(a, b);
 			});
+		} else {
+			tmp.sort(byName);
 		}
 		return tmp;
 	});
@@ -433,9 +436,8 @@
 			<input
 				type="checkbox"
 				class="toggle toggle-sm"
-				onclick={() => {
-					sortOpen = !sortOpen;
-				}}
+				checked={!sortOpen}
+				onchange={(e) => (sortOpen = !e.currentTarget.checked)}
 			/>
 		</label>
 		<button class="btn btn-outline btn-sm gap-2" onclick={exportAllPng} disabled={exporting}>
