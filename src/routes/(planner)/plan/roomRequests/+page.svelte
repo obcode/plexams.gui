@@ -326,6 +326,72 @@
 		}
 	}
 
+	// ===== Zeiten neu berechnen (bestehende Anfragen) =====
+	/** @type {any[] | null} */
+	let timeChanges = $state(null);
+	let tcLoading = $state(false);
+	let tcApplying = $state(false);
+	/** @type {string | null} */
+	let tcError = $state(null);
+	/** @type {string | null} */
+	let tcMsg = $state(null);
+	let tcApprovedCount = $derived(
+		(timeChanges ?? []).filter((/** @type {any} */ c) => c.approved).length
+	);
+
+	async function loadTimeChanges() {
+		tcLoading = true;
+		tcError = null;
+		tcMsg = null;
+		try {
+			const res = await fetch('/api/room/roomRequestTimeChanges');
+			const result = await res.json().catch(() => ({}));
+			if (!res.ok || result?.error) {
+				tcError = result?.error ?? httpErrorMessage(res.status);
+				timeChanges = null;
+				return;
+			}
+			timeChanges = result.roomRequestTimeChanges ?? [];
+		} catch (e) {
+			tcError = clientErrorMessage(e);
+		} finally {
+			tcLoading = false;
+		}
+	}
+
+	async function applyTimeChanges() {
+		if (
+			tcApprovedCount > 0 &&
+			!confirm(
+				`${tcApprovedCount} der Anfragen sind schon genehmigt. Mit den längeren Zeiten gelten sie wieder als offen, bis das Gebäudemanagement die neuen Zeiten bestätigt. Zeiten jetzt übernehmen?`
+			)
+		)
+			return;
+		tcApplying = true;
+		tcError = null;
+		tcMsg = null;
+		try {
+			const res = await fetch('/api/room/applyRoomRequestTimeChanges', { method: 'POST' });
+			const result = await res.json().catch(() => ({}));
+			if (!res.ok || result?.error) {
+				tcError = result?.error ?? httpErrorMessage(res.status);
+				return;
+			}
+			tcMsg = `${result.applyRoomRequestTimeChanges} Anfragen verlängert. Die Änderungen gehen mit der nächsten Änderungsmail ans Gebäudemanagement (Reiter „E-Mail senden“).`;
+			timeChanges = null;
+			await refreshAll();
+		} catch (e) {
+			tcError = clientErrorMessage(e);
+		} finally {
+			tcApplying = false;
+		}
+	}
+
+	let mailed = $derived(data.conditionsDone?.roomRequestsSent === true);
+	let changeTotal = $derived(
+		data.changeCounts.added + data.changeCounts.changed + data.changeCounts.cancelled
+	);
+
 	const SECTIONS = [
 		{ key: 'preview', label: 'Generierung' },
 		{ key: 'manage', label: 'Bestehende Anfragen' },
@@ -359,7 +425,8 @@
 		beim Gebäudemanagement angefragt werden. Dran ist das, sobald der Terminplan steht. Der
 		Probelauf zeigt, welche dieser Räume für welche Prüfungen nötig wären; „Übernehmen“ legt daraus
 		die Anfragen an, „E-Mail senden“ schickt sie ans Gebäudemanagement. Kommt die Zusage, trägst du
-		sie unter „Bestehende Anfragen“ ein. Danach geht es weiter mit „Räume generieren“.
+		sie unter „Bestehende Anfragen“ ein. Ändert sich danach etwas, schickt eine Änderungsmail nur
+		die Unterschiede. Danach geht es weiter mit „Räume generieren“.
 		<a
 			class="link link-hover whitespace-nowrap text-base-content/50"
 			href="/hilfe#schritt-roomRequestsSent"
@@ -389,7 +456,9 @@
 		<p class="text-xs text-base-content/50">
 			Der Probelauf speichert nichts: Er zeigt, welche Räume des Gebäudemanagements für welche
 			Prüfungen angefragt würden. „Übernehmen“ legt daraus die Anfragen an und ersetzt dabei alle
-			bestehenden; eingetragene Genehmigungen gehen verloren (davor wird gefragt).
+			bestehenden; eingetragene Genehmigungen gehen verloren (davor wird gefragt). Angefragt wird ab
+			15 Minuten vor Prüfungsbeginn bis 15 Minuten vor dem nächsten Slot (Slots sind 2,5 Stunden
+			lang), länger nur, wenn die Prüfung oder ein NTA im Raum länger schreibt.
 		</p>
 		<div class="flex flex-wrap items-center gap-3">
 			<button class="btn btn-sm gap-2" disabled={previewLoading} onclick={loadPreview}>
@@ -456,6 +525,14 @@
 									<td class="whitespace-nowrap">{fmtDate(p.from)}</td>
 									<td class="whitespace-nowrap tabular-nums">
 										{fmtTime(p.from)}–{fmtTime(p.until)}
+										{#if p.exceedsSlot}
+											<span
+												class="badge badge-warning badge-sm ml-1"
+												title="Reicht über das Slot-Ende hinaus: Der Raum ist im nächsten Slot erst später frei."
+											>
+												über Slot-Ende
+											</span>
+										{/if}
 									</td>
 									<td
 										class="text-right tabular-nums {p.students > p.seats
@@ -535,6 +612,93 @@
 			Räume dann neu generieren.
 		</p>
 
+		<details class="rounded-lg border border-base-300 bg-base-100 p-3">
+			<summary class="cursor-pointer text-sm font-medium">Zeiten neu berechnen</summary>
+			<div class="mt-2 flex flex-col gap-3">
+				<p class="max-w-3xl text-xs text-base-content/60">
+					Wendet die aktuelle Zeitregel auf die schon angelegten Anfragen an: ab 15 Minuten vor
+					Prüfungsbeginn bis 15 Minuten vor dem nächsten Slot, länger, wenn die Prüfung oder ein NTA
+					im Raum länger schreibt. NTAs mit eigenem Raum zählen nicht. Räume, Termine und
+					aktiv/inaktiv bleiben, wie sie sind, und Zeiten werden nur verlängert, nie gekürzt. Eine
+					genehmigte Anfrage gilt danach wieder als offen.
+				</p>
+				<div class="flex flex-wrap items-center gap-3">
+					<button class="btn btn-sm gap-2" disabled={tcLoading} onclick={loadTimeChanges}>
+						{#if tcLoading}<span class="loading loading-spinner loading-xs"></span>{/if}
+						↻ Vorschau {timeChanges ? 'neu laden' : 'laden'}
+					</button>
+					{#if timeChanges && timeChanges.length}
+						<span class="text-sm text-base-content/60">
+							{timeChanges.length} Anfragen würden verlängert{tcApprovedCount
+								? `, ${tcApprovedCount} davon sind genehmigt`
+								: ''}
+						</span>
+						<div class="flex-1"></div>
+						<WriteButton
+							class="btn btn-primary btn-sm gap-2"
+							disabled={tcApplying}
+							onclick={applyTimeChanges}
+						>
+							{#if tcApplying}<span class="loading loading-spinner loading-xs"></span>{/if}
+							Zeiten übernehmen
+						</WriteButton>
+					{/if}
+				</div>
+				{#if tcError}
+					<div class="alert alert-error py-2 text-sm"><span>{tcError}</span></div>
+				{/if}
+				{#if tcMsg}
+					<div class="alert alert-success py-2 text-sm"><span>{tcMsg}</span></div>
+				{/if}
+				{#if timeChanges && !timeChanges.length}
+					<div class="text-sm text-base-content/50">Alle Zeiten sind schon aktuell.</div>
+				{:else if timeChanges}
+					<div class="max-h-96 overflow-auto rounded-lg border border-base-300">
+						<table class="table table-zebra table-sm">
+							<thead>
+								<tr>
+									<th>Raum</th>
+									<th>Datum</th>
+									<th>bisher</th>
+									<th>neu</th>
+									<th>Prüfung</th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody>
+								{#each timeChanges as c (key(c))}
+									<tr>
+										<td class="font-medium">{c.room}</td>
+										<td class="whitespace-nowrap">{fmtDate(c.from)}</td>
+										<td class="whitespace-nowrap tabular-nums text-base-content/60">
+											{fmtTime(c.from)}–{fmtTime(c.until)}
+										</td>
+										<td class="whitespace-nowrap tabular-nums font-medium">
+											{fmtTime(c.newFrom)}–{fmtTime(c.newUntil)}
+										</td>
+										<td class="tabular-nums text-base-content/60">{c.ancode ?? '–'}</td>
+										<td class="whitespace-nowrap">
+											{#if c.approved}
+												<span class="badge badge-ghost badge-sm">genehmigt → offen</span>
+											{/if}
+											{#if c.exceedsSlot}
+												<span
+													class="badge badge-warning badge-sm"
+													title="Reicht über das Slot-Ende hinaus: Der Raum ist im nächsten Slot erst später frei."
+												>
+													über Slot-Ende
+												</span>
+											{/if}
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+				{/if}
+			</div>
+		</details>
+
 		{#if errorMsg}
 			<div class="alert alert-error py-2 text-sm"><span>{errorMsg}</span></div>
 		{/if}
@@ -571,6 +735,7 @@
 										onapprove={() => toggle('approve', r)}
 										onactive={() => toggle('active', r)}
 										onedittime={() => openEdit(r)}
+										{mailed}
 									/>
 								</td>
 							</tr>
@@ -606,6 +771,7 @@
 													onapprove={() => toggle('approve', r)}
 													onactive={() => toggle('active', r)}
 													onedittime={() => openEdit(r)}
+													{mailed}
 												/>
 											</td>
 										</tr>
@@ -644,6 +810,7 @@
 													onapprove={() => toggle('approve', r)}
 													onactive={() => toggle('active', r)}
 													onedittime={() => openEdit(r)}
+													{mailed}
 												/>
 											</td>
 										</tr>
@@ -663,6 +830,7 @@
 			title="Anfrage ans Gebäudemanagement senden"
 			description="Verschickt alle aktiven Anforderungen (nach Raum gruppiert). Probelauf geht an die Testadresse."
 			conditionsDone={data.conditionsDone}
+			onsent={() => refreshAll()}
 		/>
 		<a
 			class="link link-hover w-fit text-sm text-base-content/60"
@@ -670,6 +838,33 @@
 		>
 			📝 Text der Anfrage bearbeiten (E-Mail-Vorlage) →
 		</a>
+
+		{#if mailed}
+			<EmailSender
+				emailKey="sendEmailRoomRequestChanges"
+				title="Änderungen ans Gebäudemanagement senden"
+				description="Verschickt nur, was sich seit der letzten E-Mail geändert hat: zusätzliche Räume, geänderte Zeiten (mit den bisherigen) und nicht mehr benötigte Räume. Kann beliebig oft verschickt werden. Probelauf geht an die Testadresse."
+				repeatable
+				hideRealSend={changeTotal === 0}
+				hideRealSendHint="keine Änderungen seit der letzten E-Mail"
+				confirmText="Änderungen wirklich ans Gebäudemanagement senden?"
+				onsent={() => refreshAll()}
+			>
+				<p class="text-sm">
+					Seit der letzten E-Mail:
+					<span class="font-medium tabular-nums">{data.changeCounts.added}</span> neu ·
+					<span class="font-medium tabular-nums">{data.changeCounts.changed}</span> mit geänderten
+					Zeiten ·
+					<span class="font-medium tabular-nums">{data.changeCounts.cancelled}</span> nicht mehr benötigt
+				</p>
+			</EmailSender>
+			<a
+				class="link link-hover w-fit text-sm text-base-content/60"
+				href="/email/templates?vorlage=roomRequestChangesEmail.md.tmpl"
+			>
+				📝 Text der Änderungsmail bearbeiten (E-Mail-Vorlage) →
+			</a>
+		{/if}
 	{/if}
 </div>
 
@@ -723,7 +918,8 @@
 					</label>
 				</div>
 				<p class="text-xs text-base-content/50">
-					Zeiten enthalten üblicherweise ±15 Min Puffer; Datum/Zeitzone bleiben erhalten.
+					Die Zeiten enthalten den Vor- und Nachlauf (ab 15 Min vor Beginn bis 15 Min vor dem
+					nächsten Slot). Eine längere Zeit macht eine genehmigte Anfrage wieder offen.
 				</p>
 
 				{#if mError}

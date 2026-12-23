@@ -33,6 +33,8 @@ versenden ist; optionaler Hinweistext dazu
 	 * @property {boolean} [repeatable] - wiederholbar: kein „bereits gesendet"-Block nach echtem Versand
 (z. B. Versand an wechselnde Teilmengen)
 	 * @property {string} [confirmText] - Text der Bestätigungs-Rückfrage vor dem echten Versand
+	 * @property {() => void} [onsent] - nach einem erfolgreichen echten Versand aufgerufen
+(z. B. um die Seitendaten neu zu laden)
 	 * @property {import('svelte').Snippet} [children] - zusätzliche Eingaben zwischen Kopf und
 Aktionen (z. B. die Rückmeldefrist)
 	 */
@@ -50,6 +52,7 @@ Aktionen (z. B. die Rückmeldefrist)
 		hideRealSendHint = 'kein Versand nötig',
 		repeatable = false,
 		confirmText = 'Wirklich an alle Empfänger senden?',
+		onsent,
 		children
 	} = $props();
 
@@ -179,7 +182,10 @@ Aktionen (z. B. die Rückmeldefrist)
 						if (line.level === 'DONE') {
 							done = true;
 							// echter Versand erfolgreich → Bedingung ist jetzt gesetzt
-							if (lastReal && !blocked && !hadError) markSent();
+							if (lastReal && !blocked && !hadError) {
+								markSent();
+								onsent?.();
+							}
 						}
 					}
 					scrollToBottom();

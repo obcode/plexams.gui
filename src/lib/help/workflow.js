@@ -172,7 +172,7 @@ export const STEP_HELP = {
 	roomRequestsSent: {
 		what: 'Auf „Raum-Anfragen (Gebäudemanagement)" den Probelauf ansehen, übernehmen und die Anfrage-E-Mail verschicken.',
 		why: 'Große Räume wie der Rote Würfel gehören nicht der Fakultät und müssen für die Prüfungszeiten angefragt werden.',
-		note: 'Kommt die Genehmigung, wird sie auf derselben Seite je Anfrage eingetragen.'
+		note: 'Kommt die Genehmigung, wird sie auf derselben Seite je Anfrage eingetragen. Ändert sich danach etwas (Zeiten, zusätzliche oder abgesagte Räume), schickt die Änderungsmail auf derselben Seite nur die Unterschiede.'
 	},
 	roomsAssigned: {
 		what: 'Auf „Räume generieren" erst einen Probelauf starten und dann mit „Generieren & speichern" übernehmen.',

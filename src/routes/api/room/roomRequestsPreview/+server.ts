@@ -12,6 +12,7 @@ export const GET: RequestHandler = async () => {
 				until
 				students
 				seats
+				exceedsSlot
 				exam {
 					ancode
 					studentRegsCount

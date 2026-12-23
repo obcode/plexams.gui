@@ -98,7 +98,7 @@ Endpunkte in den passenden Ordner legen — flach unter `api/` **nichts** mehr.
 | Ordner              | Endpunkte | Inhalt                                                                                                                                             |
 | ------------------- | --------: | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api/exam/`         |        28 | Prüfungs-Constraints/Dauer, aufbereitete Prüfungen (Generieren/Reset), MUC.DAI-Verknüpfung, externe Termine, Hilfsmittel-Abgleich                  |
-| `api/room/`         |        19 | Räume (CRUD), Raum-Anforderungen, Slot-Blockaden, Anny, Raumphasen-Fixierung                                                                       |
+| `api/room/`         |        22 | Räume (CRUD), Raum-Anforderungen, Slot-Blockaden, Anny, Raumphasen-Fixierung                                                                       |
 | `api/preplan/`      |        14 | SEB/EXaHM-Vorplanung (Anlegen, Ancode-Verknüpfung, Constraints, Generierung, Buchungsvorschlag)                                                    |
 | `api/semester/`     |        10 | Semester wechseln & anlegen, Read-only-Schutz, Config, Planer (setzen/zurücksetzen), Generierungs-Config                                           |
 | `api/primuss/`      |        12 | Primuss-Ancodes, Primuss-Prüfungen je Studiengang, StudentRegs (inkl. Einzel-Add/Remove), Studierende, Konflikt-Entscheidungen, Sammellisten-Reset |

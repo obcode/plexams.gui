@@ -14,6 +14,9 @@ export const POST: RequestHandler = async ({ request }) => {
 				until
 				approved
 				active
+				sentFrom
+				sentUntil
+				sentActive
 			}
 		}
 	`;

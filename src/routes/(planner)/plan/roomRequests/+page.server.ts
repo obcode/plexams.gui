@@ -18,6 +18,20 @@ export const load: PageServerLoad = async () => {
 				until
 				approved
 				active
+				sentFrom
+				sentUntil
+				sentActive
+			}
+			roomRequestChanges {
+				added {
+					room
+				}
+				changed {
+					room
+				}
+				cancelled {
+					room
+				}
 			}
 		}
 	`);
@@ -165,6 +179,11 @@ export const load: PageServerLoad = async () => {
 
 	return {
 		roomRequests: enriched,
+		changeCounts: {
+			added: data.roomRequestChanges?.added?.length ?? 0,
+			changed: data.roomRequestChanges?.changed?.length ?? 0,
+			cancelled: data.roomRequestChanges?.cancelled?.length ?? 0
+		},
 		days: cfgDays,
 		starttimes: cfgStarts,
 		managementRooms,

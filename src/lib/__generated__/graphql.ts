@@ -1848,6 +1848,11 @@ export type Mutation = {
    */
   applyNTAList: NtaListApplyResult;
   /**
+   * Apply roomRequestTimeChanges: enlarge the time ranges of the existing requests
+   * (approved ones lose their approval). Returns the number changed.
+   */
+  applyRoomRequestTimeChanges: Scalars['Int']['output'];
+  /**
    * Generate room requests from the current plan and REPLACE all existing ones
    * (one-shot, no merge). Generated requests start active and not approved. Errors
    * if requests already exist unless force is true (force discards them, including
@@ -2265,7 +2270,7 @@ export type Mutation = {
   updateRoom: Room;
   /**
    * Change the time range of an existing room request, e.g. extend it for an NTA
-   * (key: room + starttime). Errors if it does not exist.
+   * (key: room + starttime). A larger window resets approved. Errors if it does not exist.
    */
   updateRoomRequestTime: RoomRequest;
   updateTodo: Todo;
@@ -4061,6 +4066,10 @@ export type Query = {
   renderEmailTemplatePreview: EmailTemplatePreview;
   /** The read-only list of hard/soft constraints the room-plan generator (solver) applies. */
   roomPlanConstraints: Array<OptimizerConstraint>;
+  /** Differences between the room requests and what the earlier mails told the building management (read-only). */
+  roomRequestChanges: RoomRequestChanges;
+  /** Dry-run: which existing room requests the current time rule would enlarge (read-only). */
+  roomRequestTimeChanges: Array<RoomRequestTimeChange>;
   /** All building-management room requests of the semester. */
   roomRequests: Array<RoomRequest>;
   /** Dry-run: which management rooms would be requested for which exams (read-only, changes nothing). */
@@ -4654,9 +4663,28 @@ export type RoomRequest = {
   approved: Scalars['Boolean']['output'];
   from: Scalars['Time']['output'];
   room: Scalars['String']['output'];
+  /** Whether the last mail asked for the room (false: cancelled in an earlier mail; null: never mailed). */
+  sentActive?: Maybe<Scalars['Boolean']['output']>;
+  /** Time range the building management was last told about (null: never mailed). */
+  sentFrom?: Maybe<Scalars['Time']['output']>;
+  sentUntil?: Maybe<Scalars['Time']['output']>;
   /** Absolute start time of the exam the room is requested for. */
   starttime: Scalars['Time']['output'];
   until: Scalars['Time']['output'];
+};
+
+/**
+ * RoomRequestChanges is what a follow-up mail to the building management would contain:
+ * the differences between the room requests and what the earlier mails said.
+ */
+export type RoomRequestChanges = {
+  __typename?: 'RoomRequestChanges';
+  /** Active requests the building management has not been asked for (or that were cancelled before). */
+  added: Array<RoomRequest>;
+  /** Inactive requests the building management was asked for. */
+  cancelled: Array<RoomRequest>;
+  /** Active requests whose time range differs from the mailed one (sentFrom/sentUntil = old). */
+  changed: Array<RoomRequest>;
 };
 
 /**
@@ -4668,6 +4696,8 @@ export type RoomRequest = {
 export type RoomRequestPreview = {
   __typename?: 'RoomRequestPreview';
   exam: PlannedExam;
+  /** The window reaches past the slot end (exam or its NTAs in this room are too long) and collides with the next slot. */
+  exceedsSlot: Scalars['Boolean']['output'];
   from: Scalars['Time']['output'];
   room: Scalars['String']['output'];
   seats: Scalars['Int']['output'];
@@ -4675,6 +4705,29 @@ export type RoomRequestPreview = {
   /** Absolute start time of the exam the room would be requested for. */
   starttime: Scalars['Time']['output'];
   students: Scalars['Int']['output'];
+  until: Scalars['Time']['output'];
+};
+
+/**
+ * RoomRequestTimeChange is one existing room request whose time range the current rule
+ * (Vorlauf, slot end, NTAs in the room) would enlarge. Windows are only ever enlarged, so
+ * manual extensions are kept; an approved request loses its approval.
+ */
+export type RoomRequestTimeChange = {
+  __typename?: 'RoomRequestTimeChange';
+  /**
+   * Ancode of the exam the window was computed for; null if the request matches no
+   * generated one (window of the slot's longest exam).
+   */
+  ancode?: Maybe<Scalars['Int']['output']>;
+  approved: Scalars['Boolean']['output'];
+  /** The new window reaches past the slot end and collides with the next slot. */
+  exceedsSlot: Scalars['Boolean']['output'];
+  from: Scalars['Time']['output'];
+  newFrom: Scalars['Time']['output'];
+  newUntil: Scalars['Time']['output'];
+  room: Scalars['String']['output'];
+  starttime: Scalars['Time']['output'];
   until: Scalars['Time']['output'];
 };
 
@@ -5166,6 +5219,8 @@ export type Subscription = {
   /** Send an individual published-invigilations email (with the personal plan PNG) to each invigilator. */
   sendEmailPublishedInvigilations: LogLine;
   sendEmailPublishedRooms: LogLine;
+  /** Follow-up mail to the building management with only the changes since the earlier mails (roomRequestChanges). */
+  sendEmailRoomRequestChanges: LogLine;
   /** Send the request for the active building-management rooms to the Gebäudemanagement. */
   sendEmailRoomRequests: LogLine;
   /**
@@ -5365,6 +5420,11 @@ export type SubscriptionSendEmailPublishedInvigilationsArgs = {
 
 
 export type SubscriptionSendEmailPublishedRoomsArgs = {
+  run: Scalars['Boolean']['input'];
+};
+
+
+export type SubscriptionSendEmailRoomRequestChangesArgs = {
   run: Scalars['Boolean']['input'];
 };
 

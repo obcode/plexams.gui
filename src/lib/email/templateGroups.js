@@ -62,6 +62,10 @@ export const templateInfo = {
 		group: 'rooms',
 		usedBy: 'Raum-Anfragen (Gebäudemanagement) → Versand der Anfrage'
 	},
+	'roomRequestChangesEmail.md.tmpl': {
+		group: 'rooms',
+		usedBy: 'Raum-Anfragen (Gebäudemanagement) → Versand der Änderungen'
+	},
 	'roomsSecretariatEmail.md.tmpl': {
 		group: 'rooms',
 		usedBy: 'E-Mails versenden → „Räume ans Sekretariat“'
