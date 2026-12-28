@@ -3,6 +3,7 @@
 	import { httpErrorMessage } from '#lib/errors/plannerErrors.js';
 	import { refreshAll } from '$app/navigation';
 	import WriteButton from '#lib/WriteButton.svelte';
+	import { collapseWindows, expandWindows, windowRanges } from '#lib/invigilator/timeWindows.js';
 
 	let { data } = $props();
 
@@ -40,6 +41,20 @@
 	);
 	let firstDayPart = $derived(data.days.length ? datePart(data.days[0].date) : '');
 
+	// Wochen und gesamter Zeitraum als Auswahl für Zeitfenster; gespeichert wird je Tag
+	let ranges = $derived(windowRanges(data.days.map((/** @type {any} */ d) => datePart(d.date))));
+	let rangeLabels = $derived(new Map(ranges.map((r) => [r.key, r.label])));
+	/** Fenster aus dem Backend, gleiche Tage zu Wochen/Zeitraum zusammengefasst. @param {any[]} windows */
+	const groupedWindows = (windows) =>
+		collapseWindows(
+			(windows ?? []).map((w) => ({
+				date: datePart(w.date),
+				from: fmtTime(w.from),
+				until: fmtTime(w.until)
+			})),
+			ranges
+		);
+
 	// alle Aufsichten anzeigen (auch ohne Constraints) — Zeilen entsprechend ableiten
 	let showAll = $state(false);
 	let constraintByTeacher = $derived(
@@ -69,7 +84,7 @@
 	let editIsNot = $state(false);
 	/** @type {string[]} Datums-Teile (YYYY-MM-DD) */
 	let editExcluded = $state([]);
-	/** @type {{ date: string, from: string, until: string }[]} */
+	/** @type {import('#lib/invigilator/timeWindows.js').EditWindow[]} date: Tag, Woche oder „all“ */
 	let editWindows = $state([]);
 	let isNew = $state(false);
 	let editError = $state('');
@@ -84,11 +99,7 @@
 		editName = `${c.shortname}${c.fullname ? ` (${c.fullname})` : ''}`;
 		editIsNot = c.isNotInvigilator;
 		editExcluded = (c.excludedDates ?? []).map((/** @type {string} */ d) => datePart(d));
-		editWindows = (c.timeWindows ?? []).map((/** @type {any} */ w) => ({
-			date: datePart(w.date),
-			from: fmtTime(w.from),
-			until: fmtTime(w.until)
-		}));
+		editWindows = groupedWindows(c.timeWindows);
 		isNew = !!c._empty;
 		editError = '';
 	}
@@ -127,11 +138,11 @@
 
 	async function save() {
 		editError = '';
-		// Validierung der Zeitfenster (je Tag eines: so speichert das Backend)
+		// Validierung der Zeitfenster (je Tag, Woche und Zeitraum höchstens eines)
 		const seenDates = new Set();
 		for (const [i, w] of editWindows.entries()) {
 			if (w.date && seenDates.has(w.date)) {
-				editError = `Zeitfenster ${i + 1}: Für diesen Tag gibt es schon ein Zeitfenster. Je Tag ist nur eines möglich.`;
+				editError = `Zeitfenster ${i + 1}: Für diese Auswahl gibt es schon ein Zeitfenster. Je Tag, Woche oder Zeitraum ist nur eines möglich.`;
 				return;
 			}
 			seenDates.add(w.date);
@@ -152,7 +163,7 @@
 			teacherID: editing,
 			isNotInvigilator: editIsNot,
 			excludedDates: editExcluded.map((dp) => dayIsoFor(dp)).filter(Boolean),
-			timeWindows: editWindows.map((w) => {
+			timeWindows: expandWindows(editWindows, ranges).map((w) => {
 				const dayIso = dayIsoFor(w.date);
 				return {
 					date: dayIso,
@@ -212,9 +223,9 @@
 	<p class="max-w-3xl text-sm text-base-content/60">
 		Was du je Aufsichtsperson für dieses Semester <strong>zusätzlich</strong> zu ihren Angaben im ZPA
 		festlegst (die stehen unter „Aufsichten mit Anforderungen“): ganz keine Aufsichten (z. B. Mutterschutz),
-		weitere Sperrtage oder Zeitfenster, in denen sie an einem Tag nur verfügbar ist. Trag das vor „Aufsichten
-		einteilen“ ein; die Einteilung hält sich daran. Wer dauerhaft keine Aufsichten macht (z. B. im Ruhestand),
-		steht unter „Dauerhaft keine Aufsicht“.
+		weitere Sperrtage oder Zeitfenster, in denen sie nur verfügbar ist (an einem Tag, in einer Woche oder
+		im gesamten Prüfungszeitraum). Trag das vor „Aufsichten einteilen“ ein; die Einteilung hält sich daran.
+		Wer dauerhaft keine Aufsichten macht (z. B. im Ruhestand), steht unter „Dauerhaft keine Aufsicht“.
 	</p>
 
 	<!-- Semesterspezifisch: Hinzufügen + Anzeige-Toggle -->
@@ -294,10 +305,10 @@
 							<td>
 								{#if c.timeWindows.length}
 									<div class="flex flex-wrap gap-1">
-										{#each c.timeWindows as w}
+										{#each groupedWindows(c.timeWindows) as w}
 											<span class="badge badge-outline badge-xs">
-												{fmtDate(w.date)}
-												{w.from ? fmtTime(w.from) : '…'}–{w.until ? fmtTime(w.until) : '…'}
+												{rangeLabels.get(w.date) ?? fmtDate(w.date)}
+												{w.from || '…'}–{w.until || '…'}
 											</span>
 										{/each}
 									</div>
@@ -381,9 +392,11 @@
 					<button class="btn btn-ghost btn-xs" onclick={addWindow}>+ Zeitfenster</button>
 				</div>
 				<p class="text-xs text-base-content/50">
-					Achtung, kein Sperrfenster: An diesem Tag bekommt die Person <strong>nur</strong> Aufsichten,
-					die ganz in das Fenster passen (Beginn frühestens „von“, Ende spätestens „bis“). Je Tag ist
-					ein Fenster möglich; mindestens „von“ oder „bis“ angeben.
+					Achtung, kein Sperrfenster: An den gewählten Tagen bekommt die Person <strong>nur</strong> Aufsichten,
+					die ganz in das Fenster passen (Beginn frühestens „von“, Ende spätestens „bis“). Mindestens
+					„von“ oder „bis“ angeben. Ein Fenster für eine Woche oder den gesamten Prüfungszeitraum gilt
+					an jedem Prüfungstag darin; ein Fenster für einen einzelnen Tag hat Vorrang vor dem der Woche,
+					und das der Woche vor dem des gesamten Zeitraums.
 				</p>
 				{#if editWindows.length === 0}
 					<div class="text-xs text-base-content/50">keine</div>
@@ -391,6 +404,9 @@
 					{#each editWindows as w, i}
 						<div class="flex flex-wrap items-center gap-2">
 							<select class="select select-bordered select-sm" bind:value={w.date}>
+								{#each ranges as r (r.key)}
+									<option value={r.key}>{r.label}</option>
+								{/each}
 								{#each data.days as d}
 									<option value={datePart(d.date)}>{fmtDate(d.date)}</option>
 								{/each}
