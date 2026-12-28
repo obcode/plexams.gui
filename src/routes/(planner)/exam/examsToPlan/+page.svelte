@@ -138,6 +138,16 @@
 		return `${WD[dt.getUTCDay()]}, ${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.`;
 	};
 
+	/** Sorted days without the weekday, short enough for one line: „28.01., 01.02."
+	 * @param {string[]} isos */
+	const shortDays = (isos) =>
+		[...isos]
+			.sort()
+			.map((iso) => day(iso).split(', ')[1] ?? iso)
+			.join(', ');
+	/** @param {string[]} isos */
+	const longDays = (isos) => [...isos].sort().map(day).join(' · ');
+
 	// „Dauer 0": zu planen, nicht notPlannedByMe, keine Dauer (auch kein Override)
 	/** @param {any} e */
 	const isDurZero = (e) =>
@@ -498,38 +508,44 @@
 		{/snippet}
 	</PageIntro>
 
-	<details class="w-full sm:w-fit">
-		<summary class="cursor-pointer text-sm text-muted">
-			🔄 Prüfungsliste neu aus dem ZPA laden
-		</summary>
-		<div class="mt-2 sm:w-[28rem]">
-			<StreamAction
-				field="importExamsFromZPA"
-				title="Prüfungen"
-				description="Lädt die Prüfungsliste neu aus dem ZPA, zum Beispiel wenn dort eine Prüfung ergänzt oder korrigiert wurde. Deine Auswahl und die Vorgaben bleiben erhalten; neue Prüfungen erscheinen als unentschieden."
-				accent="info"
-				actionLabel="Laden"
-				ondone={() => refreshAll()}
-			/>
-		</div>
-	</details>
+	<div class="flex flex-wrap items-start gap-x-8 gap-y-2">
+		<details class="w-full sm:w-fit">
+			<summary class="cursor-pointer text-sm text-muted">
+				Prüfungsliste neu aus dem ZPA laden
+			</summary>
+			<div class="mt-2 sm:w-[28rem]">
+				<StreamAction
+					field="importExamsFromZPA"
+					title="Prüfungen"
+					description="Lädt die Prüfungsliste neu aus dem ZPA, zum Beispiel wenn dort eine Prüfung ergänzt oder korrigiert wurde. Deine Auswahl und die Vorgaben bleiben erhalten; neue Prüfungen erscheinen als unentschieden."
+					accent="info"
+					actionLabel="Laden"
+					ondone={() => refreshAll()}
+				/>
+			</div>
+		</details>
 
-	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-muted">
-			📄 Als CSV sichern oder aus CSV einlesen (Vorgaben, Auswahl, Dauer)
-		</summary>
-		<div class="mt-2 flex flex-col gap-3">
-			<DatasetCsvTransfer name="constraints" title="Vorgaben" label="Vorgaben">
-				Alle Vorgaben aller Prüfungen, einschließlich „nicht von mir geplant".
-			</DatasetCsvTransfer>
-			<DatasetCsvTransfer name="exams-to-plan" title="Prüfungsauswahl" label="Prüfungsauswahl">
-				Welche Prüfungen zu planen sind bzw. nicht geplant werden.
-			</DatasetCsvTransfer>
-			<DatasetCsvTransfer name="duration-overrides" title="Dauer-Overrides" label="Dauer-Overrides">
-				Abweichende Prüfungsdauern (Overrides, z. B. bei ZPA-Dauer 0).
-			</DatasetCsvTransfer>
-		</div>
-	</details>
+		<details class="w-fit">
+			<summary class="cursor-pointer text-sm text-muted">
+				Als CSV sichern oder einlesen (Vorgaben, Auswahl, Dauer)
+			</summary>
+			<div class="mt-2 flex flex-col gap-3">
+				<DatasetCsvTransfer name="constraints" title="Vorgaben" label="Vorgaben">
+					Alle Vorgaben aller Prüfungen, einschließlich „nicht von mir geplant".
+				</DatasetCsvTransfer>
+				<DatasetCsvTransfer name="exams-to-plan" title="Prüfungsauswahl" label="Prüfungsauswahl">
+					Welche Prüfungen zu planen sind bzw. nicht geplant werden.
+				</DatasetCsvTransfer>
+				<DatasetCsvTransfer
+					name="duration-overrides"
+					title="Dauer-Overrides"
+					label="Dauer-Overrides"
+				>
+					Abweichende Prüfungsdauern (Overrides, z. B. bei ZPA-Dauer 0).
+				</DatasetCsvTransfer>
+			</div>
+		</details>
+	</div>
 
 	<!-- Banner: nicht zugeordnete Prüfungen -->
 	{#if counts.unknown > 0}
@@ -625,21 +641,21 @@
 	</div>
 
 	<!-- Liste -->
-	<div class="flex flex-col gap-1.5">
+	<div
+		class="flex flex-col divide-y divide-base-300 overflow-hidden rounded-lg border border-base-300 bg-base-100"
+	>
 		{#each displayed as e (e.ancode)}
 			<div
-				class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-l-4 border-base-200 p-3 {e.status ===
-				'unknown'
-					? 'border-l-warning bg-warning/5'
+				class="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 sm:px-4 {e.status === 'unknown'
+					? 'bg-warning/15'
 					: e.status === 'toPlan'
-						? 'border-l-success/40'
-						: 'border-l-base-300 opacity-60'} {e.status === 'toPlan' &&
-				e.constraints?.notPlannedByMe
-					? 'opacity-50'
+						? 'hover:bg-base-200/50'
+						: 'bg-base-200/60'} {e.status === 'toPlan' && e.constraints?.notPlannedByMe
+					? 'bg-base-200/60'
 					: ''}"
 			>
 				<!-- Status -->
-				<div class="flex w-40 shrink-0 items-center gap-2">
+				<div class="flex w-32 shrink-0 items-center gap-2">
 					{#if e.status === 'unknown'}
 						<WriteButton
 							class="btn btn-success btn-xs"
@@ -670,10 +686,10 @@
 				</div>
 
 				<!-- Prüfung -->
-				<div class="min-w-0 flex-1">
+				<div class="w-full min-w-0 sm:w-auto sm:flex-1">
 					<div class="flex flex-wrap items-baseline gap-x-2">
-						<span class="font-mono text-lg font-semibold tabular-nums">{e.ancode}</span>
-						<span class="font-medium">{e.module}</span>
+						<span class="min-w-10 font-semibold tabular-nums">{e.ancode}</span>
+						<span class="min-w-0 font-medium break-words">{e.module}</span>
 						{#if e.isRepeaterExam}<span title="Wiederholungsprüfung">🔁</span>{/if}
 						{#if e.planEntry}
 							<button
@@ -692,7 +708,7 @@
 							</span>
 						{/if}
 					</div>
-					<div class="flex flex-wrap items-center gap-x-1 text-sm text-muted">
+					<div class="flex flex-wrap items-center gap-x-1.5 text-sm text-muted sm:pl-12">
 						<span>{e.mainExamer}</span>
 						{#if isNonFK07(e)}<span
 								class="badge badge-neutral badge-xs"
@@ -700,9 +716,12 @@
 							>
 								{e.examerFk}
 							</span>{/if}
-						<span class="text-faint">· {e.examTypeFull} ·</span>
+						<!-- The ZPA type often ends in the duration, which follows anyway. -->
+						<span>
+							· {e.duration > 0 ? e.examTypeFull?.replace(/\s*\d+ Minuten$/, '') : e.examTypeFull}
+						</span>
 						{#if e.duration > 0}
-							<span class="tabular-nums text-faint">{e.duration} min</span>
+							<span class="tabular-nums">· {e.duration} min</span>
 						{:else if e.durationOverride > 0}
 							<span
 								class="badge badge-success badge-sm tabular-nums"
@@ -735,18 +754,16 @@
 								setzen
 							</WriteButton>
 						{/if}
-					</div>
-					<div class="mt-1 flex flex-wrap items-center gap-1">
-						{#each e.groups ?? [] as g}
-							<span class="badge badge-ghost badge-xs">{g}</span>
-						{/each}
+						{#if e.groups?.length}<span>· {e.groups.join(', ')}</span>{/if}
 					</div>
 				</div>
 
 				<!-- Constraints kompakt (nur bei „zu planen") -->
 				{#if e.status === 'toPlan'}
 					{@const c = e.constraints}
-					<div class="flex w-72 shrink-0 flex-wrap items-center gap-1 self-stretch text-xs">
+					<div
+						class="flex w-full flex-wrap items-center gap-1.5 sm:pl-48 lg:w-80 lg:shrink-0 lg:pl-0 xl:w-[30rem] text-xs"
+					>
 						<!-- Toggle „nicht von mir geplant" (schließt andere Constraints aus) -->
 						<label
 							class="flex cursor-pointer items-center gap-1"
@@ -818,11 +835,17 @@
 								>
 									Jira ↗
 								</a>{/if}
-							{#if (c?.excludeDays ?? []).length}<span class="badge badge-ghost badge-sm">
-									🚫 {c.excludeDays.map(day).join(', ')}
+							{#if (c?.excludeDays ?? []).length}<span
+									class="text-muted"
+									title="ausgeschlossen: {longDays(c.excludeDays)}"
+								>
+									nicht am {shortDays(c.excludeDays)}
 								</span>{/if}
-							{#if (c?.possibleDays ?? []).length}<span class="badge badge-ghost badge-sm">
-									nur {c.possibleDays.map(day).join(', ')}
+							{#if (c?.possibleDays ?? []).length}<span
+									class="text-muted"
+									title="nur möglich: {longDays(c.possibleDays)}"
+								>
+									nur am {shortDays(c.possibleDays)}
 								</span>{/if}
 							{#each c?.sameSlot ?? [] as a}
 								<button
