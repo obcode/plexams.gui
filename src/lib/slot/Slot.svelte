@@ -168,10 +168,11 @@
 		></div>
 	{/if}
 	<div class="relative z-10">
-		<div class="flex justify-between">
-			{#if !forbiddenSlot}
-				<div class="badge gap-2 m-1">{mkDateShort(day.date)}, {time.start}</div>
-			{/if}
+		<!-- Date and time stand in the head of the grid; here only as a tooltip. -->
+		<div
+			class="flex min-h-7 justify-between"
+			title={forbiddenSlot ? undefined : `${mkDateShort(day.date)}, ${time.start}`}
+		>
 			{#if selectedExam != null && selectedExam !== -1 && !forbiddenSlot}
 				<button
 					class="btn btn-primary btn-xs m-1"
@@ -182,10 +183,12 @@
 				</button>
 			{/if}
 			{#if exams.length > 0}
-				<div class="flex justify-end">
+				<div class="ml-auto flex justify-end">
 					{#if count > 0}
 						<div
-							class="badge {badgeColor(count)} gap-2 m-1 rounded-lg border-black"
+							class="badge {badgeColor(
+								count
+							)} gap-2 m-1 rounded-md border-transparent font-semibold"
 							title="Studierende aller eigenen Prüfungen im Slot. Die Farbe zeigt den kritischeren Wert von R- und T-Bau (über 80 % gelb, überbucht rot)."
 						>
 							{count}

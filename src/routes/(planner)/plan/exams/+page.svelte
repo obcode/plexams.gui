@@ -738,7 +738,7 @@
 			</label>
 			{#if jointPrograms.length > 0}
 				<div
-					class="flex items-center gap-1 {view === 'zeit' ? 'opacity-40' : ''}"
+					class="flex flex-wrap items-center gap-1 {view === 'zeit' ? 'opacity-40' : ''}"
 					title={view === 'zeit' ? 'in der Zeitansicht ohne Wirkung' : undefined}
 				>
 					<span class="text-sm text-muted">reservierte Zeiten zeigen:</span>
@@ -910,7 +910,9 @@
 								>
 									<thead>
 										<tr>
-											<th class="w-16 bg-base-200"></th>
+											<!-- The cells carry no date or time of their own, so the time column
+											     stays visible while scrolling sideways. -->
+											<th class="sticky left-0 z-20 w-16 bg-base-200"></th>
 											{#each weeks.cols as wd}
 												{@const d = w.byWd.get(wd)}
 												<th class="bg-base-200 text-center">
@@ -927,7 +929,9 @@
 									<tbody>
 										{#each data.semesterConfig.starttimes as time}
 											<tr>
-												<td class="bg-base-200 text-center align-top text-xs tabular-nums">
+												<td
+													class="sticky left-0 z-20 bg-base-200 text-center align-top text-xs tabular-nums"
+												>
 													<div class="font-semibold">{time.start.slice(0, 5)}</div>
 												</td>
 												{#each weeks.cols as wd}
