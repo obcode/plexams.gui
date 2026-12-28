@@ -29,12 +29,12 @@
 
 			{#if notFound}
 				<h1 class="card-title text-2xl">Seite nicht gefunden</h1>
-				<p class="text-base-content/70">
+				<p class="text-muted">
 					Die Adresse <span class="font-mono">{page.url.pathname}</span> gibt es nicht (mehr).
 				</p>
 			{:else}
 				<h1 class="card-title text-2xl">Da ist etwas schiefgegangen</h1>
-				<p class="text-base-content/70">
+				<p class="text-muted">
 					{page.error?.message ?? 'Unerwarteter Fehler.'}
 				</p>
 			{/if}
@@ -44,7 +44,7 @@
 				     Meldung wird: die Prüfungsplanung findet den Bericht darüber
 				     wieder. -->
 				<div class="mt-2 text-sm">
-					<span class="text-base-content/60">Referenz:</span>
+					<span class="text-muted">Referenz:</span>
 					<span class="font-mono select-all">{eventId}</span>
 				</div>
 			{/if}

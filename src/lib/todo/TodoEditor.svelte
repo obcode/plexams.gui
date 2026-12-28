@@ -89,7 +89,7 @@
 		<h2 class="text-lg font-semibold">{initial ? 'Todo bearbeiten' : 'Neues Todo'}</h2>
 		<div class="mt-3 flex flex-col gap-3">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Titel</span>
+				<span class="text-xs font-medium text-muted">Titel</span>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					type="text"
@@ -102,7 +102,7 @@
 
 			<div class="flex flex-col gap-1">
 				<div class="flex items-center justify-between">
-					<span class="text-xs font-medium text-base-content/60">Beschreibung (Markdown)</span>
+					<span class="text-xs font-medium text-muted">Beschreibung (Markdown)</span>
 					<div role="tablist" class="tabs tabs-box tabs-xs">
 						<button
 							role="tab"
@@ -125,7 +125,7 @@
 						{#if description.trim()}
 							<Markdown src={description} />
 						{:else}
-							<span class="text-sm text-base-content/40">(leer)</span>
+							<span class="text-sm text-faint">(leer)</span>
 						{/if}
 					</div>
 				{:else}
@@ -138,7 +138,7 @@
 
 			<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Priorität</span>
+					<span class="text-xs font-medium text-muted">Priorität</span>
 					<select class="select select-bordered select-sm" bind:value={priority}>
 						{#each ['HIGH', 'NORMAL', 'LOW'] as p}
 							<option value={p}>{PRIORITY_LABEL[p]}</option>
@@ -146,11 +146,11 @@
 					</select>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Fällig am</span>
+					<span class="text-xs font-medium text-muted">Fällig am</span>
 					<input type="date" class="input input-bordered input-sm" bind:value={dueDate} />
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Labels (mit Komma)</span>
+					<span class="text-xs font-medium text-muted">Labels (mit Komma)</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm"
@@ -169,14 +169,14 @@
 			<label class="flex cursor-pointer items-center gap-2">
 				<input type="checkbox" class="checkbox checkbox-sm" bind:checked={recurring} />
 				<span class="text-sm">
-					jedes Semester <span class="text-base-content/50">
+					jedes Semester <span class="text-faint">
 						(wird bei der Übernahme ins nächste Semester wieder geöffnet)
 					</span>
 				</span>
 			</label>
 
 			<div class="flex flex-col gap-2">
-				<span class="text-xs font-medium text-base-content/60">Verknüpft mit</span>
+				<span class="text-xs font-medium text-muted">Verknüpft mit</span>
 				{#if links.length}
 					<div class="flex flex-wrap gap-1">
 						{#each links as link (link.kind + ':' + link.key)}
@@ -185,7 +185,7 @@
 					</div>
 				{/if}
 				<LinkPicker onpick={addLink} />
-				<span class="text-xs text-base-content/40">
+				<span class="text-xs text-faint">
 					Geprüft wird beim Speichern — eine unbekannte Prüfung o. Ä. wird dann abgelehnt.
 				</span>
 			</div>

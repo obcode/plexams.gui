@@ -193,7 +193,7 @@
 	<div class="flex flex-wrap items-baseline gap-2">
 		<h2 class="text-xl font-semibold">Konflikte des aktuellen Plans</h2>
 		<span class="badge badge-primary badge-lg tabular-nums">{working.length}</span>
-		{#if sourceLabel}<span class="text-xs text-base-content/50">{sourceLabel}</span>{/if}
+		{#if sourceLabel}<span class="text-xs text-faint">{sourceLabel}</span>{/if}
 	</div>
 
 	{#if loadError}
@@ -210,8 +210,8 @@
 	{/if}
 
 	{#if hasDiff}
-		<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-base-content/60">
-			<span class="font-medium text-base-content/70">Diff zum vorigen Plan:</span>
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+			<span class="font-medium text-muted">Diff zum vorigen Plan:</span>
 			<span class="flex items-center gap-1">
 				<span class="badge badge-error badge-xs">neu</span> hinzugekommen
 			</span>
@@ -256,18 +256,18 @@
 										</span>
 									</td>
 									<td>
-										<div class="font-mono text-xs tabular-nums text-base-content/60">
+										<div class="font-mono text-xs tabular-nums text-muted">
 											{c.ancode1}
 										</div>
 										<div class="font-medium">{c.module1}</div>
-										<div class="text-xs text-base-content/60">{c.mainExamer1}</div>
+										<div class="text-xs text-muted">{c.mainExamer1}</div>
 									</td>
 									<td>
-										<div class="font-mono text-xs tabular-nums text-base-content/60">
+										<div class="font-mono text-xs tabular-nums text-muted">
 											{c.ancode2}
 										</div>
 										<div class="font-medium">{c.module2}</div>
-										<div class="text-xs text-base-content/60">{c.mainExamer2}</div>
+										<div class="text-xs text-muted">{c.mainExamer2}</div>
 									</td>
 									<td class="text-right tabular-nums">{c.studentCount}</td>
 								</tr>
@@ -280,7 +280,7 @@
 	{/if}
 
 	{#if ratable.length}
-		<p class="max-w-3xl text-xs text-base-content/50">
+		<p class="max-w-3xl text-xs text-faint">
 			Nach Schwere sortiert. Studierendenzahl aufklappen, um einen Konflikt <strong>
 				pro Studierendem
 			</strong>
@@ -305,9 +305,9 @@
 					{#if fmtSlot(c.slot1)}<div class="font-semibold tabular-nums">
 							🕐 {fmtSlot(c.slot1)}
 						</div>{/if}
-					<div class="font-mono text-xs tabular-nums text-base-content/60">{c.ancode1}</div>
+					<div class="font-mono text-xs tabular-nums text-muted">{c.ancode1}</div>
 					<div class="font-medium">{c.module1}</div>
-					<div class="text-xs text-base-content/60">{c.mainExamer1}</div>
+					<div class="text-xs text-muted">{c.mainExamer1}</div>
 					{#if c.location1 || c.isRepeaterExam1 || (c.groups1 ?? []).length}
 						<div class="mt-0.5 flex flex-wrap items-center gap-1">
 							{#if c.location1}<span class="badge badge-accent badge-xs" title="Campus">
@@ -327,9 +327,9 @@
 					{#if fmtSlot(c.slot2)}<div class="font-semibold tabular-nums">
 							🕐 {fmtSlot(c.slot2)}
 						</div>{/if}
-					<div class="font-mono text-xs tabular-nums text-base-content/60">{c.ancode2}</div>
+					<div class="font-mono text-xs tabular-nums text-muted">{c.ancode2}</div>
 					<div class="font-medium">{c.module2}</div>
-					<div class="text-xs text-base-content/60">{c.mainExamer2}</div>
+					<div class="text-xs text-muted">{c.mainExamer2}</div>
 					{#if c.location2 || c.isRepeaterExam2 || (c.groups2 ?? []).length}
 						<div class="mt-0.5 flex flex-wrap items-center gap-1">
 							{#if c.location2}<span class="badge badge-accent badge-xs" title="Campus">
@@ -352,7 +352,7 @@
 						title="betroffene Studierende anzeigen"
 					>
 						{c.studentCount}
-						<span class="text-base-content/40">{expanded.has(key) ? '▲' : '▼'}</span>
+						<span class="text-faint">{expanded.has(key) ? '▲' : '▼'}</span>
 					</button>
 				</td>
 				<td>
@@ -360,7 +360,7 @@
 						<div class="flex items-center gap-1">
 							<span class="badge badge-success badge-sm">darf zeitgleich</span>
 							<WriteButton
-								class="btn btn-ghost btn-xs text-error"
+								class="btn btn-ghost btn-xs text-error-ink"
 								disabled={busy === `s${key}`}
 								title="zurücknehmen"
 								onclick={() => removeShare(c.ancode1, c.ancode2)}
@@ -384,7 +384,7 @@
 				<tr class="bg-base-200/40">
 					<td colspan="5">
 						<div class="flex flex-col gap-1 py-1">
-							<span class="text-xs font-medium text-base-content/60">
+							<span class="text-xs font-medium text-muted">
 								Betroffene Studierende — „akzeptieren" nimmt nur die Nähe-Strafe dieses:r
 								Studierenden heraus (zeitgleich bleibt hart verboten; nur „darf zeitgleich" hebt das
 								auf). Wiederholer:innen und Paare mit gleichem Slot sind automatisch akzeptiert.
@@ -393,8 +393,8 @@
 								<div
 									class="flex flex-wrap items-center gap-2 text-sm {s.accepted ? 'opacity-60' : ''}"
 								>
-									<span class="w-4 text-center text-success">{s.accepted ? '✓' : ''}</span>
-									<span class="font-mono text-xs tabular-nums text-base-content/50">
+									<span class="w-4 text-center text-success-ink">{s.accepted ? '✓' : ''}</span>
+									<span class="font-mono text-xs tabular-nums text-faint">
 										{s.mtknr}
 									</span>
 									<span>{s.name}</span>
@@ -422,7 +422,7 @@
 											</WriteButton>
 										{:else}
 											<WriteButton
-												class="btn btn-ghost btn-xs text-error"
+												class="btn btn-ghost btn-xs text-error-ink"
 												disabled={busy === `a${key}-${s.mtknr}`}
 												title="doch nicht akzeptieren — Nähe-Strafe für diese:n Studierende:n wieder aktivieren"
 												onclick={() => decide(c, s, 'VETO')}
@@ -433,7 +433,7 @@
 									{:else if s.decision === 'ACCEPT'}
 										<span class="badge badge-success badge-xs">akzeptiert</span>
 										<WriteButton
-											class="btn btn-ghost btn-xs text-error"
+											class="btn btn-ghost btn-xs text-error-ink"
 											disabled={busy === `a${key}-${s.mtknr}`}
 											onclick={() => clearDecision(c, s)}
 										>
@@ -450,7 +450,7 @@
 									{/if}
 								</div>
 							{:else}
-								<span class="text-sm text-base-content/50">— keine Studierenden gelistet</span>
+								<span class="text-sm text-faint">— keine Studierenden gelistet</span>
 							{/each}
 						</div>
 					</td>
@@ -515,7 +515,7 @@
 	{/if}
 
 	{#if !ratable.length && !infoConflicts.length && !loadError}
-		<div class="text-sm text-base-content/50">Keine Konflikte im aktuellen Plan.</div>
+		<div class="text-sm text-faint">Keine Konflikte im aktuellen Plan.</div>
 	{/if}
 
 	<!-- Nur-Info-Konflikte: beide Prüfungen extern → nichts änderbar -->
@@ -526,7 +526,7 @@
 				<span class="badge badge-ghost badge-sm ml-1 tabular-nums">{infoConflicts.length}</span>
 			</summary>
 			<div class="collapse-content flex flex-col gap-2 opacity-80">
-				<p class="max-w-3xl text-xs text-base-content/50">
+				<p class="max-w-3xl text-xs text-faint">
 					Beide Prüfungen werden von anderen Fakultäten geplant — hier nichts änderbar. (Weitergabe
 					an die zuständigen Planer:innen folgt später.)
 				</p>
@@ -553,11 +553,11 @@
 										{#if fmtSlot(c.slot1)}<div class="font-semibold tabular-nums">
 												🕐 {fmtSlot(c.slot1)}
 											</div>{/if}
-										<div class="font-mono text-xs tabular-nums text-base-content/60">
+										<div class="font-mono text-xs tabular-nums text-muted">
 											{c.ancode1}
 										</div>
 										<div class="font-medium">{c.module1}</div>
-										<div class="text-xs text-base-content/60">{c.mainExamer1}</div>
+										<div class="text-xs text-muted">{c.mainExamer1}</div>
 										{#if c.location1 || c.isRepeaterExam1 || (c.groups1 ?? []).length}
 											<div class="mt-0.5 flex flex-wrap items-center gap-1">
 												{#if c.location1}<span class="badge badge-accent badge-xs" title="Campus">
@@ -579,11 +579,11 @@
 										{#if fmtSlot(c.slot2)}<div class="font-semibold tabular-nums">
 												🕐 {fmtSlot(c.slot2)}
 											</div>{/if}
-										<div class="font-mono text-xs tabular-nums text-base-content/60">
+										<div class="font-mono text-xs tabular-nums text-muted">
 											{c.ancode2}
 										</div>
 										<div class="font-medium">{c.module2}</div>
-										<div class="text-xs text-base-content/60">{c.mainExamer2}</div>
+										<div class="text-xs text-muted">{c.mainExamer2}</div>
 										{#if c.location2 || c.isRepeaterExam2 || (c.groups2 ?? []).length}
 											<div class="mt-0.5 flex flex-wrap items-center gap-1">
 												{#if c.location2}<span class="badge badge-accent badge-xs" title="Campus">
@@ -608,7 +608,7 @@
 											title="betroffene Studierende anzeigen"
 										>
 											{c.studentCount}
-											<span class="text-base-content/40">{expanded.has(key) ? '▲' : '▼'}</span>
+											<span class="text-faint">{expanded.has(key) ? '▲' : '▼'}</span>
 										</button>
 									</td>
 								</tr>
@@ -618,7 +618,7 @@
 											<div class="flex flex-wrap gap-x-4 gap-y-1 py-1 text-sm">
 												{#each c.affectedStudents ?? [] as s}
 													<span>
-														<span class="font-mono text-xs tabular-nums text-base-content/50">
+														<span class="font-mono text-xs tabular-nums text-faint">
 															{s.mtknr}
 														</span>
 														{s.name}
@@ -630,7 +630,7 @@
 														</span>
 													</span>
 												{:else}
-													<span class="text-base-content/50">— keine Studierenden gelistet</span>
+													<span class="text-faint">— keine Studierenden gelistet</span>
 												{/each}
 											</div>
 										</td>
@@ -649,7 +649,7 @@
 		<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 			<summary class="collapse-title text-sm font-medium">
 				Vorschläge „darf zeitgleich" (Parallelsektionen)
-				<span class="font-normal text-base-content/50">· {suggestions.length}</span>
+				<span class="font-normal text-faint">· {suggestions.length}</span>
 			</summary>
 			<div class="collapse-content">
 				<div class="overflow-x-auto rounded-lg border border-base-200">
@@ -662,18 +662,18 @@
 								{@const key = pairKey(s.ancode1, s.ancode2)}
 								<tr class="hover">
 									<td>
-										<span class="font-mono text-xs tabular-nums text-base-content/60">
+										<span class="font-mono text-xs tabular-nums text-muted">
 											{s.ancode1}
 										</span>
 										{s.module1}
-										<span class="text-xs text-base-content/50">· {s.mainExamer1}</span>
+										<span class="text-xs text-faint">· {s.mainExamer1}</span>
 									</td>
 									<td>
-										<span class="font-mono text-xs tabular-nums text-base-content/60">
+										<span class="font-mono text-xs tabular-nums text-muted">
 											{s.ancode2}
 										</span>
 										{s.module2}
-										<span class="text-xs text-base-content/50">· {s.mainExamer2}</span>
+										<span class="text-xs text-faint">· {s.mainExamer2}</span>
 									</td>
 									<td class="text-right">
 										<WriteButton
@@ -698,7 +698,7 @@
 		<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 			<summary class="collapse-title text-sm font-medium">
 				Bestätigt „darf zeitgleich"
-				<span class="font-normal text-base-content/50">· {shareList.length}</span>
+				<span class="font-normal text-faint">· {shareList.length}</span>
 			</summary>
 			<div class="collapse-content">
 				<div class="flex flex-col gap-1">
@@ -706,13 +706,13 @@
 						{@const key = pairKey(s.ancode1, s.ancode2)}
 						<div class="flex flex-wrap items-center gap-2 text-sm">
 							<span class="badge badge-success badge-sm">zeitgleich erlaubt</span>
-							<span class="font-mono tabular-nums text-base-content/60">{s.ancode1}</span>
+							<span class="font-mono tabular-nums text-muted">{s.ancode1}</span>
 							<span>{s.module1}</span>
-							<span class="text-base-content/40">↔</span>
-							<span class="font-mono tabular-nums text-base-content/60">{s.ancode2}</span>
+							<span class="text-faint">↔</span>
+							<span class="font-mono tabular-nums text-muted">{s.ancode2}</span>
 							<span>{s.module2}</span>
 							<WriteButton
-								class="btn btn-ghost btn-xs text-error"
+								class="btn btn-ghost btn-xs text-error-ink"
 								disabled={busy === `s${key}`}
 								onclick={() => removeShare(s.ancode1, s.ancode2)}
 							>
@@ -730,7 +730,7 @@
 		<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 			<summary class="collapse-title text-sm font-medium">
 				Entscheidungen (pro Studierendem)
-				<span class="font-normal text-base-content/50">· {decisions.length}</span>
+				<span class="font-normal text-faint">· {decisions.length}</span>
 			</summary>
 			<div class="collapse-content">
 				<div class="overflow-x-auto rounded-lg border border-base-200">
@@ -748,7 +748,7 @@
 								<tr>
 									<td class="font-mono tabular-nums">{a.ancode1}</td>
 									<td class="font-mono tabular-nums">{a.ancode2}</td>
-									<td class="font-mono text-sm tabular-nums text-base-content/60">{a.mtknr}</td>
+									<td class="font-mono text-sm tabular-nums text-muted">{a.mtknr}</td>
 									<td>
 										<span
 											class="badge badge-sm {a.decision === 'VETO'

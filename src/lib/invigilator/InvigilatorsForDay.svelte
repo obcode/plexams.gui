@@ -51,7 +51,7 @@
 >
 	<div>Verfügbare Aufsichten</div>
 	{#if loadError}
-		<div class="text-xs text-error">Aufsichten nicht ladbar: {loadError}</div>
+		<div class="text-xs text-error-ink">Aufsichten nicht ladbar: {loadError}</div>
 	{/if}
 	<div
 		class=" w-full border-solid border-2 border-black bg-green-300 mb-2 p-8 rounded-lg shadow-xl text-center"

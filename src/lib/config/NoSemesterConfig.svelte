@@ -8,7 +8,7 @@
 		<div class="card-body items-center gap-3 text-center">
 			<div class="text-5xl">🗓️</div>
 			<h2 class="card-title">Noch keine Semester-Konfiguration</h2>
-			<p class="text-sm text-base-content/70">
+			<p class="text-sm text-muted">
 				Für dieses Semester{semester ? ` (${semester})` : ''} ist noch keine Konfiguration hinterlegt.
 				Lege sie an, um mit der Planung zu beginnen.
 			</p>
@@ -16,7 +16,7 @@
 				<a class="btn btn-primary btn-sm" href="/config">Konfiguration anlegen</a>
 				<a class="btn btn-ghost btn-sm" href="/config/new">Neues Semester anlegen</a>
 			</div>
-			<p class="text-xs text-base-content/40">Alternativ über das plexams-CLI initialisieren.</p>
+			<p class="text-xs text-faint">Alternativ über das plexams-CLI initialisieren.</p>
 		</div>
 	</div>
 </div>

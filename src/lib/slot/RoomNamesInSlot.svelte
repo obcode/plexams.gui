@@ -24,7 +24,7 @@
 			{roomNames.length}
 			{roomNames.length == 1 ? 'Raum' : 'Räume'}
 		</div>
-		<ul class="mt-1 text-base-content/70">
+		<ul class="mt-1 text-muted">
 			{#each roomNames as roomName}
 				<li>{roomName}</li>
 			{/each}

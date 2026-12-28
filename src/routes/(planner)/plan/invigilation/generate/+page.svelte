@@ -206,7 +206,7 @@
 			<span class="badge badge-warning">speichert</span>
 		{/if}
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Hier teilt Plexams für jeden Raum und jede Prüfungszeit eine Aufsicht ein, dazu die
 		Reserveaufsichten. Es hält sich an Sperrtage, eigene Prüfungen und die Aufsichts-Vorgaben und
 		verteilt die Minuten so, dass jede Person etwa ihr Soll leistet und an möglichst wenigen Tagen
@@ -215,7 +215,7 @@
 		bisherige Einteilung; vorgeplante Aufsichten bleiben, wo sie sind. Danach „Aufsichten
 		validieren“.
 		<a
-			class="link link-hover whitespace-nowrap text-base-content/50"
+			class="link link-hover whitespace-nowrap text-faint"
 			href="/hilfe#schritt-invigilationsAssigned"
 		>
 			Mehr dazu in der Hilfe →
@@ -225,7 +225,7 @@
 	<!-- Eingaben -->
 	<div class="flex flex-wrap items-start gap-6 rounded-lg border border-base-300 bg-base-100 p-4">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Probelauf oder speichern</span>
+			<span class="text-xs font-medium text-muted">Probelauf oder speichern</span>
 			<label class="label cursor-pointer justify-start gap-3 px-0">
 				<input
 					type="checkbox"
@@ -240,7 +240,7 @@
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Startwert (Seed)</span>
+			<span class="text-xs font-medium text-muted">Startwert (Seed)</span>
 			<input
 				type="number"
 				class="input input-bordered input-sm w-24"
@@ -252,7 +252,7 @@
 
 		<div class="flex flex-col gap-1">
 			<div class="flex items-baseline justify-between gap-3">
-				<span class="text-xs font-medium text-base-content/60">Durchläufe</span>
+				<span class="text-xs font-medium text-muted">Durchläufe</span>
 				<span class="text-sm font-semibold tabular-nums">{fmt(iterations)}</span>
 			</div>
 			<input
@@ -264,7 +264,7 @@
 				bind:value={iterations}
 				disabled={running}
 			/>
-			<div class="flex justify-between text-[10px] text-base-content/50">
+			<div class="flex justify-between text-[10px] text-faint">
 				<span>{fmt(ITER_MIN)}</span>
 				<span>{fmt(ITER_MAX)}</span>
 			</div>
@@ -275,10 +275,10 @@
 	<details class="collapse collapse-arrow border border-base-300 bg-base-100">
 		<summary class="collapse-title text-sm font-medium">
 			⚙️ Feineinstellung
-			<span class="font-normal text-base-content/50">· gilt für alle Semester</span>
+			<span class="font-normal text-faint">· gilt für alle Semester</span>
 		</summary>
 		<div class="collapse-content flex flex-col gap-4">
-			<div class="text-xs text-base-content/50">
+			<div class="text-xs text-faint">
 				Diese Werte gelten für alle Läufe dieser Seite; die Voreinstellungen passen in der Regel.
 				Die „Durchläufe“ oben (Schieberegler) gelten für diesen einen Lauf. Die Gewichte des
 				Terminplans stehen unter „Terminplan generieren“, die der Vorplanung auf der
@@ -309,7 +309,7 @@
 		{#if current && current.progress}
 			<div class="flex flex-1 items-center gap-3">
 				<progress class="progress progress-primary w-48" value={progressPct} max="100"></progress>
-				<span class="text-xs tabular-nums text-base-content/70">
+				<span class="text-xs tabular-nums text-muted">
 					{fmt(current.progress.iteration)} / {fmt(current.progress.total)} · Strafpunkte {current.progress.bestCost?.toFixed?.(
 						2
 					) ?? current.progress.bestCost} · offen {current.progress.unfilled} ·
@@ -332,7 +332,7 @@
 		style="background:#1e1e2e; color:#d4d4d4"
 	>
 		{#if !lines.length && !current && !running}
-			<div class="text-base-content/40" style="color:#6c7086">
+			<div class="text-faint" style="color:#6c7086">
 				Bereit. „Einteilung starten“ drücken; hier erscheint dann der Verlauf.
 			</div>
 		{/if}
@@ -361,7 +361,7 @@
 		<div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
 			{#each [{ label: 'Startwert', value: report.seed }, { label: 'Durchläufe', value: fmt(report.iterations) }, { label: 'davon gelaufen', value: fmt(report.iterationsRun) }, { label: 'früh gestoppt', value: report.stoppedEarly ? 'ja' : 'nein' }] as stat}
 				<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-					<div class="text-xs leading-tight text-base-content/60">{stat.label}</div>
+					<div class="text-xs leading-tight text-muted">{stat.label}</div>
 					<div class="text-lg font-semibold tabular-nums">{stat.value}</div>
 				</div>
 			{/each}
@@ -383,18 +383,18 @@
 					</span>
 				</div>
 				<div class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm tabular-nums">
-					<span class="text-base-content/60">Aufsichten</span>
+					<span class="text-muted">Aufsichten</span>
 					<span class="text-right">{report.balance.invigilators}</span>
-					<span class="text-base-content/60">Toleranz</span>
+					<span class="text-muted">Toleranz</span>
 					<span class="text-right">±{report.balance.toleranceMin} Min.</span>
-					<span class="text-base-content/60">in Toleranz</span>
-					<span class="text-right text-success">{report.balance.withinTolerance}</span>
-					<span class="text-base-content/60">darüber</span>
-					<span class="text-right text-warning">
+					<span class="text-muted">in Toleranz</span>
+					<span class="text-right text-success-ink">{report.balance.withinTolerance}</span>
+					<span class="text-muted">darüber</span>
+					<span class="text-right text-warning-ink">
 						{report.balance.over} (max {report.balance.maxOver})
 					</span>
-					<span class="text-base-content/60">darunter</span>
-					<span class="text-right text-warning">
+					<span class="text-muted">darunter</span>
+					<span class="text-right text-warning-ink">
 						{report.balance.under} (max {report.balance.maxUnder})
 					</span>
 				</div>
@@ -416,11 +416,13 @@
 						</span>
 					</div>
 					<div class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm tabular-nums">
-						<span class="text-base-content/60">zu besetzen</span>
+						<span class="text-muted">zu besetzen</span>
 						<span class="text-right">{report.coverage.positions}</span>
-						<span class="text-base-content/60">unbesetzt</span>
+						<span class="text-muted">unbesetzt</span>
 						<span
-							class="text-right {report.coverage.unfilled === 0 ? 'text-success' : 'text-error'}"
+							class="text-right {report.coverage.unfilled === 0
+								? 'text-success-ink'
+								: 'text-error-ink'}"
 						>
 							{report.coverage.unfilled}
 						</span>
@@ -429,22 +431,24 @@
 
 				<div class="rounded-lg border border-base-300 bg-base-100 p-4">
 					<div class="mb-3 font-medium">
-						Minuten <span class="text-xs text-base-content/50">
+						Minuten <span class="text-xs text-faint">
 							(±{report.minutes.toleranceMin})
 						</span>
 					</div>
 					<div class="grid grid-cols-3 gap-2 text-center text-sm tabular-nums">
 						<div class="rounded bg-success/10 p-2">
-							<div class="text-lg font-semibold text-success">{report.minutes.withinTolerance}</div>
-							<div class="text-[10px] text-base-content/60">in Toleranz</div>
+							<div class="text-lg font-semibold text-success-ink">
+								{report.minutes.withinTolerance}
+							</div>
+							<div class="text-[10px] text-muted">in Toleranz</div>
 						</div>
 						<div class="rounded bg-warning/10 p-2">
-							<div class="text-lg font-semibold text-warning">{report.minutes.over}</div>
-							<div class="text-[10px] text-base-content/60">darüber</div>
+							<div class="text-lg font-semibold text-warning-ink">{report.minutes.over}</div>
+							<div class="text-[10px] text-muted">darüber</div>
 						</div>
 						<div class="rounded bg-info/10 p-2">
-							<div class="text-lg font-semibold text-info">{report.minutes.under}</div>
-							<div class="text-[10px] text-base-content/60">darunter</div>
+							<div class="text-lg font-semibold text-info-ink">{report.minutes.under}</div>
+							<div class="text-[10px] text-muted">darunter</div>
 						</div>
 					</div>
 				</div>
@@ -476,10 +480,10 @@
 										<td class="text-right tabular-nums">{o.open}</td>
 										<td
 											class="text-right tabular-nums {o.percent >= 100
-												? 'text-success'
+												? 'text-success-ink'
 												: o.percent >= 80
-													? 'text-warning'
-													: 'text-error'}"
+													? 'text-warning-ink'
+													: 'text-error-ink'}"
 										>
 											{o.percent?.toFixed?.(0) ?? o.percent}%
 										</td>
@@ -489,7 +493,7 @@
 						</table>
 					</div>
 				{:else}
-					<div class="text-sm text-base-content/50">keine</div>
+					<div class="text-sm text-faint">keine</div>
 				{/if}
 			</div>
 
@@ -510,7 +514,7 @@
 						{#each report.softCost.breakdown as b}
 							<div>
 								<div class="flex justify-between text-xs">
-									<span class="text-base-content/70">{b.title ?? b.name}</span>
+									<span class="text-muted">{b.title ?? b.name}</span>
 									<span class="tabular-nums">{b.cost?.toFixed?.(2) ?? b.cost}</span>
 								</div>
 								<progress
@@ -522,7 +526,7 @@
 						{/each}
 					</div>
 				{:else}
-					<div class="text-sm text-base-content/50">keine</div>
+					<div class="text-sm text-faint">keine</div>
 				{/if}
 			</div>
 		</div>
@@ -541,7 +545,7 @@
 										? 'Aufsichten in Räumen mit Nachteilsausgleich'
 										: f.kind}
 							</span>
-							<span class="text-xs text-base-content/50">Σ {f.total} · max {f.max}</span>
+							<span class="text-xs text-faint">Σ {f.total} · max {f.max}</span>
 						</div>
 						<div class="flex flex-col gap-1">
 							{#each f.buckets as bucket}
@@ -550,7 +554,7 @@
 									1
 								)}
 								<div class="flex items-center gap-2 text-xs">
-									<span class="w-8 text-right tabular-nums text-base-content/60">
+									<span class="w-8 text-right tabular-nums text-muted">
 										{bucket.count}×
 									</span>
 									<div class="h-4 flex-1 overflow-hidden rounded bg-base-200">
@@ -559,7 +563,7 @@
 											style="width: {(bucket.invigilators / maxInv) * 100}%"
 										></div>
 									</div>
-									<span class="w-10 tabular-nums text-base-content/70">{bucket.invigilators}</span>
+									<span class="w-10 tabular-nums text-muted">{bucket.invigilators}</span>
 								</div>
 							{/each}
 						</div>

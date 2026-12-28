@@ -124,10 +124,10 @@
 		<h1 class="text-2xl font-semibold">Räume</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.rooms.length}</span>
 		{#if rooms.length !== data.rooms.length}
-			<span class="text-sm text-base-content/60">{rooms.length} angezeigt</span>
+			<span class="text-sm text-muted">{rooms.length} angezeigt</span>
 		{/if}
 		<span
-			class="text-sm text-base-content/60 tabular-nums"
+			class="text-sm text-muted tabular-nums"
 			title="Summe der Plätze aller Räume, die die Filter gerade anzeigen"
 		>
 			{totalSeats} Plätze{#if activeFlags.has('seb')}, davon {totalSebSeats} SEB-Plätze{/if}
@@ -135,7 +135,7 @@
 		<div class="flex-1"></div>
 		<button class="btn btn-primary btn-sm gap-2" onclick={openAdd}>+ Neuer Raum</button>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Alle Räume, die Plexams für Prüfungen verwenden kann, mit Plätzen und Eigenschaften (zum
 		Beispiel
 		<Term id="exahm" />, <Term id="seb" />, Labor, Steckdosen). Die Liste gilt für alle Semester.
@@ -160,7 +160,7 @@
 
 		<div class="h-6 w-px bg-base-300"></div>
 
-		<span class="text-xs text-base-content/50">Eigenschaften:</span>
+		<span class="text-xs text-faint">Eigenschaften:</span>
 		{#each FEATURES as f}
 			<button
 				class="btn btn-sm {activeFlags.has(f.key) ? 'btn-primary' : 'btn-outline'}"
@@ -184,7 +184,7 @@
 		</select>
 	</div>
 
-	<p class="text-xs text-base-content/50">
+	<p class="text-xs text-faint">
 		Eine Deaktivierung wirkt erst beim nächsten Vorbereiten der Räume-für-Slots; bereits verplante
 		Räume bleiben.
 	</p>
@@ -267,7 +267,7 @@
 									disabled={page.data?.readOnly}
 									onchange={() => toggleRoom(room)}
 								/>
-								<span class="text-xs {room.deactivated ? 'text-error' : 'text-success'}">
+								<span class="text-xs {room.deactivated ? 'text-error-ink' : 'text-success-ink'}">
 									{room.deactivated ? 'inaktiv' : 'aktiv'}
 								</span>
 							</label>

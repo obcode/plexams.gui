@@ -31,7 +31,7 @@
 
 <div class="mx-2 mt-4 mb-3 flex flex-col gap-2">
 	<h1 class="text-2xl font-semibold">Prüfende mit zu planenden Prüfungen</h1>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Alle Prüfenden, die in diesem Semester mindestens eine zu planende Prüfung haben, mit ihren
 		Prüfungen. Die Liste hilft beim Abgleich: Wer muss angeschrieben werden, und wer gehört nicht
 		zur eigenen Fakultät (<Term id="fk" />) oder ist <Term id="lba">Lehrbeauftragte:r</Term>? Ändern

@@ -96,7 +96,7 @@
 </script>
 
 <h1 class="mt-4 text-2xl font-semibold">Zugang zum Portal</h1>
-<p class="mt-1 text-sm text-base-content/70">
+<p class="mt-1 text-sm text-muted">
 	Wer ins Portal für Prüfende kommt: automatisch alle, deren SSO-Adresse zu einer Person im ZPA
 	passt. Hier lassen sich Ausnahmen pflegen.
 </p>
@@ -111,7 +111,7 @@
 	<section class="mt-6">
 		<h2 class="text-lg font-medium">Wer käme nicht hinein? ({data.accessIdentityReport.length})</h2>
 		{#if data.accessIdentityReport.length === 0}
-			<p class="mt-1 text-sm text-base-content/70">Keine Auffälligkeiten im aktiven Semester.</p>
+			<p class="mt-1 text-sm text-muted">Keine Auffälligkeiten im aktiven Semester.</p>
 		{:else}
 			<div class="mt-2 overflow-x-auto">
 				<table class="table table-sm">
@@ -149,7 +149,7 @@
 
 	<section class="mt-8" id="alias-form">
 		<h2 class="text-lg font-medium">Aliase</h2>
-		<p class="mt-1 text-sm text-base-content/70">
+		<p class="mt-1 text-sm text-muted">
 			Für Personen, deren SSO-Adresse nicht der Adresse im ZPA entspricht.
 		</p>
 		<form class="mt-2 flex flex-wrap gap-2" onsubmit={(e) => (e.preventDefault(), addAlias())}>
@@ -178,7 +178,7 @@
 				{#each data.loginAliases as a (a.email + a.teacherID)}
 					<li class="flex flex-wrap items-center gap-x-3 text-sm">
 						<span class="font-mono">{a.email}</span> → {a.teacherName || `ZPA-ID ${a.teacherID}`}
-						{#if a.note}<span class="text-base-content/60">({a.note})</span>{/if}
+						{#if a.note}<span class="text-muted">({a.note})</span>{/if}
 						<button class="btn btn-ghost btn-xs" disabled={busy} onclick={() => removeAlias(a)}>
 							Entfernen
 						</button>
@@ -190,17 +190,17 @@
 
 	<section class="mt-8">
 		<h2 class="text-lg font-medium">Zuletzt abgewiesen</h2>
-		<p class="mt-1 text-sm text-base-content/70">
+		<p class="mt-1 text-sm text-muted">
 			Kennungen, die seit dem letzten Neustart nicht hineinkamen – meist fehlt ein Alias.
 		</p>
 		{#if data.rejectedLogins.length === 0}
-			<p class="mt-1 text-sm text-base-content/70">Keine.</p>
+			<p class="mt-1 text-sm text-muted">Keine.</p>
 		{:else}
 			<ul class="mt-2 flex flex-col gap-1">
 				{#each data.rejectedLogins as r (r.email)}
 					<li class="flex flex-wrap items-center gap-x-3 text-sm">
 						<span class="font-mono">{r.email}</span>
-						<span class="text-base-content/60">{r.count}× · zuletzt {formatBerlin(r.at)}</span>
+						<span class="text-muted">{r.count}× · zuletzt {formatBerlin(r.at)}</span>
 						<button class="btn btn-ghost btn-xs" onclick={() => prefillAlias(r.email)}>
 							Als Alias…
 						</button>
@@ -231,7 +231,7 @@
 								.map((/** @type {any} */ t) => `${t.fullname || '?'} (${t.id})`)
 								.join(', ')}
 				</div>
-				{#if probe.blocked}<div class="text-error">Portalzugang gesperrt</div>{/if}
+				{#if probe.blocked}<div class="text-error-ink">Portalzugang gesperrt</div>{/if}
 				<div>Portal: <strong>{probe.portalAccess ? 'Zugang' : 'kein Zugang'}</strong></div>
 			</div>
 		{/if}
@@ -258,7 +258,7 @@
 				{#each data.portalLoginBlocks as b (b.email)}
 					<li class="flex flex-wrap items-center gap-x-3 text-sm">
 						<span class="font-mono">{b.email}</span>
-						{#if b.reason}<span class="text-base-content/60">{b.reason}</span>{/if}
+						{#if b.reason}<span class="text-muted">{b.reason}</span>{/if}
 						<button class="btn btn-ghost btn-xs" disabled={busy} onclick={() => removeBlock(b)}>
 							Aufheben
 						</button>
@@ -282,7 +282,7 @@
 								<td class="font-mono text-xs">{t.ownerEmail}</td>
 								<td>
 									{t.description}
-									<span class="font-mono text-xs text-base-content/60">{t.id}</span>
+									<span class="font-mono text-xs text-muted">{t.id}</span>
 								</td>
 								<td>{t.scope === 'WRITE' ? 'eintragen' : 'lesen'}</td>
 								<td class="text-xs">
@@ -293,7 +293,7 @@
 								<td>
 									{#if !t.revokedAt}
 										<button
-											class="btn btn-ghost btn-xs text-error"
+											class="btn btn-ghost btn-xs text-error-ink"
 											disabled={busy}
 											onclick={() => revoke(t)}
 										>

@@ -38,7 +38,7 @@
 	<!-- Parameter für die Konflikt-Prüfung -->
 	<div class="flex flex-wrap items-end gap-6 rounded-lg border border-base-300 bg-base-100 p-4">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Welche Konflikte zeigen?</span>
+			<span class="text-xs font-medium text-muted">Welche Konflikte zeigen?</span>
 			<label class="label cursor-pointer justify-start gap-3 px-0">
 				<input
 					type="checkbox"
@@ -50,7 +50,7 @@
 					{onlyPlannedByMe ? 'nur Konflikte, die wir lösen können' : 'alle Konflikte'}
 				</span>
 			</label>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				{onlyPlannedByMe
 					? 'Konflikte zwischen zwei Prüfungen, die beide eine andere Fakultät terminiert, sind ausgeblendet: daran können wir nichts ändern. Alles mit mindestens einer eigenen Prüfung bleibt sichtbar.'
 					: 'Zeigt zusätzlich Konflikte zwischen zwei Prüfungen, die beide eine andere Fakultät terminiert. Lösen kann die nur die andere Fakultät.'}
@@ -58,9 +58,7 @@
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">
-				Nur Konflikte einer Prüfung zeigen
-			</span>
+			<span class="text-xs font-medium text-muted"> Nur Konflikte einer Prüfung zeigen </span>
 			<select
 				class="select select-bordered select-sm w-full sm:w-96"
 				bind:value={ancode}

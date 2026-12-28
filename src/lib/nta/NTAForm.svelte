@@ -140,7 +140,7 @@
 <div class="flex flex-col gap-3">
 	<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Name</span>
+			<span class="text-xs font-medium text-muted">Name</span>
 			<input
 				type="text"
 				placeholder="Name, Vorname"
@@ -150,21 +150,19 @@
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">E-Mail</span>
+			<span class="text-xs font-medium text-muted">E-Mail</span>
 			<input
 				type="email"
 				placeholder="username@hm.edu"
 				class="input input-bordered input-sm {emailError ? 'input-error' : ''}"
 				bind:value={form.email}
 			/>
-			{#if emailError}<span class="text-xs text-error">{emailError}</span>{/if}
+			{#if emailError}<span class="text-xs text-error-ink">{emailError}</span>{/if}
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">
-				Matrikelnummer {#if mode === 'edit'}<span class="text-base-content/40">
-						(gesperrt)
-					</span>{/if}
+			<span class="text-xs font-medium text-muted">
+				Matrikelnummer {#if mode === 'edit'}<span class="text-faint"> (gesperrt) </span>{/if}
 			</span>
 			<input
 				type="text"
@@ -175,11 +173,11 @@
 				readonly={mode === 'edit'}
 				class:input-disabled={mode === 'edit'}
 			/>
-			{#if mtknrError}<span class="text-xs text-error">{mtknrError}</span>{/if}
+			{#if mtknrError}<span class="text-xs text-error-ink">{mtknrError}</span>{/if}
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Studiengang</span>
+			<span class="text-xs font-medium text-muted">Studiengang</span>
 			<input
 				type="text"
 				placeholder="Studiengang"
@@ -190,7 +188,7 @@
 	</div>
 
 	<label class="flex flex-col gap-1">
-		<span class="text-xs font-medium text-base-content/60">Kompensation</span>
+		<span class="text-xs font-medium text-muted">Kompensation</span>
 		<textarea
 			class="textarea textarea-bordered"
 			placeholder="Kompensation"
@@ -198,7 +196,7 @@
 	</label>
 
 	<div class="flex flex-col gap-1">
-		<label for="nta-delta-percent" class="text-xs font-medium text-base-content/60">
+		<label for="nta-delta-percent" class="text-xs font-medium text-muted">
 			Verlängerung in %
 		</label>
 		<div class="flex items-center gap-3">
@@ -222,10 +220,10 @@
 			/>
 		</div>
 		{#if percentError}
-			<span class="text-xs text-error">{percentError}</span>
+			<span class="text-xs text-error-ink">{percentError}</span>
 		{/if}
 		<!-- Plexams rounds the extended duration down to whole minutes. -->
-		<span class="text-xs text-base-content/60">
+		<span class="text-xs text-muted">
 			60 → {extended(60)} Min., 90 → {extended(90)} Min. · Ein Drittel mehr Zeit: 34 % eintragen (33 %
 			ergäbe 90 → 119 Min.)
 		</span>
@@ -244,11 +242,11 @@
 
 	<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">mit Bescheid vom</span>
+			<span class="text-xs font-medium text-muted">mit Bescheid vom</span>
 			<input type="date" class="input input-bordered input-sm" bind:value={form.from} />
 		</label>
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">NTA gilt bis</span>
+			<span class="text-xs font-medium text-muted">NTA gilt bis</span>
 			<input
 				type="text"
 				placeholder="Ende"

@@ -45,20 +45,22 @@
 					? 'border-error/40 bg-error/10'
 					: 'border-base-300 bg-base-100'}"
 			>
-				<div class="text-2xl font-semibold tabular-nums {totalErrors > 0 ? 'text-error' : ''}">
+				<div class="text-2xl font-semibold tabular-nums {totalErrors > 0 ? 'text-error-ink' : ''}">
 					{totalErrors}
 				</div>
-				<div class="text-xs text-base-content/60">Fehler gesamt</div>
+				<div class="text-xs text-muted">Fehler gesamt</div>
 			</div>
 			<div
 				class="rounded-lg border px-4 py-2 text-center {totalWarnings > 0
 					? 'border-warning/40 bg-warning/10'
 					: 'border-base-300 bg-base-100'}"
 			>
-				<div class="text-2xl font-semibold tabular-nums {totalWarnings > 0 ? 'text-warning' : ''}">
+				<div
+					class="text-2xl font-semibold tabular-nums {totalWarnings > 0 ? 'text-warning-ink' : ''}"
+				>
 					{totalWarnings}
 				</div>
-				<div class="text-xs text-base-content/60">Warnungen gesamt</div>
+				<div class="text-xs text-muted">Warnungen gesamt</div>
 			</div>
 		</div>
 	</div>

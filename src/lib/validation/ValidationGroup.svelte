@@ -317,7 +317,7 @@
 				onclick={() => collapsible && (open = !open)}
 			>
 				{#if collapsible}
-					<span class="text-base-content/50">{open ? '▾' : '▸'}</span>
+					<span class="text-faint">{open ? '▾' : '▸'}</span>
 				{/if}
 				<span class="text-lg font-semibold">{title}</span>
 				{#if anyRunning}
@@ -325,7 +325,7 @@
 						<span class="loading loading-spinner loading-xs"></span> läuft
 					</span>
 				{:else if allSkipped}
-					<span class="badge badge-ghost text-base-content/60">übersprungen</span>
+					<span class="badge badge-ghost text-muted">übersprungen</span>
 				{:else if allOk}
 					<span class="badge badge-success">✓ OK</span>
 				{:else if allDone}
@@ -340,24 +340,26 @@
 					? 'border-error/40 bg-error/10'
 					: 'border-base-300'}"
 			>
-				<div class="text-2xl font-semibold tabular-nums {totalErrors > 0 ? 'text-error' : ''}">
+				<div class="text-2xl font-semibold tabular-nums {totalErrors > 0 ? 'text-error-ink' : ''}">
 					{totalErrors}
 				</div>
-				<div class="text-xs text-base-content/60">Fehler</div>
+				<div class="text-xs text-muted">Fehler</div>
 			</div>
 			<div
 				class="rounded-lg border px-4 py-2 text-center {totalWarnings > 0
 					? 'border-warning/40 bg-warning/10'
 					: 'border-base-300'}"
 			>
-				<div class="text-2xl font-semibold tabular-nums {totalWarnings > 0 ? 'text-warning' : ''}">
+				<div
+					class="text-2xl font-semibold tabular-nums {totalWarnings > 0 ? 'text-warning-ink' : ''}"
+				>
 					{totalWarnings}
 				</div>
-				<div class="text-xs text-base-content/60">Warnungen</div>
+				<div class="text-xs text-muted">Warnungen</div>
 			</div>
 			<div class="rounded-lg border border-base-300 px-4 py-2 text-center">
-				<div class="text-2xl font-semibold tabular-nums text-base-content/60">{totalInfos}</div>
-				<div class="text-xs text-base-content/60">Infos</div>
+				<div class="text-2xl font-semibold tabular-nums text-muted">{totalInfos}</div>
+				<div class="text-xs text-muted">Infos</div>
 			</div>
 		</div>
 		<div class="flex-1"></div>

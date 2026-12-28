@@ -21,7 +21,7 @@
 	>
 		<a href="/portal" class="text-lg font-semibold">Prüfungsplanung · Portal</a>
 		<span class="grow"></span>
-		<span class="text-sm text-base-content/70">{session?.name || session?.email}</span>
+		<span class="text-sm text-muted">{session?.name || session?.email}</span>
 		{#if session?.isStaff}
 			<a href="/" class="btn btn-ghost btn-sm">Zur Prüfungsplanung</a>
 		{/if}

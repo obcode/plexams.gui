@@ -424,7 +424,7 @@
 		<CsvFormatHint name="joint-exam-list" />
 	</div>
 
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		In <Term id="gemeinsame-studiengaenge">gemeinsamen Studiengängen</Term> schreiben Studierende auch
 		Prüfungen anderer Fakultäten. Diese Prüfungen kennt das <Term id="zpa" /> nicht; du importierst sie
 		hier aus den CSV-Dateien, die die anderen Fakultäten liefern. Anschließend verknüpfst du jede mit
@@ -434,7 +434,7 @@
 	</p>
 
 	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			📄 Verknüpfungen sichern oder einlesen (CSV)
 		</summary>
 		<div class="mt-2">
@@ -465,7 +465,7 @@
 	{/if}
 
 	{#if data.jointExams.length === 0}
-		<div class="text-sm text-base-content/50">
+		<div class="text-sm text-faint">
 			Noch keine Prüfungen gemeinsamer Studiengänge. Importiere oben rechts mit „Prüfungsliste einer
 			Fakultät importieren“ die Datei einer anderen Fakultät.
 		</div>
@@ -476,7 +476,7 @@
 		>
 			{#if faculties.length > 1}
 				<div class="flex flex-wrap items-center gap-1">
-					<span class="text-sm text-base-content/50">Studienfakultät:</span>
+					<span class="text-sm text-faint">Studienfakultät:</span>
 					<button
 						class="badge gap-1 {faculty === '' ? 'badge-primary' : 'badge-ghost'}"
 						onclick={() => (faculty = '')}
@@ -494,7 +494,7 @@
 				</div>
 			{/if}
 			<div class="flex flex-wrap items-center gap-1">
-				<span class="text-sm text-base-content/50">Studiengang:</span>
+				<span class="text-sm text-faint">Studiengang:</span>
 				<button
 					class="badge gap-1 {program === '' ? 'badge-primary' : 'badge-ghost'}"
 					onclick={() => (program = '')}
@@ -522,7 +522,7 @@
 			/>
 			<div class="flex-1"></div>
 			<div class="flex items-center gap-1 text-sm">
-				<span class="text-base-content/50">Sortierung:</span>
+				<span class="text-faint">Sortierung:</span>
 				<button
 					class="badge gap-1 {sortBy === 'ancode' ? 'badge-primary' : 'badge-ghost'}"
 					onclick={() => (sortBy = 'ancode')}
@@ -538,7 +538,7 @@
 			</div>
 		</div>
 
-		<span class="text-xs text-base-content/40">{filtered.length} Prüfungen</span>
+		<span class="text-xs text-faint">{filtered.length} Prüfungen</span>
 
 		{#each sections as section (section.faculty)}
 			{#if faculties.length > 1}
@@ -576,7 +576,7 @@
 									</div>
 								</td>
 								<td class="text-sm">{g.mainExamer}</td>
-								<td class="text-sm text-base-content/70">{g.examType}</td>
+								<td class="text-sm text-muted">{g.examType}</td>
 								<td>
 									<span
 										class="badge badge-sm {g.plannedBy === 'FK07' ? 'badge-info' : 'badge-ghost'}"
@@ -593,7 +593,7 @@
 											{STATUS[g.linkStatus].label}
 										</span>
 									{:else}
-										<span class="text-base-content/30">—</span>
+										<span class="text-faint">—</span>
 									{/if}
 								</td>
 								<td class="tabular-nums">
@@ -607,19 +607,16 @@
 									{#if g.planEntry?.starttime}
 										{dateTime(g.planEntry.starttime)}
 										{#if dNum(g.planEntry.starttime)}
-											<span class="text-base-content/50">
+											<span class="text-faint">
 												({dNum(g.planEntry.starttime)}/{sNum(g.planEntry.starttime)})
 											</span>
 										{:else}
-											<span
-												class="text-base-content/50"
-												title="Zeit außerhalb des Prüfungszeitraums"
-											>
+											<span class="text-faint" title="Zeit außerhalb des Prüfungszeitraums">
 												· außerhalb
 											</span>
 										{/if}
 									{:else}
-										<span class="text-base-content/30">—</span>
+										<span class="text-faint">—</span>
 									{/if}
 								</td>
 								<td class="text-right whitespace-nowrap">
@@ -700,7 +697,7 @@
 		<div class="modal-box max-w-md">
 			<h2 class="text-lg font-semibold">Importierte Prüfungen löschen</h2>
 			<label class="mt-3 flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Studiengang</span>
+				<span class="text-xs font-medium text-muted">Studiengang</span>
 				<select class="select select-bordered select-sm" bind:value={deleteProgram}>
 					<option value="">alle Studiengänge ({data.jointExams.length} Prüfungen)</option>
 					{#each programs as p}
@@ -708,7 +705,7 @@
 					{/each}
 				</select>
 			</label>
-			<p class="mt-3 text-sm text-base-content/70">
+			<p class="mt-3 text-sm text-muted">
 				Löscht die importierten Prüfungen, ihre Verknüpfungen (auch manuell gesetzte) und die daraus
 				angelegten externen Prüfungen samt gesetzter Zeiten. FK07-Prüfungen aus dem ZPA bleiben
 				erhalten. Danach kann die richtige CSV neu importiert werden.
@@ -739,18 +736,18 @@
 	<div class="modal modal-open">
 		<div class="modal-box max-w-md">
 			<h2 class="text-lg font-semibold">Zeit setzen — {timeFor.module}</h2>
-			<p class="text-sm text-base-content/50">
+			<p class="text-sm text-faint">
 				{timeFor.mainExamer} · Primuss {(timeFor.primussList ?? [timeFor.primussAncode]).join(', ')}
 				· ZPA-Ancode
 				{timeFor.ancode} · {(timeFor.programs ?? []).join(', ')} · zuständig {timeFor.plannedBy}
 			</p>
 			<div class="mt-3 flex flex-wrap items-end gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Datum</span>
+					<span class="text-xs font-medium text-muted">Datum</span>
 					<input type="date" class="input input-bordered input-sm" bind:value={tDate} />
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Zeit</span>
+					<span class="text-xs font-medium text-muted">Zeit</span>
 					<input type="time" class="input input-bordered input-sm" bind:value={tTime} />
 				</label>
 			</div>
@@ -775,7 +772,7 @@
 	<div class="modal modal-open">
 		<div class="modal-box max-w-2xl">
 			<h2 class="text-lg font-semibold">ZPA-Verknüpfung — {linkFor.module}</h2>
-			<p class="text-sm text-base-content/50">
+			<p class="text-sm text-faint">
 				{linkFor.mainExamer} · Primuss {linkFor.primussList.join(', ')} · {linkFor.programs.join(
 					', '
 				)} · Status {STATUS[linkFor.linkStatus]?.label ?? linkFor.linkStatus}
@@ -792,7 +789,7 @@
 					>
 						Verknüpfung entfernen
 					</WriteButton>
-					<span class="text-xs text-base-content/50">(fällt auf Auto-Erkennung zurück)</span>
+					<span class="text-xs text-faint">(fällt auf Auto-Erkennung zurück)</span>
 				</div>
 			{/if}
 
@@ -800,9 +797,9 @@
 				<div class="alert alert-error mt-3 py-2 text-sm"><span>{linkError}</span></div>
 			{/if}
 
-			<div class="mt-3 text-xs font-medium text-base-content/60">Vorschläge</div>
+			<div class="mt-3 text-xs font-medium text-muted">Vorschläge</div>
 			{#if candLoading}
-				<div class="mt-2 flex items-center gap-2 text-sm text-base-content/60">
+				<div class="mt-2 flex items-center gap-2 text-sm text-muted">
 					<span class="loading loading-spinner loading-sm"></span> lädt Vorschläge …
 				</div>
 			{:else if candidates.length}
@@ -823,7 +820,7 @@
 									<td class="font-mono tabular-nums">{c.ancode}</td>
 									<td>{c.module}</td>
 									<td class="text-sm">{c.mainExamer}</td>
-									<td class="text-sm text-base-content/70">{c.examTypeFull}</td>
+									<td class="text-sm text-muted">{c.examTypeFull}</td>
 									<td class="text-right">
 										<WriteButton
 											class="btn btn-primary btn-xs"
@@ -839,7 +836,7 @@
 					</table>
 				</div>
 			{:else}
-				<div class="mt-2 text-sm text-base-content/50">Keine Vorschläge gefunden.</div>
+				<div class="mt-2 text-sm text-faint">Keine Vorschläge gefunden.</div>
 			{/if}
 
 			<div class="modal-action">

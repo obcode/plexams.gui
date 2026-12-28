@@ -218,14 +218,14 @@
 					<span class="badge badge-info badge-sm">ungespeichert</span>
 				{/if}
 			</div>
-			<span class="font-mono text-xs text-base-content/50">{template.name}</span>
+			<span class="font-mono text-xs text-faint">{template.name}</span>
 		</div>
 		<div class="flex-1"></div>
 		<button class="btn btn-ghost btn-sm" onclick={discard} disabled={!dirty || saving}>
 			Verwerfen
 		</button>
 		<WriteButton
-			class="btn btn-ghost btn-sm text-error"
+			class="btn btn-ghost btn-sm text-error-ink"
 			onclick={resetToDefault}
 			disabled={saving || template.isDefault}
 			title={template.isDefault ? 'Es ist bereits der Standard aktiv' : ''}
@@ -286,9 +286,9 @@
 					<div class="flex flex-col gap-1">
 						<div class="flex items-center gap-2 text-sm font-medium">
 							<span>Gegenüber gespeichert</span>
-							<span class="font-mono text-xs text-success">+{savedStat.added}</span>
-							<span class="font-mono text-xs text-error">−{savedStat.removed}</span>
-							{#if !dirty}<span class="text-xs text-base-content/50">keine Änderungen</span>{/if}
+							<span class="font-mono text-xs text-success-ink">+{savedStat.added}</span>
+							<span class="font-mono text-xs text-error-ink">−{savedStat.removed}</span>
+							{#if !dirty}<span class="text-xs text-faint">keine Änderungen</span>{/if}
 						</div>
 						{@render diffBlock(savedRows)}
 					</div>
@@ -299,17 +299,17 @@
 					<div class="mt-2 flex flex-col gap-1">
 						<div class="flex items-center gap-2 text-sm font-medium">
 							<span>Gegenüber Standard</span>
-							<span class="font-mono text-xs text-success">+{defStat.added}</span>
-							<span class="font-mono text-xs text-error">−{defStat.removed}</span>
+							<span class="font-mono text-xs text-success-ink">+{defStat.added}</span>
+							<span class="font-mono text-xs text-error-ink">−{defStat.removed}</span>
 							{#if !changedVsDefault}
-								<span class="text-xs text-base-content/50">entspricht dem Standard</span>
+								<span class="text-xs text-faint">entspricht dem Standard</span>
 							{/if}
 						</div>
 						{@render diffBlock(defRows)}
 					</div>
 				{/if}
 
-				<p class="text-xs text-base-content/50">
+				<p class="text-xs text-faint">
 					Platzhalter in doppelten geschweiften Klammern
 					<span class="font-mono">{'{{ … }}'}</span> werden beim Versand durch echte Werte ersetzt.
 				</p>
@@ -323,12 +323,12 @@
 						{(template.variables ?? []).length}
 					</span>
 				</div>
-				<p class="text-xs text-base-content/50">
+				<p class="text-xs text-faint">
 					Klick fügt den Platzhalter an der Cursorposition ein. Der <em>Beispiel</em>-Wert erscheint
 					in der Vorschau rechts.
 				</p>
 				{#if (template.variables ?? []).length === 0}
-					<div class="text-xs text-base-content/40">Keine Platzhalter für diese Vorlage.</div>
+					<div class="text-xs text-faint">Keine Platzhalter für diese Vorlage.</div>
 				{:else}
 					<div class="flex flex-col divide-y divide-base-200">
 						{#each template.variables as v (v.name)}
@@ -340,13 +340,13 @@
 							>
 								<div class="flex items-center gap-2">
 									<code class="rounded bg-base-200 px-1 py-0.5 font-mono text-xs">{v.name}</code>
-									<span class="text-xs text-base-content/40 opacity-0 group-hover:opacity-100">
+									<span class="text-xs text-faint opacity-0 group-hover:opacity-100">
 										einfügen
 									</span>
 								</div>
-								<span class="text-xs text-base-content/70">{v.description}</span>
+								<span class="text-xs text-muted">{v.description}</span>
 								{#if v.example}
-									<span class="text-xs text-base-content/50">
+									<span class="text-xs text-faint">
 										Beispiel: <span class="font-mono">{v.example}</span>
 									</span>
 								{/if}
@@ -369,7 +369,7 @@
 									<code class="w-fit rounded bg-base-200 px-1 py-0.5 font-mono text-xs">
 										{fn.usage}
 									</code>
-									<span class="text-xs text-base-content/70">{fn.description}</span>
+									<span class="text-xs text-muted">{fn.description}</span>
 								</div>
 							{/each}
 						</div>
@@ -404,7 +404,7 @@
 						</button>
 					</div>
 				</div>
-				<p class="text-xs text-base-content/50">
+				<p class="text-xs text-faint">
 					Prüfungszeitraum, Planer und Rückmeldefrist (Standard: eine Woche ab heute) kommen aus dem
 					aktuellen Semester; Empfänger, Prüfungen und Räume sind Beispielwerte.
 				</p>
@@ -412,8 +412,9 @@
 				<div class="h-[55vh] overflow-hidden rounded-md border border-base-300 bg-white text-black">
 					{#if preview.error}
 						<div class="flex h-full flex-col gap-2 overflow-auto bg-error/10 p-4">
-							<div class="font-semibold text-error">Vorlage lässt sich nicht rendern</div>
-							<pre class="whitespace-pre-wrap font-mono text-xs text-error">{preview.error}</pre>
+							<div class="font-semibold text-error-ink">Vorlage lässt sich nicht rendern</div>
+							<pre
+								class="whitespace-pre-wrap font-mono text-xs text-error-ink">{preview.error}</pre>
 						</div>
 					{:else if previewMode === 'html'}
 						<iframe
@@ -439,13 +440,13 @@
 			<tbody>
 				{#each rows as r, i (i)}
 					<tr class={r.type === 'add' ? 'bg-success/15' : r.type === 'del' ? 'bg-error/15' : ''}>
-						<td class="w-6 select-none px-2 text-center text-base-content/40">
+						<td class="w-6 select-none px-2 text-center text-faint">
 							{r.type === 'add' ? '+' : r.type === 'del' ? '−' : ''}
 						</td>
 						<td class="whitespace-pre-wrap py-0.5 pr-2">{r.text || ' '}</td>
 					</tr>
 				{:else}
-					<tr><td class="px-2 py-1 text-base-content/40">(leer)</td></tr>
+					<tr><td class="px-2 py-1 text-faint">(leer)</td></tr>
 				{/each}
 			</tbody>
 		</table>

@@ -61,7 +61,7 @@
 			{/if}
 			<div class="flex-1"></div>
 			<a
-				class="link link-hover text-xs text-base-content/50"
+				class="link link-hover text-xs text-faint"
 				href="/todos?link={encodeURIComponent(linkParam({ kind, key }))}&status=all"
 			>
 				alle, auch erledigte →

@@ -181,7 +181,7 @@
 				<span>nur Auffälligkeiten</span>
 			</label>
 			<label class="flex items-center gap-1 text-sm">
-				<span class="text-base-content/50">ZPA</span>
+				<span class="text-faint">ZPA</span>
 				<select class="select select-bordered select-sm w-32" bind:value={zpaProgram}>
 					<option value="">alle</option>
 					{#each zpaProgramOptions as p}
@@ -190,7 +190,7 @@
 				</select>
 			</label>
 			<label class="flex items-center gap-1 text-sm">
-				<span class="text-base-content/50">Primuss</span>
+				<span class="text-faint">Primuss</span>
 				<select class="select select-bordered select-sm w-32" bind:value={primussProgram}>
 					<option value="">alle</option>
 					{#each primussProgramOptions as p}
@@ -210,7 +210,7 @@
 			{#each filtered as exam (exam.zpaExam.ancode)}
 				<ConnectedRow {exam} {primussByProgram} onupdated={onUpdated} />
 			{:else}
-				<div class="p-6 text-center text-sm text-base-content/50">
+				<div class="p-6 text-center text-sm text-faint">
 					Keine Prüfungen entsprechen dem Filter.
 				</div>
 			{/each}

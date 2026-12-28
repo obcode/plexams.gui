@@ -4,7 +4,7 @@
 </script>
 
 {#if !planned.length}
-	<span class="text-xs text-base-content/40">nicht verplant</span>
+	<span class="text-xs text-faint">nicht verplant</span>
 {:else}
 	<div class="flex flex-col gap-1.5">
 		{#each planned as ex}
@@ -12,7 +12,7 @@
 				<div class="text-sm">
 					<span class="font-medium tabular-nums">{ex.ancode}</span>
 					{ex.module}
-					<span class="text-base-content/50">
+					<span class="text-faint">
 						· {ex.examer}{#if ex.time}
 							· {ex.time}{/if} · {ex.duration}′{#if ex.regular}
 							· {ex.regular} Plätze{/if}

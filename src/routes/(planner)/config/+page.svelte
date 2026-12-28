@@ -169,7 +169,7 @@
 	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 		<div class="flex flex-wrap items-center gap-2">
 			<span class="font-semibold">Planer</span>
-			<span class="text-sm text-base-content/50">
+			<span class="text-sm text-faint">
 				gilt für {data.semester || 'dieses Semester'}
 			</span>
 			{#if data.planer?.inherited}
@@ -178,7 +178,7 @@
 		</div>
 		<div class="flex flex-wrap items-end gap-3">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Name</span>
+				<span class="text-xs font-medium text-muted">Name</span>
 				<input
 					type="text"
 					class="input input-bordered input-sm w-full sm:w-72"
@@ -187,7 +187,7 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">E-Mail</span>
+				<span class="text-xs font-medium text-muted">E-Mail</span>
 				<input
 					type="email"
 					class="input input-bordered input-sm w-full sm:w-72"
@@ -196,7 +196,7 @@
 				/>
 			</label>
 		</div>
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Name und E-Mail stehen als Absender in den E-Mails, die Plexams verschickt; Antworten darauf
 			gehen an diese Adresse. Beide ausfüllen, um diesem Semester einen eigenen Planer zu geben,
 			oder beide leer lassen: dann gilt die Voreinstellung des Servers, die grau im Feld steht.
@@ -205,12 +205,12 @@
 		<!-- Optionale Sender-Identität-Overrides: leer = Default. Der Platzhalter
 		     zeigt jeweils den aktuell effektiven Wert (das, was bei leer benutzt wird). -->
 		<div class="flex flex-col gap-2">
-			<span class="text-xs font-medium text-base-content/50">
+			<span class="text-xs font-medium text-faint">
 				Weitere Absender-Angaben (optional) — leer lassen für den grauen Wert im Feld
 			</span>
 			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Testadresse: hierhin gehen alle Probeläufe
 					</span>
 					<input
@@ -221,7 +221,7 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Cc: bekommt jede echt verschickte E-Mail
 					</span>
 					<input
@@ -232,9 +232,7 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">
-						Antwortadresse für Jira-Mails
-					</span>
+					<span class="text-xs font-medium text-muted"> Antwortadresse für Jira-Mails </span>
 					<input
 						type="email"
 						class="input input-bordered input-sm w-full sm:w-72"
@@ -243,7 +241,7 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Anzeigename der Antwortadresse für Jira-Mails
 					</span>
 					<input
@@ -264,7 +262,7 @@
 				Auf Voreinstellung des Servers zurücksetzen
 			</WriteButton>
 			{#if planerSavedAt}
-				<span class="text-xs text-success">gespeichert ({planerSavedAt})</span>
+				<span class="text-xs text-success-ink">gespeichert ({planerSavedAt})</span>
 			{/if}
 		</div>
 		{#if planerError}
@@ -297,7 +295,7 @@
 		<WriteButton class="btn btn-primary" disabled={saving} onclick={save}>
 			{saving ? 'speichert …' : 'Speichern'}
 		</WriteButton>
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Speichert Zeitraum, Startzeiten, Abstände, E-Mail-Adressen und reservierte Zeiten. Schon
 			geplante Termine bleiben dabei unverändert; passen sie danach nicht mehr, sagt ein Hinweis, wo
 			du nachsehen musst.
@@ -317,7 +315,7 @@
 			</h2>
 			<ul class="mt-3 flex list-disc flex-col gap-1 pl-5 text-sm">
 				{#each warnings as w}
-					<li class="text-warning">{w}</li>
+					<li class="text-warning-ink">{w}</li>
 				{/each}
 			</ul>
 			<div class="modal-action">

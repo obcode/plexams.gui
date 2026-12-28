@@ -87,7 +87,7 @@
 	<div class="flex flex-wrap items-start justify-between gap-3">
 		<div>
 			<h1 class="text-2xl font-bold">Änderungen seit ZPA-Upload</h1>
-			<p class="mt-1 max-w-3xl text-sm text-base-content/60">
+			<p class="mt-1 max-w-3xl text-sm text-muted">
 				Was sich im Terminplan geändert hat, seit er ins ZPA hochgeladen wurde: verschobene
 				Prüfungen, neu eingeplante und aus dem Plan genommene. Verglichen wird mit dem Stand, den
 				ein Upload jetzt senden würde. Die Liste hilft bei der Abstimmung mit den
@@ -110,7 +110,7 @@
 				sich plexams bei jedem Upload unter „ZPA-Import &amp; Veröffentlichung“ den hochgeladenen
 				Stand.
 			</p>
-			<p class="text-sm text-base-content/70">
+			<p class="text-sm text-muted">
 				Wurde der vorläufige Plan schon vorher hochgeladen, lässt sich der Stand, der jetzt im ZPA
 				steht, als Vergleichsbasis übernehmen. Das sollte geschehen, bevor erneut hochgeladen wird —
 				danach steht im ZPA ja der neue Stand.
@@ -136,13 +136,13 @@
 				</select>
 			</label>
 			{#if result.base.scope === 'zpa'}
-				<p class="text-xs text-base-content/60">
+				<p class="text-xs text-muted">
 					Diese Vergleichsbasis wurde nachträglich aus dem ZPA übernommen, nicht beim Upload
 					gespeichert.
 				</p>
 			{/if}
 			{#if !result.base.withRooms}
-				<p class="text-xs text-base-content/60">
+				<p class="text-xs text-muted">
 					Dieser Upload enthielt keine Räume, deshalb werden nur Termine verglichen.
 				</p>
 			{/if}
@@ -171,15 +171,11 @@
 		</div>
 
 		{#if changes.length === 0}
-			<div
-				class="rounded-lg border border-base-300 bg-base-100 p-6 text-center text-base-content/60"
-			>
+			<div class="rounded-lg border border-base-300 bg-base-100 p-6 text-center text-muted">
 				Seit diesem Upload hat sich nichts geändert.
 			</div>
 		{:else if shown.length === 0}
-			<div
-				class="rounded-lg border border-base-300 bg-base-100 p-6 text-center text-base-content/60"
-			>
+			<div class="rounded-lg border border-base-300 bg-base-100 p-6 text-center text-muted">
 				Keine Änderung passt zum Filter.
 			</div>
 		{:else}
@@ -206,7 +202,7 @@
 								</td>
 								<td>
 									<span class="font-medium">{c.ancode}. {c.module || '–'}</span>
-									<div class="text-xs text-base-content/60">{c.mainExamer}</div>
+									<div class="text-xs text-muted">{c.mainExamer}</div>
 								</td>
 								<td class="text-xs">{c.programs.join(', ')}</td>
 								<td class="whitespace-nowrap tabular-nums" class:line-through={c.kind === 'MOVED'}>
@@ -215,7 +211,7 @@
 								<td class="whitespace-nowrap tabular-nums">
 									{formatWhen(c.after)}
 									{#if c.kind === 'MOVED'}
-										<div class="text-xs text-base-content/60">{dayShiftLabel(shift)}</div>
+										<div class="text-xs text-muted">{dayShiftLabel(shift)}</div>
 									{/if}
 								</td>
 								{#if result.base.withRooms}

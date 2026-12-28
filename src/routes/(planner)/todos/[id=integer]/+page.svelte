@@ -60,7 +60,7 @@
 </script>
 
 <div class="mx-2 mt-4 flex max-w-4xl flex-col gap-4">
-	<a href="/todos" class="link link-hover text-sm text-base-content/50">← alle Todos</a>
+	<a href="/todos" class="link link-hover text-sm text-faint">← alle Todos</a>
 
 	{#if error}
 		<div class="alert alert-error py-2 text-sm">
@@ -79,16 +79,14 @@
 				aria-label="erledigt"
 				onchange={() => run(() => setTodoDone(todo.id, !todo.done))}
 			/>
-			<h1
-				class="flex-1 text-2xl font-semibold {todo.done ? 'text-base-content/50 line-through' : ''}"
-			>
+			<h1 class="flex-1 text-2xl font-semibold {todo.done ? 'text-faint line-through' : ''}">
 				{todo.title}
 			</h1>
 			<WriteButton class="btn btn-outline btn-sm" onclick={() => (editing = true)}>
 				Bearbeiten
 			</WriteButton>
 			{#if canDelete}
-				<WriteButton class="btn btn-ghost btn-sm text-error" onclick={remove} disabled={busy}>
+				<WriteButton class="btn btn-ghost btn-sm text-error-ink" onclick={remove} disabled={busy}>
 					Löschen
 				</WriteButton>
 			{/if}
@@ -120,7 +118,7 @@
 			<Markdown src={todo.description} />
 		{/if}
 
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			angelegt von {todo.createdByName} am {formatDateTime(todo.createdAt)}
 			{#if todo.carriedFromSemester}
 				· übernommen aus {todo.carriedFromSemester}
@@ -144,7 +142,7 @@
 				{/each}
 			</div>
 		{:else}
-			<p class="text-sm text-base-content/50">Noch nichts verknüpft.</p>
+			<p class="text-sm text-faint">Noch nichts verknüpft.</p>
 		{/if}
 		{#if !viewer}
 			<LinkPicker

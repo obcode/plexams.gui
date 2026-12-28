@@ -13,7 +13,7 @@
 <div class="mx-2 mt-4 flex max-w-4xl flex-col gap-6">
 	<header class="flex flex-col gap-2">
 		<h1 class="text-2xl font-semibold">Hilfe</h1>
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Plexams begleitet die Prüfungsplanung eines Semesters von der ersten Abfrage bis zum
 			verschickten Deckblatt. Diese Seite erklärt den Ablauf Schritt für Schritt, die Begriffe und
 			was die Meldungen der Validierung bedeuten.
@@ -85,7 +85,7 @@
 
 	<section id="ablauf" class="flex scroll-mt-4 flex-col gap-3">
 		<h2 class="text-xl font-semibold">Der Ablauf in fünf Phasen</h2>
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Die Schritte stehen in der Reihenfolge, in der sie üblicherweise erledigt werden. ✓ heißt: im
 			aktuellen Semester schon erledigt. 🔒 heißt: dieser Schritt sperrt das Neu-Generieren seines
 			Bereichs. „automatisch" heißt: das Häkchen setzt Plexams selbst.
@@ -105,7 +105,7 @@
 			>
 				<h3 class="font-semibold">{PHASE_HELP[phase.key]?.title ?? phase.title}</h3>
 				{#if PHASE_HELP[phase.key]}
-					<p class="max-w-3xl text-sm text-base-content/70">{PHASE_HELP[phase.key].intro}</p>
+					<p class="max-w-3xl text-sm text-muted">{PHASE_HELP[phase.key].intro}</p>
 				{/if}
 				<ol class="flex flex-col gap-3">
 					{#each phase.conditions as cond, i (cond.key)}
@@ -114,8 +114,8 @@
 						<li id="schritt-{cond.key}" class="flex scroll-mt-4 gap-3 text-sm">
 							<span
 								class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold {cond.done
-									? 'bg-success/20 text-success'
-									: 'bg-base-200 text-base-content/60'}"
+									? 'bg-success/20 text-success-ink'
+									: 'bg-base-200 text-muted'}"
 								title={cond.done ? 'erledigt' : 'offen'}
 							>
 								{cond.done ? '✓' : i + 1}
@@ -136,9 +136,9 @@
 								</div>
 								{#if help}
 									<p class="text-base-content/80">{help.what}</p>
-									<p class="text-base-content/60">{help.why}</p>
+									<p class="text-muted">{help.why}</p>
 									{#if help.note}
-										<p class="text-base-content/60">
+										<p class="text-muted">
 											<span class="font-medium">Achtung:</span>
 											{help.note}
 										</p>
@@ -154,7 +154,7 @@
 
 	<section id="validierung" class="flex scroll-mt-4 flex-col gap-3">
 		<h2 class="text-xl font-semibold">Was die Validierung meldet</h2>
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Die Validierung prüft den aktuellen Stand gegen die Regeln der Planung. Sie ändert nichts.
 			Lass sie nach jedem größeren Schritt laufen: über die Ampel oben in der Leiste oder über „…
 			validieren" im jeweiligen Menü. Während sie läuft, sind Änderungen kurz gesperrt.
@@ -197,7 +197,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Eine Prüfung gilt als bestanden (✓), wenn sie keine Fehler hat, auch wenn Warnungen übrig
 			sind. Die Ampel in der Leiste ist rot bei Fehlern, gelb bei Warnungen und grün, wenn nichts zu
 			tun ist.

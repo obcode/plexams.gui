@@ -165,7 +165,7 @@
 			>
 				<div class="flex items-center gap-1 whitespace-nowrap">
 					<span class="font-mono font-semibold">{ancodeToShow}</span>
-					<span class="text-xs tabular-nums text-base-content/50">
+					<span class="text-xs tabular-nums text-faint">
 						&sum;{exam.studentRegsCount}
 					</span>
 					<!-- Status-Icons rechts, damit die Ancodes links bündig ausgerichtet sind -->
@@ -198,7 +198,7 @@
 					<div class="font-medium">
 						<span class="font-mono">{ancodeToShow}</span> · {exam.zpaExam.module}
 					</div>
-					<div class="text-xs text-base-content/60">{exam.zpaExam.mainExamer}</div>
+					<div class="text-xs text-muted">{exam.zpaExam.mainExamer}</div>
 				</div>
 				<div class="flex shrink-0 flex-col items-end gap-1">
 					<!-- Status-Icons rechts, damit Ancode + Modul links bündig stehen -->

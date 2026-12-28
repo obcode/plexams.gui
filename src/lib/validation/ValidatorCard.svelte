@@ -95,7 +95,7 @@
 	function levelClass(level) {
 		if (level === 'ERROR') return 'border-error/40 bg-error/5';
 		if (level === 'WARNING') return 'border-warning/40 bg-warning/5';
-		return 'border-base-300 bg-base-200/40 text-base-content/60'; // INFO: neutral
+		return 'border-base-300 bg-base-200/40 text-muted'; // INFO: neutral
 	}
 </script>
 
@@ -115,7 +115,7 @@
 		<div class="min-w-0">
 			<div class="font-medium">{validator.title}</div>
 			{#if validator.description}
-				<div class="text-xs text-base-content/50">{validator.description}</div>
+				<div class="text-xs text-faint">{validator.description}</div>
 			{/if}
 		</div>
 		<div class="flex items-center gap-2">
@@ -126,7 +126,7 @@
 			{:else if validator.status === 'error'}
 				<span class="badge badge-error">Fehler</span>
 			{:else if validator.report?.skipped}
-				<span class="badge badge-ghost text-base-content/60">übersprungen</span>
+				<span class="badge badge-ghost text-muted">übersprungen</span>
 			{:else if validator.report}
 				{#if validator.report.ok}
 					<span class="badge badge-success">✓ OK</span>
@@ -184,7 +184,7 @@
 						<div class="min-w-0 flex-1">
 							<div class="break-words">{f.message}</div>
 							{#if f.hint}
-								<div class="mt-0.5 break-words text-xs text-base-content/70">
+								<div class="mt-0.5 break-words text-xs text-muted">
 									<span class="font-medium">Was tun:</span>
 									{f.hint}
 								</div>
@@ -240,7 +240,7 @@
 											</button>
 											<button class="btn btn-ghost btn-xs" onclick={cancelWaive}>abbrechen</button>
 										</div>
-										{#if waiveError}<div class="text-xs text-error">{waiveError}</div>{/if}
+										{#if waiveError}<div class="text-xs text-error-ink">{waiveError}</div>{/if}
 									</div>
 								{:else}
 									<button class="btn btn-outline btn-xs mt-2" onclick={() => openWaive(f)}>
@@ -254,18 +254,18 @@
 			{/each}
 		</div>
 	{:else if validator.report && validator.report.skipped}
-		<div class="text-sm text-base-content/60">
+		<div class="text-sm text-muted">
 			übersprungen{#if validator.report.skipReason}: {validator.report.skipReason}{/if}
 		</div>
 	{:else if validator.report && validator.report.ok}
-		<div class="text-sm text-success">Keine Beanstandungen.</div>
+		<div class="text-sm text-success-ink">Keine Beanstandungen.</div>
 	{/if}
 
 	<!-- Terminal (einklappbar) -->
 	{#if validator.lines.length}
 		<div>
 			<button
-				class="btn btn-ghost btn-xs gap-1 px-1 text-base-content/60"
+				class="btn btn-ghost btn-xs gap-1 px-1 text-muted"
 				onclick={() => (showTerminal = !showTerminal)}
 			>
 				{showTerminal ? '▾' : '▸'} Terminal-Ausgabe ({validator.lines.length})

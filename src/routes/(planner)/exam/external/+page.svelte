@@ -62,14 +62,14 @@
 		{/snippet}
 	</PageIntro>
 	{#if missing}
-		<p class="text-sm text-warning">
+		<p class="text-sm text-warning-ink">
 			{missing === 1 ? 'Eine Prüfung hat' : `${missing} Prüfungen haben`} noch keinen Termin.
 		</p>
 	{/if}
 
 	<ProgramPinsBox pins={data.pins} pinsError={data.pinsError} />
 
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Die Prüfungsliste einer anderen Fakultät (Spalten Nr, Modulname, …, Studiengruppe,
 		Prüfungsplanung) wird nicht hier eingelesen, sondern unter
 		<a class="link" href="/primuss/joint">Prüfungen gemeinsamer Studiengänge</a> mit „Prüfungsliste einer
@@ -77,7 +77,7 @@
 	</p>
 
 	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			📄 Als CSV exportieren / importieren
 		</summary>
 		<div class="mt-2 flex flex-col gap-3">
@@ -131,7 +131,7 @@
 
 		<!-- FK-Filter -->
 		<label class="flex items-center gap-2 text-sm">
-			<span class="text-base-content/60">Fakultät</span>
+			<span class="text-muted">Fakultät</span>
 			<select class="select select-bordered select-sm" bind:value={fkFilter}>
 				<option value="">alle</option>
 				{#each fks as fk}
@@ -147,7 +147,7 @@
 	</div>
 
 	{#if !groups.length}
-		<div class="text-sm text-base-content/50">
+		<div class="text-sm text-faint">
 			{onlyMissing
 				? 'Alle passenden Prüfungen haben einen Termin.'
 				: 'Keine Prüfungen anderer FKs. Sie erscheinen hier, sobald eine Prüfung die Vorgabe „nicht von mir geplant“ hat oder ein gemeinsamer Studiengang importiert ist.'}

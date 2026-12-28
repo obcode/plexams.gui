@@ -52,7 +52,7 @@
 			</a>
 		</div>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Welche Studierenden mit <Term id="nta">Nachteilsausgleich</Term> in diesem Semester zu Prüfungen angemeldet
 		sind, und welche Prüfungen davon betroffen sind. Die Seite zeigt nur an. Gepflegt werden Nachteilsausgleiche
 		unter <a class="link" href="/nta/all">NTA-Stammdaten</a>; damit eine Änderung hier ankommt,
@@ -61,7 +61,7 @@
 
 	{#if data.view === 'students'}
 		<div class="flex flex-wrap items-center gap-4">
-			<span class="text-sm text-base-content/60">
+			<span class="text-sm text-muted">
 				{(data.ntasWithRegs ?? []).length} Studierende mit NTA und Anmeldungen
 			</span>
 			<label class="label cursor-pointer gap-2">
@@ -75,7 +75,7 @@
 		</div>
 
 		{#if !filteredNtas.length}
-			<div class="text-base-content/50">Keine NTAs mit Anmeldungen im aktuellen Semester.</div>
+			<div class="text-faint">Keine NTAs mit Anmeldungen im aktuellen Semester.</div>
 		{:else}
 			<div class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
 				{#each filteredNtas as nta}
@@ -85,7 +85,7 @@
 		{/if}
 	{:else}
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="text-sm text-base-content/60">
+			<span class="text-sm text-muted">
 				{(data.examsWithNtas ?? []).length} Prüfungen mit NTA
 			</span>
 			<div class="flex-1"></div>

@@ -83,7 +83,7 @@
 				<div class="mt-1">
 					<div class="font-medium">Hinweise:</div>
 					<ul class="list-disc pl-5">
-						{#each warnings as w}<li class="text-warning">{w}</li>{/each}
+						{#each warnings as w}<li class="text-warning-ink">{w}</li>{/each}
 					</ul>
 				</div>
 			{/if}
@@ -93,7 +93,7 @@
 	<!-- Name -->
 	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Semester-Name</span>
+			<span class="text-xs font-medium text-muted">Semester-Name</span>
 			<input
 				type="text"
 				class="input input-bordered input-sm w-48 {name && !nameOk ? 'input-error' : ''}"
@@ -102,7 +102,7 @@
 				disabled={!!createdName}
 			/>
 		</label>
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Jahr, Bindestrich und SS (Sommersemester) oder WS (Wintersemester), z. B. 2027-SS.
 		</span>
 	</div>
@@ -121,7 +121,7 @@
 		>
 			{creating ? 'legt an …' : 'Semester anlegen'}
 		</WriteButton>
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Legt das Semester mit dieser Konfiguration an. Ein Semester, das es schon gibt, wird nicht
 			überschrieben; seine Einstellungen änderst du unter „Semester-Konfiguration“.
 		</span>

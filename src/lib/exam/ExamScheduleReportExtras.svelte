@@ -29,7 +29,7 @@
 		<span class="text-sm font-medium">
 			Bei der Raumplanung einen eigenen Raum für den Nachteilsausgleich buchen ({exahmNtaAncodes.length})
 		</span>
-		<span class="text-xs text-base-content/60">
+		<span class="text-xs text-muted">
 			Diese EXaHM/SEB-Prüfungen haben Studierende mit Nachteilsausgleich. Ihre Zeitverlängerung
 			wurde hier nicht gegen die gebuchte T-Bau-Zeit geprüft; sie schreiben in einem eigenen Raum,
 			den du bei der Raumplanung buchst.
@@ -67,7 +67,7 @@
 									{u.ancode}
 								</a>
 							</td>
-							<td class="text-base-content/70">
+							<td class="text-muted">
 								{info(u.ancode) || [u.module, u.mainExamer].filter(Boolean).join(' — ')}
 							</td>
 							<td class="max-w-3xl">{u.reason}</td>

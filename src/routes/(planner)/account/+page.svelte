@@ -182,7 +182,7 @@
 <div class="mx-auto max-w-2xl py-6">
 	<header class="mb-6">
 		<h1 class="text-2xl font-bold">👤 Mein Account</h1>
-		<p class="mt-1 text-sm text-base-content/60">
+		<p class="mt-1 text-sm text-muted">
 			Eigene Identität und persönliche Einstellungen — Kürzel und Jira-Zugang.
 		</p>
 	</header>
@@ -201,17 +201,17 @@
 		<!-- Identität (read-only aus dem IdP) -->
 		<div class="card mb-6 border border-base-300 bg-base-100 shadow-sm">
 			<div class="card-body gap-3 p-4">
-				<h2 class="text-sm font-semibold text-base-content/70">Identität</h2>
-				<p class="text-xs text-base-content/50">
+				<h2 class="text-sm font-semibold text-muted">Identität</h2>
+				<p class="text-xs text-faint">
 					Diese Angaben stammen aus der Anmeldung (Identity Provider) und lassen sich hier nicht
 					ändern.
 				</p>
 				<dl class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 text-sm">
-					<dt class="text-base-content/60">Name</dt>
+					<dt class="text-muted">Name</dt>
 					<dd class="font-medium">{account?.name || '—'}</dd>
-					<dt class="text-base-content/60">E-Mail</dt>
+					<dt class="text-muted">E-Mail</dt>
 					<dd class="break-all">{account?.email || '—'}</dd>
-					<dt class="text-base-content/60">Rolle</dt>
+					<dt class="text-muted">Rolle</dt>
 					<dd><span class="badge badge-ghost badge-sm">{account?.role || '—'}</span></dd>
 				</dl>
 			</div>
@@ -220,8 +220,8 @@
 		<!-- Kürzel -->
 		<div class="card mb-6 border border-base-300 bg-base-100 shadow-sm">
 			<div class="card-body gap-3 p-4">
-				<h2 class="text-sm font-semibold text-base-content/70">Kürzel</h2>
-				<p class="text-xs text-base-content/50">
+				<h2 class="text-sm font-semibold text-muted">Kürzel</h2>
+				<p class="text-xs text-faint">
 					Dein Kürzel für Prüfungs- und Aufsichtsplanung. Ohne eigene Angabe gilt das ZPA-Kürzel
 					{#if zpaShort}(<span class="font-mono">{zpaShort}</span>){/if}.
 				</p>
@@ -240,7 +240,7 @@
 
 				<div class="flex flex-wrap items-end gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Kürzel</span>
+						<span class="text-xs font-medium text-muted">Kürzel</span>
 						<input
 							type="text"
 							class="input input-bordered input-sm w-full sm:w-48"
@@ -266,7 +266,7 @@
 					</button>
 				</div>
 				{#if usingZpa}
-					<span class="text-xs text-base-content/50">Aktuell wird das ZPA-Kürzel verwendet.</span>
+					<span class="text-xs text-faint">Aktuell wird das ZPA-Kürzel verwendet.</span>
 				{/if}
 			</div>
 		</div>
@@ -275,8 +275,8 @@
 			<!-- Benachrichtigung über Eingaben im Portal -->
 			<div class="card mb-6 border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">Eingaben im Portal</h2>
-					<p class="text-xs text-base-content/50">
+					<h2 class="text-sm font-semibold text-muted">Eingaben im Portal</h2>
+					<p class="text-xs text-faint">
 						Wie du erfährst, was Prüfende im Portal eintragen. Alles steht außerdem in der
 						<a class="link" href="/inquiries/activity">Änderungsübersicht</a>.
 					</p>
@@ -295,7 +295,7 @@
 									onchange={() => setNotify(m.value)}
 								/>
 								<span class="text-sm">{m.label}</span>
-								<span class="text-xs text-base-content/50">– {m.hint}</span>
+								<span class="text-xs text-faint">– {m.hint}</span>
 							</label>
 						{/each}
 					</div>
@@ -306,10 +306,8 @@
 		<!-- Jira-PAT -->
 		<div class="card border border-base-300 bg-base-100 shadow-sm">
 			<div class="card-body gap-3 p-4">
-				<h2 class="text-sm font-semibold text-base-content/70">
-					Jira-Zugang (Personal Access Token)
-				</h2>
-				<p class="text-xs text-base-content/50">
+				<h2 class="text-sm font-semibold text-muted">Jira-Zugang (Personal Access Token)</h2>
+				<p class="text-xs text-faint">
 					Dein persönliches Jira-PAT wird verschlüsselt gespeichert und nie im Klartext angezeigt.
 					Es wird für deine Jira-Anfragen (Anlegen/Kommentieren) verwendet.
 				</p>
@@ -319,7 +317,7 @@
 					{#if account?.jiraTokenSet}
 						<span class="badge badge-success gap-1">✓ Token hinterlegt</span>
 						{#if account?.jiraTokenUpdatedAt}
-							<span class="text-xs text-base-content/50">
+							<span class="text-xs text-faint">
 								zuletzt aktualisiert: {fmtDate(account.jiraTokenUpdatedAt)}
 							</span>
 						{/if}
@@ -343,7 +341,7 @@
 				<!-- Token setzen (write-only) -->
 				<div class="flex flex-wrap items-end gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">
+						<span class="text-xs font-medium text-muted">
 							{account?.jiraTokenSet ? 'Neues Token' : 'Token'}
 						</span>
 						<input
@@ -373,7 +371,7 @@
 					</button>
 					{#if account?.jiraTokenSet}
 						<button
-							class="btn btn-ghost btn-sm text-error"
+							class="btn btn-ghost btn-sm text-error-ink"
 							disabled={removingToken}
 							onclick={removeToken}
 						>

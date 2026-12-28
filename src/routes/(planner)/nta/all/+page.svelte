@@ -88,12 +88,12 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">NTA-Stammdaten</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.ntas.length}</span>
-		<span class="text-sm text-base-content/60">{filteredNTAs.length} ausgewählt</span>
+		<span class="text-sm text-muted">{filteredNTAs.length} ausgewählt</span>
 		<div class="flex-1"></div>
 		<a class="btn btn-outline btn-sm" href="/nta/import">NTA-Liste aus SharePoint einlesen</a>
 		<button class="btn btn-primary btn-sm gap-2" onclick={openAdd}>+ NTA hinzufügen</button>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Alle bewilligten <Term id="nta">Nachteilsausgleiche</Term>, über alle Semester hinweg:
 		Zeitverlängerung und Anspruch auf einen eigenen Raum. Prüfe zu Beginn jedes Semesters, ob die
 		Bescheide noch gelten, und deaktiviere abgelaufene. Wichtig: Der Studiengang im
@@ -137,7 +137,7 @@
 		</div>
 	{/if}
 
-	<p class="text-xs text-base-content/50">
+	<p class="text-xs text-faint">
 		Hinweis: Eine Deaktivierung wirkt erst bei der nächsten Aufbereitung/Generierung der Prüfungen.
 	</p>
 

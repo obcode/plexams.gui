@@ -170,12 +170,12 @@
 							>
 								<span class="flex-1">{s.label || s.key}</span>
 								{#if s.label && s.label !== s.key && !s.label.startsWith(s.key)}
-									<span class="font-mono text-xs text-base-content/50">{s.key}</span>
+									<span class="font-mono text-xs text-faint">{s.key}</span>
 								{/if}
 							</button>
 						</li>
 					{:else}
-						<li class="px-2 py-1 text-sm text-base-content/50">Keine Treffer.</li>
+						<li class="px-2 py-1 text-sm text-faint">Keine Treffer.</li>
 					{/each}
 				</ul>
 			{/if}
@@ -185,6 +185,6 @@
 		</button>
 	</div>
 	{#if error}
-		<span class="text-xs text-error">{error}</span>
+		<span class="text-xs text-error-ink">{error}</span>
 	{/if}
 </div>

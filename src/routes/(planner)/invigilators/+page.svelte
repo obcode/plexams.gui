@@ -118,12 +118,10 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Dauerhaft keine Aufsicht</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.permanent.length}</span>
-		<span class="text-sm text-base-content/50">
-			global, semesterübergreifend — z. B. pensioniert
-		</span>
+		<span class="text-sm text-faint"> global, semesterübergreifend — z. B. pensioniert </span>
 	</div>
 
-	<p class="max-w-3xl text-sm text-base-content/60">
+	<p class="max-w-3xl text-sm text-muted">
 		Wer hier steht, macht semesterübergreifend keine Aufsichten und braucht keinen
 		semesterspezifischen Eintrag. Semesterbezogene Constraints stehen unter
 		<a class="link" href="/plan/invigilation/constraints">Aufsichten-Constraints</a>. Über „gültig
@@ -133,7 +131,7 @@
 	<!-- Hinzufügen -->
 	<div class="flex flex-wrap items-end gap-2 rounded-lg border border-base-300 bg-base-100 p-3">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Person</span>
+			<span class="text-xs font-medium text-muted">Person</span>
 			<select class="select select-bordered select-sm w-64" bind:value={teacherID}>
 				<option value={0}>Person wählen…</option>
 				{#each addable as t}
@@ -142,7 +140,7 @@
 			</select>
 		</label>
 		<label class="flex flex-1 flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Grund (Pflicht)</span>
+			<span class="text-xs font-medium text-muted">Grund (Pflicht)</span>
 			<input
 				type="text"
 				class="input input-bordered input-sm w-full"
@@ -151,7 +149,7 @@
 			/>
 		</label>
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">gültig von</span>
+			<span class="text-xs font-medium text-muted">gültig von</span>
 			<select class="select select-bordered select-sm w-32" bind:value={validFrom}>
 				<option value="">— offen —</option>
 				{#each data.semesters as s}
@@ -160,7 +158,7 @@
 			</select>
 		</label>
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">gültig bis</span>
+			<span class="text-xs font-medium text-muted">gültig bis</span>
 			<select class="select select-bordered select-sm w-32" bind:value={validUntil}>
 				<option value="">— offen —</option>
 				{#each data.semesters as s}
@@ -198,7 +196,7 @@
 					{#each data.permanent as p (p.teacherID)}
 						<tr class="hover">
 							<td class="font-medium">{p.name}</td>
-							<td class="text-base-content/70">{p.reason}</td>
+							<td class="text-muted">{p.reason}</td>
 							<td class="whitespace-nowrap">
 								<span class="badge badge-ghost badge-sm tabular-nums">
 									{windowLabel(p.validFrom, p.validUntil)}
@@ -229,7 +227,7 @@
 								</select>
 							</td>
 							<td class="text-right">
-								<WriteButton class="btn btn-ghost btn-xs text-error" onclick={() => remove(p)}>
+								<WriteButton class="btn btn-ghost btn-xs text-error-ink" onclick={() => remove(p)}>
 									löschen
 								</WriteButton>
 							</td>
@@ -239,6 +237,6 @@
 			</table>
 		</div>
 	{:else}
-		<div class="text-sm text-base-content/50">keine</div>
+		<div class="text-sm text-faint">keine</div>
 	{/if}
 </div>

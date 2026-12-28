@@ -605,7 +605,7 @@
 				</button>
 			</div>
 			{#if selectedExam !== -1}
-				<span class="flex items-center gap-1 text-sm text-base-content/60">
+				<span class="flex items-center gap-1 text-sm text-muted">
 					Ancode <span class="font-mono">{selectedExam}</span> gewählt:
 					<span class="badge badge-success badge-sm">erlaubt</span>
 					<span class="badge badge-warning badge-sm">ungünstig</span>
@@ -614,7 +614,7 @@
 			{/if}
 		</div>
 
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Der Terminplan zum Ansehen und Nachbessern von Hand. „Raster“ zeigt je Prüfungstag und
 			Startzeit eine Zelle, „Zeit“ die Prüfungen nach ihrer echten Dauer. Klickst du eine Prüfung
 			an, färben sich die Zellen: grün erlaubt, gelb ungünstig, rot verboten; dann „＋ hier“ in
@@ -624,7 +624,7 @@
 			machen. Danach „Terminplanung validieren“ laufen lassen. Den Entwurf je Studiengang als CSV
 			oder PDF gibt es unter
 			<a class="link" href="/exports">Downloads & Exporte</a>.
-			<a class="link link-hover whitespace-nowrap text-base-content/50" href="/hilfe#phase1">
+			<a class="link link-hover whitespace-nowrap text-faint" href="/hilfe#phase1">
 				Mehr dazu in der Hilfe →
 			</a>
 		</p>
@@ -638,7 +638,7 @@
 					<span class="font-medium">
 						Ancode <span class="font-mono">{selectedExam}</span> platzieren:
 					</span>
-					<span class="text-base-content/60">
+					<span class="text-muted">
 						in einer Zelle auf „＋ hier“ klicken oder eine freie Zeit setzen:
 					</span>
 					<input type="date" class="input input-bordered input-xs w-36" bind:value={placeDate} />
@@ -667,7 +667,7 @@
 				{#if nonStandard}
 					<div class="flex flex-wrap items-center gap-2">
 						<span class="badge badge-warning badge-sm">keine Standard-Anfangszeit</span>
-						<span class="text-base-content/60">
+						<span class="text-muted">
 							{placeTime} ist keine der Anfangszeiten des Semesters.
 						</span>
 						<button
@@ -679,7 +679,7 @@
 						</button>
 					</div>
 				{/if}
-				{#if placeError}<div class="text-xs text-error">{placeError}</div>{/if}
+				{#if placeError}<div class="text-xs text-error-ink">{placeError}</div>{/if}
 			</div>
 		{/if}
 
@@ -741,7 +741,7 @@
 					class="flex items-center gap-1 {view === 'zeit' ? 'opacity-40' : ''}"
 					title={view === 'zeit' ? 'in der Zeitansicht ohne Wirkung' : undefined}
 				>
-					<span class="text-sm text-base-content/60">reservierte Zeiten zeigen:</span>
+					<span class="text-sm text-muted">reservierte Zeiten zeigen:</span>
 					<button
 						class="badge {jointSlotProgram === '' ? 'badge-neutral' : 'badge-ghost'}"
 						disabled={view === 'zeit'}
@@ -838,9 +838,9 @@
 					</div>
 					<div class="mt-1 flex items-center gap-1 font-semibold">
 						<span class="font-mono">{otherFkAncode(e)}</span>
-						<span class="text-base-content/50">&sum;{e.studentRegsCount}</span>
+						<span class="text-faint">&sum;{e.studentRegsCount}</span>
 					</div>
-					<div class="truncate text-base-content/70">{e.zpaExam?.module}</div>
+					<div class="truncate text-muted">{e.zpaExam?.module}</div>
 					{#if e.constraints?.notPlannedByMe}
 						<div class="mt-1">
 							<span class="badge badge-outline badge-sm">
@@ -899,7 +899,7 @@
 				<div class="flex flex-col gap-6">
 					{#each weeks.weekList as w}
 						<div class="flex flex-col gap-1">
-							<div class="text-sm font-semibold text-base-content/70">KW {w.weekNum}</div>
+							<div class="text-sm font-semibold text-muted">KW {w.weekNum}</div>
 							<div class="overflow-x-auto rounded-lg border border-base-300">
 								<!-- table-fixed: alle Tagesspalten gleich breit (auch über Wochen hinweg);
 								     min-width sorgt für ≥ 11rem je Tag → horizontales Scrollen auf schmalen
@@ -916,7 +916,7 @@
 												<th class="bg-base-200 text-center">
 													<div>{WD2[wd]}</div>
 													{#if d}
-														<div class="text-xs font-normal text-base-content/60">
+														<div class="text-xs font-normal text-muted">
 															{ddmm(/** @type {Date} */ (dateObj(d.date)))}
 														</div>
 													{/if}
@@ -945,12 +945,12 @@
 					{/each}
 				</div>
 			{:else if !timeCal.weekList.length}
-				<div class="text-sm text-base-content/50">Keine geplanten Prüfungen mit Zeit.</div>
+				<div class="text-sm text-faint">Keine geplanten Prüfungen mit Zeit.</div>
 			{:else}
 				<div class="flex flex-col gap-6">
 					{#each timeCal.weekList as w}
 						<div class="flex flex-col gap-1">
-							<div class="text-sm font-semibold text-base-content/70">KW {w.weekNum}</div>
+							<div class="text-sm font-semibold text-muted">KW {w.weekNum}</div>
 							<div class="overflow-x-auto">
 								<div class="flex gap-2" style="min-width:max-content">
 									<div
@@ -959,7 +959,7 @@
 									>
 										{#each timeCal.hours as h}
 											<div
-												class="absolute right-1 -translate-y-1/2 text-[10px] tabular-nums text-base-content/50"
+												class="absolute right-1 -translate-y-1/2 text-[10px] tabular-nums text-faint"
 												style="top:{(h - timeCal.min) * PX_PER_MIN}px"
 											>
 												{hhmm(h)}
@@ -969,7 +969,7 @@
 									{#each timeCal.cols as wd}
 										{@const dd = w.byWd.get(wd)}
 										<div class="flex-1" style="min-width:11rem">
-											<div class="mb-1 text-center text-xs font-medium text-base-content/60">
+											<div class="mb-1 text-center text-xs font-medium text-muted">
 												{WD2[wd]}{#if dd}
 													· {ddmm(dd.items[0].dt)}{/if}
 											</div>
@@ -1020,9 +1020,7 @@
 															<div class="truncate text-[10px] leading-tight">
 																{x.e.zpaExam.module}
 															</div>
-															<div
-																class="text-[10px] leading-tight tabular-nums text-base-content/60"
-															>
+															<div class="text-[10px] leading-tight tabular-nums text-muted">
 																{hhmm(x.startMin)} · {x.dur}′ · ∑{x.e.studentRegsCount}
 															</div>
 														</div>
@@ -1047,7 +1045,7 @@
 						<h2 class="text-lg font-semibold">Außerhalb des Standardrasters</h2>
 						<span class="badge badge-warning badge-sm tabular-nums">{examsNotOnGrid.length}</span>
 					</div>
-					<p class="text-sm text-base-content/60">
+					<p class="text-sm text-muted">
 						Diese Prüfungen beginnen nicht auf einer Slot-Anfangszeit (externe/fremdgeplante
 						Prüfungen bzw. abweichende Zeiten). In der Slot-Ansicht stehen sie ⏱-markiert in der
 						Spalte ihres Zeitfensters — die echte Startzeit ist dort als Badge angezeigt.
@@ -1061,14 +1059,14 @@
 									<span class="badge badge-warning badge-sm gap-1 tabular-nums">
 										⏱ {offGridTime(e.planEntry?.starttime)}
 									</span>
-									<span class="text-base-content/60">{fmtDateTime(e.planEntry?.starttime)}</span>
+									<span class="text-muted">{fmtDateTime(e.planEntry?.starttime)}</span>
 								</div>
 								<div class="flex items-center gap-1 font-semibold">
 									<span class="font-mono">{otherFkAncode(e)}</span>
 									{#if e.zpaExam?.isRepeaterExam}<span title="Wiederholung">🔁</span>{/if}
 								</div>
 								<div class="truncate">{e.zpaExam?.module}</div>
-								<div class="text-base-content/50">
+								<div class="text-faint">
 									{e.zpaExam?.mainExamer} · &sum;{e.studentRegsCount}
 								</div>
 								{#if e.constraints?.notPlannedByMe}
@@ -1104,7 +1102,7 @@
 						<h2 class="text-lg font-semibold">Von anderen FKs geplant (ohne Slot)</h2>
 						<span class="badge badge-neutral badge-sm tabular-nums">{otherFkNoSlot.length}</span>
 					</div>
-					<p class="text-sm text-base-content/60">
+					<p class="text-sm text-muted">
 						Diese Prüfungen plant eine andere Fakultät — sie bekommen von dir keinen Slot. Sobald
 						sie eine Zeit haben, erscheinen sie zur Konflikt-Übersicht an ihrer Zeit im Raster.
 						Zeiten setzt du unter <a href="/exam/external" class="link link-primary">
@@ -1124,15 +1122,15 @@
 										</span>{/if}
 								</div>
 								<div class="truncate">{e.zpaExam?.module}</div>
-								<div class="text-base-content/50">
+								<div class="text-faint">
 									{e.zpaExam?.mainExamer} · ∑{e.studentRegsCount}
 								</div>
 								{#if t}
-									<div class="tabular-nums text-base-content/70">
-										{t} Uhr <span class="text-base-content/40">(außerhalb Zeitraum)</span>
+									<div class="tabular-nums text-muted">
+										{t} Uhr <span class="text-faint">(außerhalb Zeitraum)</span>
 									</div>
 								{:else}
-									<div class="text-warning">noch keine Zeit</div>
+									<div class="text-warning-ink">noch keine Zeit</div>
 								{/if}
 							</div>
 						{/each}

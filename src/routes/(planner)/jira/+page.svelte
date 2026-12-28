@@ -247,7 +247,7 @@
 					href={issue.url}
 					target="_blank"
 					rel="noreferrer"
-					class="ml-1 text-base-content/40 hover:text-primary"
+					class="ml-1 text-faint hover:text-primary"
 					title="in Jira öffnen"
 					onclick={(e) => e.stopPropagation()}
 				>
@@ -259,11 +259,11 @@
 		<td class="whitespace-nowrap">
 			{#if issue.status}<span class="badge badge-info badge-sm">{issue.status}</span>{/if}
 		</td>
-		<td class="whitespace-nowrap text-sm text-base-content/70">
+		<td class="whitespace-nowrap text-sm text-muted">
 			{issue.reporter?.displayName ?? '—'}
 		</td>
 		{#if anyCreated}
-			<td class="tabular-nums whitespace-nowrap text-sm text-base-content/60">
+			<td class="tabular-nums whitespace-nowrap text-sm text-muted">
 				{formatJiraDate(issue.created)}
 			</td>
 		{/if}
@@ -280,14 +280,14 @@
 			<span class="badge badge-error gap-1">○ {status.text}</span>
 		{/if}
 		{#if connection?.emailAddress}
-			<span class="text-sm text-base-content/50">{connection.emailAddress}</span>
+			<span class="text-sm text-faint">{connection.emailAddress}</span>
 		{/if}
 		<div class="flex-1"></div>
 		<button class="btn btn-ghost btn-sm" disabled={checking} onclick={recheck}>
 			{checking ? 'prüfe …' : 'Verbindung prüfen'}
 		</button>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Die Issues im Jira-Projekt der Prüfungsplanung. Hier liest du offene Issues, kommentierst sie,
 		änderst ihren Status und hängst Dateien an, ohne Jira zu öffnen. Dafür braucht dein Zugang ein
 		persönliches Jira-Token, das du unter „Mein Account“ hinterlegst.
@@ -343,10 +343,7 @@
 								{@render issueRow(issue)}
 							{:else}
 								<tr>
-									<td
-										colspan={anyCreated ? 5 : 4}
-										class="py-4 text-center text-sm text-base-content/50"
-									>
+									<td colspan={anyCreated ? 5 : 4} class="py-4 text-center text-sm text-faint">
 										Keine offenen Issues.
 									</td>
 								</tr>
@@ -366,7 +363,7 @@
 					<button class="btn btn-ghost btn-xs" onclick={() => (showCreate = false)}>✕</button>
 				</div>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Zusammenfassung *</span>
+					<span class="text-xs font-medium text-muted">Zusammenfassung *</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm w-full"
@@ -375,16 +372,14 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Beschreibung</span>
+					<span class="text-xs font-medium text-muted">Beschreibung</span>
 					<textarea
 						class="textarea textarea-bordered textarea-sm w-full"
 						rows="5"
 						bind:value={cDescription}
 						placeholder="optional"></textarea>
 				</label>
-				<div class="text-xs text-base-content/50">
-					Projekt FK07PP, Typ „Task" (Backend-Default).
-				</div>
+				<div class="text-xs text-faint">Projekt FK07PP, Typ „Task" (Backend-Default).</div>
 				<div>
 					<button
 						class="btn btn-primary btn-sm"
@@ -398,7 +393,7 @@
 					<div class="alert alert-error py-2 text-sm"><span>{createError}</span></div>
 				{/if}
 			{:else if detailLoading}
-				<div class="flex items-center gap-2 text-sm text-base-content/60">
+				<div class="flex items-center gap-2 text-sm text-muted">
 					<span class="loading loading-spinner loading-sm"></span> lädt …
 				</div>
 			{:else if detailError}
@@ -418,13 +413,13 @@
 						</span>{/if}
 					{#if detail.status}<span class="badge badge-info badge-sm">{detail.status}</span>{/if}
 				</div>
-				<div class="text-sm text-base-content/60">
+				<div class="text-sm text-muted">
 					{detail.reporter?.displayName ?? '—'}{#if detail.reporter?.emailAddress}<span
-							class="text-base-content/40"
+							class="text-faint"
 						>
 							· {detail.reporter.emailAddress}
 						</span>{/if}
-					{#if formatJiraDate(detail.created)}<span class="text-base-content/40">
+					{#if formatJiraDate(detail.created)}<span class="text-faint">
 							· {formatJiraDate(detail.created)}
 						</span>{/if}
 				</div>
@@ -439,19 +434,19 @@
 
 				<!-- Kommentar-Thread (oldest-first) -->
 				<div class="flex flex-col gap-2">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Kommentare ({detail.comments?.length ?? 0})
 					</span>
 					{#each detail.comments ?? [] as c}
 						<div class="rounded-md border border-base-300 p-2 text-sm">
-							<div class="mb-1 flex flex-wrap gap-2 text-xs text-base-content/50">
-								<span class="font-medium text-base-content/70">{c.author?.displayName ?? '—'}</span>
+							<div class="mb-1 flex flex-wrap gap-2 text-xs text-faint">
+								<span class="font-medium text-muted">{c.author?.displayName ?? '—'}</span>
 								<span>{formatJiraDate(c.created)}</span>
 							</div>
 							<div class="whitespace-pre-wrap">{c.body}</div>
 						</div>
 					{:else}
-						<span class="text-sm text-base-content/40">Noch keine Kommentare.</span>
+						<span class="text-sm text-faint">Noch keine Kommentare.</span>
 					{/each}
 				</div>
 
@@ -470,7 +465,7 @@
 						>
 							{commenting ? 'sende …' : 'Kommentar'}
 						</button>
-						{#if commentMsg}<span class="text-sm text-error">{commentMsg}</span>{/if}
+						{#if commentMsg}<span class="text-sm text-error-ink">{commentMsg}</span>{/if}
 					</div>
 				</div>
 
@@ -493,12 +488,12 @@
 					>
 						{transitioning ? 'ändere …' : 'ausführen'}
 					</button>
-					{#if transitionMsg}<span class="text-sm text-base-content/70">{transitionMsg}</span>{/if}
+					{#if transitionMsg}<span class="text-sm text-muted">{transitionMsg}</span>{/if}
 				</div>
 
 				<!-- Datei anhängen -->
 				<div class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Datei anhängen (PDF/CSV …)</span>
+					<span class="text-xs font-medium text-muted">Datei anhängen (PDF/CSV …)</span>
 					<div class="flex flex-wrap items-center gap-2">
 						<input
 							type="file"
@@ -514,12 +509,10 @@
 							{attaching ? 'lädt …' : 'anhängen'}
 						</button>
 					</div>
-					{#if attachMsg}<span class="text-sm text-base-content/70">{attachMsg}</span>{/if}
+					{#if attachMsg}<span class="text-sm text-muted">{attachMsg}</span>{/if}
 				</div>
 			{:else}
-				<div
-					class="flex h-full items-center justify-center py-12 text-center text-sm text-base-content/50"
-				>
+				<div class="flex h-full items-center justify-center py-12 text-center text-sm text-faint">
 					Wähle links ein Issue — oder lege ein neues an.
 				</div>
 			{/if}

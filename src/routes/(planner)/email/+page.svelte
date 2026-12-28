@@ -54,7 +54,7 @@
 <div class="mx-2 mt-4 flex flex-col gap-6">
 	<div class="flex flex-col gap-2">
 		<h1 class="text-2xl font-semibold">E-Mails versenden</h1>
-		<p class="max-w-3xl text-sm text-base-content/60">
+		<p class="max-w-3xl text-sm text-muted">
 			Jeder Versand ist standardmäßig ein <strong>Probelauf</strong> — die Mails gehen dann nicht an
 			die Empfänger, sondern werden als <span class="font-mono">.eml</span>-Anhänge gebündelt an die
 			Testadresse (dich als Planer) geschickt. Über „Wirklich senden …" wird nach einer Bestätigung
@@ -93,7 +93,7 @@
 			<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
 				<div class="flex flex-wrap items-end gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">AnCode</span>
+						<span class="text-xs font-medium text-muted">AnCode</span>
 						<input type="number" class="input input-bordered input-sm w-28" bind:value={pdAncode} />
 					</label>
 					<label class="label cursor-pointer gap-2">
@@ -119,15 +119,15 @@
 			<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
 				<div class="flex flex-wrap items-end gap-2">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Studiengang</span>
+						<span class="text-xs font-medium text-muted">Studiengang</span>
 						<input type="text" class="input input-bordered input-sm w-28" bind:value={puProgram} />
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">AnCode</span>
+						<span class="text-xs font-medium text-muted">AnCode</span>
 						<input type="number" class="input input-bordered input-sm w-24" bind:value={puAncode} />
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">E-Mail</span>
+						<span class="text-xs font-medium text-muted">E-Mail</span>
 						<input type="text" class="input input-bordered input-sm w-48" bind:value={puEmail} />
 					</label>
 				</div>
@@ -149,7 +149,7 @@
 			<!-- Neuer NTA -->
 			<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Matrikelnummer</span>
+					<span class="text-xs font-medium text-muted">Matrikelnummer</span>
 					<input
 						type="text"
 						inputmode="numeric"
@@ -171,7 +171,7 @@
 			<!-- NTA Einzelraum einzeln -->
 			<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Matrikelnummer</span>
+					<span class="text-xs font-medium text-muted">Matrikelnummer</span>
 					<input
 						type="text"
 						inputmode="numeric"
@@ -195,11 +195,11 @@
 	<!-- Bereits gesendet: ganz unten, in Workflow-Reihenfolge -->
 	{#if sentEmails.length}
 		<section class="flex flex-col gap-3 border-t border-base-300 pt-4">
-			<h2 class="text-lg font-semibold text-base-content/50">
+			<h2 class="text-lg font-semibold text-faint">
 				Bereits gesendet
 				<span class="badge badge-ghost badge-sm tabular-nums">{sentEmails.length}</span>
 			</h2>
-			<p class="text-sm text-base-content/60">
+			<p class="text-sm text-muted">
 				Laut Workflow-Status erledigt — nur noch Probelauf. Zum erneuten Senden das Häkchen auf der
 				<a class="link" href="/">Startseite</a> zurücksetzen.
 			</p>

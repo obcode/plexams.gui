@@ -318,7 +318,7 @@
 			<span class="badge badge-secondary badge-lg tabular-nums">{mineCount} meine</span>
 		{/if}
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Die Buchungen der T-Bau-Räume, wie sie in <Term id="anny" /> stehen. Gebucht wird in Anny selbst;
 		hier rufst du die Buchungen nur ab. Eine <Term id="exahm" />- oder <Term id="seb" />-Prüfung
 		kann nur zu einer Zeit stattfinden, für die es eine Buchung gibt. Nach jeder Änderung in Anny
@@ -340,18 +340,16 @@
 		<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-3">
 			<div class="flex items-center gap-2">
 				<span class="font-medium">Eigene Namen</span>
-				<span class="text-xs text-base-content/50">
-					bestimmen, welche Buchungen als „meine" gelten
-				</span>
+				<span class="text-xs text-faint"> bestimmen, welche Buchungen als „meine" gelten </span>
 			</div>
 			<div class="flex flex-wrap items-center gap-1.5">
 				{#each names as n}
 					<span class="badge badge-neutral gap-1">
 						{n}
-						<button class="text-error" title="entfernen" onclick={() => rmName(n)}>✕</button>
+						<button class="text-error-ink" title="entfernen" onclick={() => rmName(n)}>✕</button>
 					</span>
 				{:else}
-					<span class="text-sm text-base-content/40">— noch keine Namen</span>
+					<span class="text-sm text-faint">— noch keine Namen</span>
 				{/each}
 			</div>
 			<div class="flex items-center gap-2">
@@ -381,15 +379,13 @@
 
 	<!-- Anny-Räume (requestWith: ANNY, auf der Räume-Seite gepflegt) -->
 	<div class="flex flex-wrap items-center gap-2 text-sm">
-		<span class="text-base-content/60">Anny-Räume:</span>
+		<span class="text-muted">Anny-Räume:</span>
 		{#each annyRooms as r}
 			<span class="badge badge-outline badge-sm font-mono">{r}</span>
 		{:else}
-			<span class="text-base-content/40">
-				— keine (auf der Räume-Seite via „Anforderung: Anny")
-			</span>
+			<span class="text-faint"> — keine (auf der Räume-Seite via „Anforderung: Anny") </span>
 		{/each}
-		<a href="/rooms" class="link link-hover text-xs text-base-content/50">pflegen →</a>
+		<a href="/rooms" class="link link-hover text-xs text-faint">pflegen →</a>
 	</div>
 
 	<!-- Ansicht umschalten -->
@@ -438,7 +434,7 @@
 				placeholder="Suche (Name, Beschreibung, Raum, Nr.) …"
 			/>
 			<div class="flex-1"></div>
-			<span class="text-sm text-base-content/50 tabular-nums">{filtered.length} angezeigt</span>
+			<span class="text-sm text-faint tabular-nums">{filtered.length} angezeigt</span>
 		</div>
 	{/if}
 
@@ -456,14 +452,14 @@
 		{/if}
 
 		{#if calBookings.length === 0}
-			<div class="rounded-lg border border-base-300 p-8 text-center text-sm text-base-content/50">
+			<div class="rounded-lg border border-base-300 p-8 text-center text-sm text-faint">
 				Keine Buchungen im gewählten Zeitraum.
 			</div>
 		{:else}
 			<div class="flex flex-col gap-4">
 				{#each calendarWeeks as week}
 					<div class="overflow-x-auto rounded-lg border border-base-300 bg-base-100 p-2">
-						<div class="mb-1 px-1 text-xs font-semibold text-base-content/60 tabular-nums">
+						<div class="mb-1 px-1 text-xs font-semibold text-muted tabular-nums">
 							{week.rangeLabel}
 						</div>
 						<div class="flex min-w-fit">
@@ -473,7 +469,7 @@
 								<div class="relative" style="height:{totalHeight}px">
 									{#each hourMarks as h}
 										<div
-											class="absolute right-1 text-[10px] text-base-content/40"
+											class="absolute right-1 text-[10px] text-faint"
 											style="top:{(h * 60 - timeRange.lo) * PX_PER_MIN - 6}px"
 										>
 											{h}:00
@@ -487,7 +483,7 @@
 									<div class="min-w-[130px] flex-1">
 										<div class="h-6 text-center text-xs font-medium tabular-nums">
 											{day.label}
-											{#if day.date}<span class="text-base-content/40">
+											{#if day.date}<span class="text-faint">
 													· {mkDateShort(day.date)}
 												</span>{/if}
 										</div>
@@ -547,7 +543,7 @@
 				<tbody>
 					{#if filtered.length === 0}
 						<tr>
-							<td colspan="6" class="py-8 text-center text-sm text-base-content/50">
+							<td colspan="6" class="py-8 text-center text-sm text-faint">
 								Keine Buchungen gefunden
 							</td>
 						</tr>
@@ -595,7 +591,7 @@
 			</label>
 			<div class="flex-1"></div>
 			<div class="flex flex-wrap items-center gap-1">
-				<span class="text-sm text-base-content/50">Tage:</span>
+				<span class="text-sm text-faint">Tage:</span>
 				{#each availableDays as day}
 					<button
 						class="badge gap-1 tabular-nums {selectedDays.includes(day)
@@ -625,10 +621,7 @@
 				<tbody>
 					{#if filteredSlots.length === 0}
 						<tr>
-							<td
-								colspan={roomOrder.length + 1}
-								class="py-8 text-center text-sm text-base-content/50"
-							>
+							<td colspan={roomOrder.length + 1} class="py-8 text-center text-sm text-faint">
 								Keine passenden Slots gefunden
 							</td>
 						</tr>
@@ -640,7 +633,7 @@
 										{fmtDate(slot.date)}
 										{slot.start || ''}
 									</div>
-									<div class="text-xs text-base-content/50">
+									<div class="text-xs text-faint">
 										{slot.date ? mkDateShort(slot.date) : '—'} · {slot.start
 											? slot.start.slice(0, 5)
 											: '—'}
@@ -658,7 +651,7 @@
 								{#each roomOrder as room}
 									<td class="min-w-[230px] align-top">
 										{#if (slot.bookingsByRoom[room] || []).length === 0}
-											<span class="text-base-content/20">—</span>
+											<span class="text-faint">—</span>
 										{:else}
 											<div class="flex flex-col gap-1.5">
 												{#each slot.bookingsByRoom[room] || [] as b}
@@ -667,7 +660,7 @@
 															{fmtTime(b.startDate)} – {fmtTime(b.endDate)}
 														</div>
 														{#if b.description}
-															<div class="mt-0.5 text-xs text-base-content/60">{b.description}</div>
+															<div class="mt-0.5 text-xs text-muted">{b.description}</div>
 														{/if}
 													</div>
 												{/each}

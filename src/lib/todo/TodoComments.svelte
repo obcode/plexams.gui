@@ -70,7 +70,7 @@
 <div class="flex flex-col gap-3">
 	{#each comments as c (c.id)}
 		<div class="flex flex-col gap-1 rounded-lg bg-base-200/50 p-3">
-			<div class="flex flex-wrap items-baseline gap-x-2 text-xs text-base-content/60">
+			<div class="flex flex-wrap items-baseline gap-x-2 text-xs text-muted">
 				<span class="font-medium text-base-content/80">{c.authorName}</span>
 				<span>{formatDateTime(c.createdAt)}</span>
 				{#if c.editedAt}
@@ -100,7 +100,7 @@
 			{/if}
 		</div>
 	{:else}
-		<p class="text-sm text-base-content/50">Noch keine Kommentare.</p>
+		<p class="text-sm text-faint">Noch keine Kommentare.</p>
 	{/each}
 
 	{#if error}
@@ -117,7 +117,7 @@
 					if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) add();
 				}}></textarea>
 			<div class="flex items-center justify-end gap-2">
-				<span class="text-xs text-base-content/40">Strg+Enter</span>
+				<span class="text-xs text-faint">Strg+Enter</span>
 				<WriteButton class="btn btn-primary btn-sm" onclick={add} disabled={busy || !body.trim()}>
 					Kommentieren
 				</WriteButton>

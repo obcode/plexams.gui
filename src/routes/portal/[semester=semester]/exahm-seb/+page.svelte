@@ -32,7 +32,7 @@
 <h1 class="mt-2 text-2xl font-semibold">Prüfungen mit EXaHM oder SEB · {data.semester}</h1>
 
 {#if inquiry.deadline}
-	<p class="mt-1 text-base-content/70">Bitte bis {formatBerlin(inquiry.deadline)} Uhr melden.</p>
+	<p class="mt-1 text-muted">Bitte bis {formatBerlin(inquiry.deadline)} Uhr melden.</p>
 {/if}
 {#if inquiry.intro}
 	<p class="mt-4 whitespace-pre-line">{inquiry.intro}</p>
@@ -65,7 +65,7 @@
 	<section class="mt-6">
 		<h2 class="text-lg font-medium">Ihre Meldungen</h2>
 		{#if active.length === 0}
-			<p class="mt-2 text-base-content/70">
+			<p class="mt-2 text-muted">
 				{#if inquiry.nothingToReport}
 					Sie haben angegeben, dass Sie keine Prüfung mit EXaHM oder SEB haben.
 				{:else}
@@ -104,10 +104,10 @@
 									· {entry.durationMin} Minuten{/if}
 							</p>
 							{#if entry.teacher.id !== ownId}
-								<p class="text-sm text-base-content/70">Für {entry.teacher.fullname}</p>
+								<p class="text-sm text-muted">Für {entry.teacher.fullname}</p>
 							{/if}
 							{#if entry.remark}
-								<p class="text-sm whitespace-pre-line text-base-content/70">„{entry.remark}"</p>
+								<p class="text-sm whitespace-pre-line text-muted">„{entry.remark}"</p>
 							{/if}
 							{#if entry.reviewNote}
 								<p class="text-sm">
@@ -115,7 +115,7 @@
 									{entry.reviewNote}
 								</p>
 							{/if}
-							<p class="text-xs text-base-content/60">
+							<p class="text-xs text-muted">
 								Zuletzt {formatBerlin(entry.submittedAt)} Uhr von {entry.submittedBy}
 							</p>
 							{#if inquiry.open}

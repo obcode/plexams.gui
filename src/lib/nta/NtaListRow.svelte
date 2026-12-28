@@ -47,8 +47,8 @@
 	</td>
 	<td class="min-w-40">
 		<div class="font-medium">{p.name}</div>
-		<div class="font-mono text-xs text-base-content/60">{row.mtknr}</div>
-		<div class="text-xs text-base-content/60">
+		<div class="font-mono text-xs text-muted">{row.mtknr}</div>
+		<div class="text-xs text-muted">
 			{row.stg}{#if p.program && !row.stg.startsWith(p.program)}&nbsp;→ {p.program}{/if}
 			{#if row.beginnStudium}· seit {row.beginnStudium}{/if}
 		</div>
@@ -66,14 +66,14 @@
 	</td>
 	<td class="min-w-64 text-xs">
 		{#each row.problems as problem}
-			<div class="text-error">⚠ {problem}</div>
+			<div class="text-error-ink">⚠ {problem}</div>
 		{/each}
 		{#if significant.length}
 			<div class="font-medium">Abweichung von den Stammdaten:</div>
 			<ul class="ml-4 list-disc">
 				{#each significant as c}
 					<li>
-						{c.label}: <s class="text-base-content/50">{c.old || '—'}</s> → <b>{c.new || '—'}</b>
+						{c.label}: <s class="text-faint">{c.old || '—'}</s> → <b>{c.new || '—'}</b>
 					</li>
 				{/each}
 			</ul>
@@ -82,7 +82,7 @@
 			<div>Noch nicht in den NTA-Stammdaten.</div>
 		{/if}
 		{#if wording.length}
-			<details class="text-base-content/60">
+			<details class="text-muted">
 				<summary class="cursor-pointer">
 					{row.status === 'UNCHANGED' ? 'Gleicher Inhalt, ' : ''}andere Formulierung ({wording
 						.map((/** @type {any} */ c) => c.label)
@@ -100,14 +100,14 @@
 				</div>
 			</details>
 		{:else if row.status === 'UNCHANGED'}
-			<div class="text-base-content/60">Stimmt mit den Stammdaten überein.</div>
+			<div class="text-muted">Stimmt mit den Stammdaten überein.</div>
 		{/if}
 		{#each row.infos as info}
-			<div class="text-info">ℹ {info}</div>
+			<div class="text-info-ink">ℹ {info}</div>
 		{/each}
 		{#if primussRegsAvailable}
 			{#if row.regsOnlyInList.length || row.regsOnlyInPrimuss.length}
-				<div class="mt-1 text-base-content/70">
+				<div class="mt-1 text-muted">
 					{#if row.regsOnlyInList.length}
 						<div>Nur in der Liste angemeldet: {row.regsOnlyInList.map(reg).join(', ')}</div>
 					{/if}
@@ -116,12 +116,12 @@
 					{/if}
 				</div>
 			{:else if row.regs.length}
-				<div class="mt-1 text-base-content/50">
+				<div class="mt-1 text-faint">
 					{row.regs.length} Anmeldungen, gleich wie in Primuss
 				</div>
 			{/if}
 		{:else if row.regs.length}
-			<div class="mt-1 text-base-content/50">{row.regs.length} Anmeldungen laut Liste</div>
+			<div class="mt-1 text-faint">{row.regs.length} Anmeldungen laut Liste</div>
 		{/if}
 	</td>
 	<td>

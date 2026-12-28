@@ -66,7 +66,7 @@
 <div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 	<div class="flex flex-wrap items-center gap-2">
 		<span class="font-semibold">Probelauf-Empfänger</span>
-		<span class="text-sm text-base-content/50">
+		<span class="text-sm text-faint">
 			gilt bis zum nächsten Neustart des Servers, für alle Planer
 		</span>
 	</div>
@@ -87,7 +87,7 @@
 
 	<div class="flex flex-wrap items-end gap-3">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">
+			<span class="text-xs font-medium text-muted">
 				E-Mail (leer = Testadresse aus der Semester-Konfiguration)
 			</span>
 			<input
@@ -106,12 +106,12 @@
 			</WriteButton>
 		{/if}
 		{#if savedAt}
-			<span class="text-xs text-success">gespeichert ({savedAt})</span>
+			<span class="text-xs text-success-ink">gespeichert ({savedAt})</span>
 		{/if}
 	</div>
 
 	{#if $dryRunTestMail}
-		<div class="text-xs text-base-content/50">
+		<div class="text-xs text-faint">
 			Probeläufe gehen aktuell an <span class="font-mono">{$dryRunTestMail.current}</span>. Ohne
 			Eintrag:
 			<span class="font-mono">{$dryRunTestMail.default}</span>.

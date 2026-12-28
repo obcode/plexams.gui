@@ -106,7 +106,7 @@
 
 {#if exam}
 	<div class="mx-2 mt-4 flex flex-col gap-4">
-		<a href="/exam/assembledExams" class="link link-hover text-sm text-base-content/50">
+		<a href="/exam/assembledExams" class="link link-hover text-sm text-faint">
 			← alle aufbereiteten Prüfungen
 		</a>
 
@@ -138,9 +138,9 @@
 					<span class="badge badge-ghost self-center">noch kein Termin</span>
 				{/if}
 			</div>
-			<div class="text-base-content/70">
+			<div class="text-muted">
 				{exam.zpaExam.mainExamer} ·
-				<span class="text-base-content/50">{exam.zpaExam.examTypeFull}</span>
+				<span class="text-faint">{exam.zpaExam.examTypeFull}</span>
 				· <span class="tabular-nums">{exam.zpaExam.duration} min</span>
 			</div>
 
@@ -215,7 +215,7 @@
 						<span class="badge badge-error badge-sm">{sameDayCount} am selben Tag</span>
 					{/if}
 				</div>
-				<p class="text-xs text-base-content/60">
+				<p class="text-xs text-muted">
 					Prüfungen, die Studierende dieser Prüfung ebenfalls schreiben, mit ihrem Termin im
 					aktuellen Plan. Rot markiert sind die am selben Tag wie diese Prüfung.
 				</p>
@@ -231,7 +231,7 @@
 							{#if other}<span class="font-medium">{other.module}</span>{/if}
 						</a>
 						{#if other?.mainExamer}
-							<span class="text-base-content/60">{other.mainExamer}</span>
+							<span class="text-muted">{other.mainExamer}</span>
 						{/if}
 						{#if planTimes[cf.ancode]}
 							<span
@@ -249,7 +249,7 @@
 								{#if sameDayAsOwn(cf.ancode)}· selber Tag{/if}
 							</span>
 						{:else}
-							<span class="badge badge-ghost badge-sm text-base-content/50">kein Termin</span>
+							<span class="badge badge-ghost badge-sm text-faint">kein Termin</span>
 						{/if}
 						<span class="badge badge-warning badge-sm tabular-nums">
 							{cf.numberOfStuds} gemeinsam
@@ -270,7 +270,7 @@
 					{duplicates.length}
 					{duplicates.length === 1 ? 'Person steht' : 'Personen stehen'} in mehreren Sammellisten
 				</div>
-				<p class="text-base-content/70">
+				<p class="text-muted">
 					Sie zählen für diese Prüfung nur einmal und stehen unten nur in der Liste des
 					Studiengangs, in dem sie eingeschrieben sind (sonst in der ersten). Ins ZPA gehen sie
 					ebenfalls nur einmal.
@@ -279,7 +279,7 @@
 					{#each duplicates as d (d.mtknr)}
 						<li>
 							{d.name}
-							<span class="text-base-content/60">
+							<span class="text-muted">
 								— steht bei {d.keptIn}, entfernt aus {d.removedFrom.join(', ')}
 							</span>
 						</li>
@@ -303,7 +303,7 @@
 								ohne Primuss-Liste
 							</span>
 						{:else}
-							<span class="truncate text-sm text-base-content/60" title={pe.exam.module}>
+							<span class="truncate text-sm text-muted" title={pe.exam.module}>
 								{pe.exam.module}
 							</span>
 						{/if}
@@ -321,7 +321,7 @@
 										? 'bg-base-200/30'
 										: ''}"
 								>
-									<span class="w-6 shrink-0 text-right tabular-nums text-base-content/30">
+									<span class="w-6 shrink-0 text-right tabular-nums text-faint">
 										{i + 1}
 									</span>
 									<span class="min-w-0 flex-1">
@@ -330,11 +330,11 @@
 												NTA
 											</span>{/if}
 										{#if s.zpaStudent?.email}
-											<span class="text-xs text-base-content/40">· {s.zpaStudent.email}</span>
+											<span class="text-xs text-faint">· {s.zpaStudent.email}</span>
 										{/if}
 									</span>
 									{#if !pe.withoutPrimussList}<button
-											class="btn btn-ghost btn-xs shrink-0 text-error"
+											class="btn btn-ghost btn-xs shrink-0 text-error-ink"
 											title="Anmeldung entfernen"
 											disabled={busy}
 											onclick={() => removeReg(s)}
@@ -345,10 +345,10 @@
 							{/each}
 						</ol>
 					{:else}
-						<div class="px-3 py-3 text-sm text-base-content/40">keine Anmeldungen</div>
+						<div class="px-3 py-3 text-sm text-faint">keine Anmeldungen</div>
 					{/if}
 					{#if pe.withoutPrimussList}
-						<div class="border-t border-base-300 px-3 py-2 text-xs text-base-content/50">
+						<div class="border-t border-base-300 px-3 py-2 text-xs text-faint">
 							Änderungen an diesen Anmeldungen in der Sammelliste, aus der sie kommen.
 						</div>
 					{:else}<div class="flex items-center gap-1.5 border-t border-base-300 px-3 py-2">

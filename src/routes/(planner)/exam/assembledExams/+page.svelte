@@ -117,18 +117,18 @@
 				{$resettingAssembled ? 'setzt zurück …' : 'Zurücksetzen'}
 			</WriteButton>
 			{#if !canGenerate}
-				<span class="text-sm text-warning">
+				<span class="text-sm text-warning-ink">
 					Generieren geht erst, wenn auf der <a class="link" href="/">Startseite</a> vier Schritte abgehakt
 					sind: Prüfungen aus ZPA importiert, Primuss-Anmeldedaten importiert, ZPA- &amp; Primuss-Prüfungen
 					verknüpft und die Vorgaben eingetragen.
 				</span>
 			{:else if stale}
-				<span class="text-sm text-warning">
+				<span class="text-sm text-warning-ink">
 					⚠ Seit dem letzten Generieren wurden Anmeldungen, Nachteilsausgleiche oder Vorgaben
 					geändert. Bitte neu generieren, sonst plant Plexams mit dem alten Stand.
 				</span>
 			{:else}
-				<span class="text-sm text-base-content/50">
+				<span class="text-sm text-faint">
 					Erzeugt die aufbereiteten Prüfungen und je Studierender:m die Liste der Anmeldungen neu.
 					Termine und Räume bleiben dabei erhalten. Fehlen zu Angemeldeten noch die Angaben aus dem
 					ZPA (E-Mail-Adressen), werden sie dabei nachgeladen; das erste Mal dauert das etwas
@@ -190,7 +190,7 @@
 									<span>{c.module}</span>
 								</div>
 								{#if (c.details ?? []).length}
-									<ul class="mt-1 ml-1 list-inside list-disc text-xs text-base-content/70">
+									<ul class="mt-1 ml-1 list-inside list-disc text-xs text-muted">
 										{#each c.details as d}
 											<li>{d}</li>
 										{/each}

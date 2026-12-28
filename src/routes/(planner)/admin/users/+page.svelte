@@ -94,7 +94,7 @@
 <div class="mx-auto max-w-4xl py-6">
 	<header class="mb-6">
 		<h1 class="text-2xl font-bold">👥 Benutzerverwaltung</h1>
-		<p class="mt-1 text-sm text-base-content/60">
+		<p class="mt-1 text-sm text-muted">
 			Wer Plexams benutzen darf und mit welcher Rolle. Angemeldet wird über das Hochschul-Login;
 			hier vergibst du nur die Rolle: <span class="font-medium">VIEWER</span> darf nur lesen,
 			<span class="font-medium">PLANER</span> plant, <span class="font-medium">ADMIN</span> verwaltet
@@ -123,10 +123,10 @@
 		<!-- Benutzer anlegen / Rolle setzen -->
 		<div class="card mb-6 border border-base-300 bg-base-100 shadow-sm">
 			<div class="card-body gap-3 p-4">
-				<h2 class="text-sm font-semibold text-base-content/70">Benutzer anlegen / Rolle setzen</h2>
+				<h2 class="text-sm font-semibold text-muted">Benutzer anlegen / Rolle setzen</h2>
 				<div class="flex flex-wrap items-end gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">E-Mail</span>
+						<span class="text-xs font-medium text-muted">E-Mail</span>
 						<input
 							type="email"
 							class="input input-bordered input-sm w-full sm:w-64"
@@ -135,7 +135,7 @@
 						/>
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Name</span>
+						<span class="text-xs font-medium text-muted">Name</span>
 						<input
 							type="text"
 							class="input input-bordered input-sm w-full sm:w-56"
@@ -144,7 +144,7 @@
 						/>
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Rolle</span>
+						<span class="text-xs font-medium text-muted">Rolle</span>
 						<select class="select select-bordered select-sm w-full sm:w-40" bind:value={role}>
 							{#each roleOptions as r}
 								<option value={r}>{r}</option>
@@ -160,7 +160,7 @@
 					</button>
 				</div>
 				{#if email.trim() && !emailValid}
-					<span class="text-xs text-error">Bitte eine gültige E-Mail-Adresse eingeben.</span>
+					<span class="text-xs text-error-ink">Bitte eine gültige E-Mail-Adresse eingeben.</span>
 				{/if}
 			</div>
 		</div>
@@ -180,7 +180,7 @@
 					{#each users as u (u.email)}
 						<tr class:opacity-50={busyEmail === u.email}>
 							<td class="font-medium">{u.name || '—'}</td>
-							<td class="break-all text-base-content/70">{u.email}</td>
+							<td class="break-all text-muted">{u.email}</td>
 							<td>
 								<select
 									class="select select-bordered select-xs w-32"
@@ -196,7 +196,7 @@
 							</td>
 							<td class="text-right">
 								<button
-									class="btn btn-ghost btn-xs text-error"
+									class="btn btn-ghost btn-xs text-error-ink"
 									disabled={busyEmail === u.email}
 									onclick={() => remove(u)}
 								>
@@ -206,7 +206,7 @@
 						</tr>
 					{:else}
 						<tr>
-							<td colspan="4" class="text-center text-base-content/50">Noch keine Benutzer.</td>
+							<td colspan="4" class="text-center text-faint">Noch keine Benutzer.</td>
 						</tr>
 					{/each}
 				</tbody>

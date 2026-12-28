@@ -158,12 +158,12 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Zusätzliche Prüfungen</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.exams.length}</span>
-		<span class="text-sm text-base-content/50">erscheinen nur im ZPA, werden nicht geplant</span>
+		<span class="text-sm text-faint">erscheinen nur im ZPA, werden nicht geplant</span>
 		<div class="flex-1"></div>
 		<button class="btn btn-primary btn-sm" onclick={openAdd}>+ Prüfung</button>
 	</div>
 
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Hier trägst du Prüfungen ein, die Plexams nicht plant, die beim Übertragen ins <Term id="zpa" /> aber
 		mit im Plan stehen sollen, mit Termin und Raum, wie du sie hier angibst. Sie nehmen an Terminplanung,
 		Raumplanung und Aufsichtenplanung nicht teil.
@@ -174,7 +174,7 @@
 	{/if}
 
 	{#if data.exams.length === 0}
-		<div class="text-sm text-base-content/50">Noch keine zusätzlichen Prüfungen angelegt.</div>
+		<div class="text-sm text-faint">Noch keine zusätzlichen Prüfungen angelegt.</div>
 	{:else}
 		<div class="overflow-x-auto rounded-lg border border-base-300">
 			<table class="table table-sm">
@@ -202,15 +202,15 @@
 													Reserve
 												</span>{/if}
 											{#if r.isHandicap}<span class="badge badge-info badge-xs">NTA</span>{/if}
-											<span class="text-base-content/60">
+											<span class="text-muted">
 												{teacherName.get(r.invigilatorID) ?? (r.invigilatorID || '—')}
 											</span>
-											<span class="text-base-content/40 tabular-nums">
+											<span class="text-faint tabular-nums">
 												· {r.studentCount} Stud · {r.duration} min
 											</span>
 										</div>
 									{:else}
-										<span class="text-base-content/40">—</span>
+										<span class="text-faint">—</span>
 									{/each}
 								</div>
 							</td>
@@ -218,7 +218,7 @@
 								<button class="btn btn-ghost btn-xs" onclick={() => openEdit(ex)}>
 									Bearbeiten
 								</button>
-								<WriteButton class="btn btn-ghost btn-xs text-error" onclick={() => del(ex)}>
+								<WriteButton class="btn btn-ghost btn-xs text-error-ink" onclick={() => del(ex)}>
 									Löschen
 								</WriteButton>
 							</td>
@@ -238,7 +238,7 @@
 			</h2>
 			<div class="mt-3 flex flex-wrap items-end gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">AnCode</span>
+					<span class="text-xs font-medium text-muted">AnCode</span>
 					<input
 						type="number"
 						class="input input-bordered input-sm w-28 tabular-nums"
@@ -246,11 +246,11 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Datum</span>
+					<span class="text-xs font-medium text-muted">Datum</span>
 					<input type="date" class="input input-bordered input-sm" bind:value={editing.date} />
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Zeit</span>
+					<span class="text-xs font-medium text-muted">Zeit</span>
 					<input type="time" class="input input-bordered input-sm" bind:value={editing.time} />
 				</label>
 			</div>
@@ -264,7 +264,7 @@
 				{#each editing.rooms as r, i}
 					<div class="flex flex-wrap items-end gap-2 rounded-lg border border-base-300 p-2">
 						<label class="flex flex-col gap-1">
-							<span class="text-xs text-base-content/50">Raum</span>
+							<span class="text-xs text-faint">Raum</span>
 							<select class="select select-bordered select-xs w-32" bind:value={r.roomName}>
 								<option value="">—</option>
 								{#each data.rooms as name}
@@ -273,7 +273,7 @@
 							</select>
 						</label>
 						<label class="flex flex-col gap-1">
-							<span class="text-xs text-base-content/50">Aufsicht</span>
+							<span class="text-xs text-faint">Aufsicht</span>
 							<select class="select select-bordered select-xs w-48" bind:value={r.invigilatorID}>
 								<option value={0}>—</option>
 								{#each data.teachers as t}
@@ -282,7 +282,7 @@
 							</select>
 						</label>
 						<label class="flex flex-col gap-1">
-							<span class="text-xs text-base-content/50">Studis</span>
+							<span class="text-xs text-faint">Studis</span>
 							<input
 								type="number"
 								class="input input-bordered input-xs w-20 tabular-nums"
@@ -290,7 +290,7 @@
 							/>
 						</label>
 						<label class="flex flex-col gap-1">
-							<span class="text-xs text-base-content/50">Dauer</span>
+							<span class="text-xs text-faint">Dauer</span>
 							<input
 								type="number"
 								class="input input-bordered input-xs w-20 tabular-nums"
@@ -303,7 +303,7 @@
 						<label class="flex cursor-pointer items-center gap-1 text-sm">
 							<input type="checkbox" class="checkbox checkbox-xs" bind:checked={r.isHandicap} /> NTA
 						</label>
-						<button class="btn btn-ghost btn-xs text-error" onclick={() => rmRoom(i)}>✕</button>
+						<button class="btn btn-ghost btn-xs text-error-ink" onclick={() => rmRoom(i)}>✕</button>
 					</div>
 				{/each}
 			</div>

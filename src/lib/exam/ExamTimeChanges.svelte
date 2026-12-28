@@ -73,20 +73,20 @@
 <details class="rounded-lg border border-base-300 text-sm" bind:open>
 	<summary class="cursor-pointer select-none px-3 py-2 font-medium">
 		Letzte Änderungen von Hand
-		<span class="font-normal text-base-content/60">
+		<span class="font-normal text-muted">
 			({changes.length === 0
 				? 'noch keine'
 				: `${changes.length}, davon ${undoableCount} rückgängig zu machen`})
 		</span>
 	</summary>
 	<div class="flex flex-col gap-2 px-3 pb-3">
-		<p class="max-w-3xl text-xs text-base-content/60">
+		<p class="max-w-3xl text-xs text-muted">
 			Jedes Verschieben und Fixieren einer Prüfung von Hand, neueste zuerst. „Rückgängig“ setzt die
 			Prüfung auf ihren alten Termin zurück, auch die Fixierung wie vorher. Das geht nur, solange
 			die Prüfung noch dort liegt, wohin die Änderung sie gesetzt hat; sonst zuerst die neuere
 			Änderung rückgängig machen. Was „Terminplan generieren“ verschiebt, steht hier nicht.
 		</p>
-		{#if error}<div class="text-xs text-error">{error}</div>{/if}
+		{#if error}<div class="text-xs text-error-ink">{error}</div>{/if}
 		{#if changes.length > 0}
 			<div class="overflow-x-auto">
 				<table class="table table-xs">
@@ -103,14 +103,14 @@
 					</thead>
 					<tbody>
 						{#each changes as c (c.id)}
-							<tr class={c.undoneAt ? 'text-base-content/40' : ''}>
+							<tr class={c.undoneAt ? 'text-faint' : ''}>
 								<td class="whitespace-nowrap">{starttimeLabel(c.time)}</td>
 								<td class="whitespace-nowrap">{who(c.user)}</td>
 								<td>
 									<span class="font-mono">{c.ancode}</span>
 									{c.module ?? ''}
 									{#if c.mainExamer}
-										<span class="text-base-content/50">({c.mainExamer})</span>
+										<span class="text-faint">({c.mainExamer})</span>
 									{/if}
 								</td>
 								<td class="whitespace-nowrap">{what(c)}</td>
@@ -135,10 +135,7 @@
 											{busyId === c.id ? '…' : '↶ rückgängig'}
 										</WriteButton>
 									{:else}
-										<span
-											class="text-base-content/50"
-											title="Die Prüfung wurde seitdem erneut verschoben."
-										>
+										<span class="text-faint" title="Die Prüfung wurde seitdem erneut verschoben.">
 											überholt
 										</span>
 									{/if}

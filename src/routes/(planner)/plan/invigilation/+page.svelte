@@ -402,7 +402,7 @@
 			</div>
 		{/if}
 
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Die Einteilung der Aufsichten je Tag, Prüfungszeit und Raum. Wählst du oben eine Person aus,
 			siehst du ihre Aufsichten und eigenen Prüfungen hervorgehoben; mit „📌 fixieren“ legst du eine
 			Aufsicht fest, sodass „Aufsichten einteilen“ sie beim nächsten Lauf nicht mehr verschiebt
@@ -439,14 +439,14 @@
 			<span class="rounded bg-warning px-1.5 py-0.5 font-medium text-warning-content">
 				👤 Aufsicht
 			</span>
-			<span class="font-semibold text-info">Prüfende</span>
+			<span class="font-semibold text-info-ink">Prüfende</span>
 			<span class="badge badge-neutral badge-sm">👥 Personen</span>
 			<span class="badge badge-accent badge-sm">⏱ Dauer</span>
 			<span class="badge badge-secondary badge-sm">NTA (Details im Hover)</span>
 			<span class="rounded bg-error px-1.5 py-0.5 font-medium text-error-content">
 				keine Aufsicht / Reserve
 			</span>
-			<span class="text-base-content/60">
+			<span class="text-muted">
 				· 📌 fixieren / 🔒 fixiert: bleibt beim nächsten Einteilen, wo sie ist
 			</span>
 		</div>
@@ -468,7 +468,7 @@
 						class="flex cursor-pointer list-none items-center gap-3 border-l-8 border-primary bg-base-200 px-4 py-3 text-base-content"
 					>
 						<span class="text-lg font-bold">{mkDateShort(day.date)}</span>
-						<span class="ml-auto flex items-center gap-2 text-xs text-base-content/70">
+						<span class="ml-auto flex items-center gap-2 text-xs text-muted">
 							{dayRoomCount(day)} Räume
 							{#if dayOpenCount(day) > 0}
 								<span class="badge badge-error badge-sm">{dayOpenCount(day)} ohne Aufsicht</span>
@@ -658,7 +658,7 @@
 																				? 'rounded bg-primary px-1 text-primary-content'
 																				: ntaHere
 																					? 'text-primary-content'
-																					: 'text-info'}"
+																					: 'text-info-ink'}"
 																			onclick={() =>
 																				selectPerson(re.exam.mainExamerID, re.exam.mainExamer)}
 																		>
@@ -782,7 +782,7 @@
 										{/each}
 									</div>
 								{:else}
-									<div class="text-xs text-base-content/50">keine Räume geplant</div>
+									<div class="text-xs text-faint">keine Räume geplant</div>
 								{/if}
 							</div>
 						{/each}

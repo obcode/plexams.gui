@@ -42,9 +42,7 @@
 			disabled={busy}
 			onchange={() => onapprove?.()}
 		/>
-		<span
-			class="whitespace-nowrap text-xs {req.approved ? 'text-success' : 'text-base-content/50'}"
-		>
+		<span class="whitespace-nowrap text-xs {req.approved ? 'text-success-ink' : 'text-faint'}">
 			{req.approved ? 'genehmigt' : 'offen'}
 		</span>
 	</label>
@@ -59,7 +57,7 @@
 			disabled={busy}
 			onchange={() => onactive?.()}
 		/>
-		<span class="whitespace-nowrap text-xs {req.active ? '' : 'text-error'}">
+		<span class="whitespace-nowrap text-xs {req.active ? '' : 'text-error-ink'}">
 			{req.active ? 'aktiv' : 'inaktiv'}
 		</span>
 	</label>

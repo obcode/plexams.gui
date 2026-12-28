@@ -24,7 +24,7 @@
 	<h3 class="font-semibold">
 		Terminänderungen gegenüber dem Plan vor diesem Lauf ({moves.length})
 	</h3>
-	<p class="text-xs text-base-content/60">
+	<p class="text-xs text-muted">
 		{#if written}
 			Diese Prüfungen haben durch das Speichern einen anderen Termin bekommen.
 		{:else}
@@ -63,10 +63,10 @@
 									{m.ancode}
 								</a>
 							</td>
-							<td class="text-base-content/70">
+							<td class="text-muted">
 								{[m.module, m.mainExamer].filter(Boolean).join(' — ')}
 							</td>
-							<td class="whitespace-nowrap tabular-nums text-base-content/60">
+							<td class="whitespace-nowrap tabular-nums text-muted">
 								{formatPlanTime(m.from) || '–'}
 							</td>
 							<td class="whitespace-nowrap font-medium tabular-nums">

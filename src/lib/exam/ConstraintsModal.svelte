@@ -255,12 +255,12 @@
 		<h2 class="text-lg font-semibold">
 			Constraints — {exam.ancode}. {exam.module}
 		</h2>
-		<p class="text-sm text-base-content/50">{exam.mainExamer}</p>
+		<p class="text-sm text-faint">{exam.mainExamer}</p>
 
 		<label class="mt-3 flex cursor-pointer items-center gap-2">
 			<input type="checkbox" class="checkbox checkbox-sm" bind:checked={form.notPlannedByMe} />
 			<span class="font-medium">nicht von mir geplant</span>
-			<span class="text-xs text-base-content/50">(dann sind keine weiteren Vorgaben nötig)</span>
+			<span class="text-xs text-faint">(dann sind keine weiteren Vorgaben nötig)</span>
 		</label>
 
 		{#if form.notPlannedByMe}
@@ -273,14 +273,14 @@
 					placeholder="FK10"
 					bind:value={form.notPlannedByMeInFK}
 				/>
-				<span class="text-xs text-base-content/50">welche Fakultät plant diese Prüfung</span>
+				<span class="text-xs text-faint">welche Fakultät plant diese Prüfung</span>
 			</label>
 		{/if}
 
 		<label class="mt-1 flex cursor-pointer items-center gap-2">
 			<input type="checkbox" class="checkbox checkbox-sm" bind:checked={form.doNotPublish} />
 			<span class="font-medium">nicht veröffentlichen</span>
-			<span class="text-xs text-base-content/50">(Prüfung nicht ins ZPA hochladen)</span>
+			<span class="text-xs text-faint">(Prüfung nicht ins ZPA hochladen)</span>
 		</label>
 
 		<!-- Ort/Campus — gilt auch für „nicht von mir geplant", daher außerhalb des
@@ -291,7 +291,7 @@
 				<option value="">Standard (Lothstraße)</option>
 				<option value="Campus Pasing">Campus Pasing</option>
 			</select>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				verschiedene Campus am selben Tag werden im Terminplan vermieden
 			</span>
 		</label>
@@ -317,7 +317,7 @@
 		>
 			<!-- Prüfungen ohne Anmeldungen: der Generator lässt sie sonst weg -->
 			<div class="flex flex-col gap-2 rounded-lg border border-base-300 p-2">
-				<span class="text-xs font-medium text-base-content/60">Prüfung ohne Anmeldungen</span>
+				<span class="text-xs font-medium text-muted">Prüfung ohne Anmeldungen</span>
 				<label class="flex cursor-pointer items-center gap-2 text-sm">
 					<input
 						type="checkbox"
@@ -326,9 +326,7 @@
 						disabled={!!Number(form.sameTimeAndRoomAs)}
 					/>
 					trotz 0 Anmeldungen planen
-					<span class="text-xs text-base-content/50">
-						(einen Raum bekommt sie nur mit Platz-Puffer)
-					</span>
+					<span class="text-xs text-faint"> (einen Raum bekommt sie nur mit Platz-Puffer) </span>
 				</label>
 				<label class="flex flex-col gap-1">
 					<span class="text-sm">gleicher Termin und Raum wie</span>
@@ -343,7 +341,7 @@
 							{/if}
 						{/each}
 					</select>
-					<span class="text-xs text-base-content/50">
+					<span class="text-xs text-faint">
 						Für eine Prüfung, die zusammen mit einer anderen geschrieben wird, z. B. eine vergessene
 						zweite ZPA-Prüfung ohne Anmeldungen oder eine andere SPO-Version derselben Prüfung.
 						Termin und Räume werden von der anderen Prüfung übernommen und mit ihr im ZPA
@@ -355,7 +353,7 @@
 
 			<!-- Gemeinsame Studiengänge: Beschränkung auf die reservierten Zeiten aufheben -->
 			<div class="flex flex-col gap-1 rounded-lg border border-base-300 p-2">
-				<span class="text-xs font-medium text-base-content/60">Gemeinsame Studiengänge</span>
+				<span class="text-xs font-medium text-muted">Gemeinsame Studiengänge</span>
 				<label class="flex cursor-pointer items-center gap-2 text-sm">
 					<input
 						type="checkbox"
@@ -364,7 +362,7 @@
 					/>
 					reservierte Zeiten ignorieren
 				</label>
-				<span class="text-xs text-base-content/50">
+				<span class="text-xs text-faint">
 					Sind Studierende eines gemeinsamen Studiengangs (z. B. MUC.DAI) angemeldet, plant der
 					Generator die Prüfung sonst nur in den für diesen Studiengang reservierten Zeiten. Mit
 					dieser Vorgabe darf sie auf jeden Termin. Die Konflikte dieser Studierenden mit ihren
@@ -375,13 +373,13 @@
 
 			<!-- Feste Aufsichten: gehören zur Prüfung und wandern mit Termin und Raum mit -->
 			<div class="flex flex-col gap-1 rounded-lg border border-base-300 p-2">
-				<span class="text-xs font-medium text-base-content/60">Feste Aufsichten</span>
+				<span class="text-xs font-medium text-muted">Feste Aufsichten</span>
 				<div class="flex flex-wrap items-center gap-1">
 					{#each form.requiredInvigilators as id}
 						<span class="badge badge-ghost gap-1">
 							{personName(id)}
 							<button
-								class="text-error"
+								class="text-error-ink"
 								aria-label={`${personName(id)} entfernen`}
 								onclick={() => rmInvigilator(id)}
 							>
@@ -411,7 +409,7 @@
 						+ hinzufügen
 					</button>
 				</div>
-				<span class="text-xs text-base-content/50">
+				<span class="text-xs text-faint">
 					Diese Personen machen auf jeden Fall Aufsicht, jede in einem eigenen Raum dieser Prüfung.
 					Der Generator legt die Prüfung nur auf Zeiten, zu denen alle können; das schränkt die
 					Terminwahl ein. Verschiebst du die Prüfung oder ändern sich ihre Räume, danach „Aufsichten
@@ -445,7 +443,7 @@
 
 			<div class="flex flex-wrap items-end gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">max. Studierende</span>
+					<span class="text-xs font-medium text-muted">max. Studierende</span>
 					<input
 						type="number"
 						class="input input-bordered input-sm w-28"
@@ -453,7 +451,7 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Platz-Puffer</span>
+					<span class="text-xs font-medium text-muted">Platz-Puffer</span>
 					<input
 						type="number"
 						class="input input-bordered input-sm w-28"
@@ -462,7 +460,7 @@
 					/>
 				</label>
 				<label class="flex flex-1 flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">KDP-Jira-URL</span>
+					<span class="text-xs font-medium text-muted">KDP-Jira-URL</span>
 					<input type="text" class="input input-bordered input-sm" bind:value={form.kdpJiraURL} />
 				</label>
 			</div>
@@ -470,7 +468,7 @@
 			<!-- Vor-/Nachlauf für die Raumbelegung; leer = Standard 15 Min. -->
 			<div class="flex flex-wrap items-end gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Vorlauf (Min.)</span>
+					<span class="text-xs font-medium text-muted">Vorlauf (Min.)</span>
 					<input
 						type="number"
 						class="input input-bordered input-sm w-28"
@@ -480,7 +478,7 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Nachlauf (Min.)</span>
+					<span class="text-xs font-medium text-muted">Nachlauf (Min.)</span>
 					<input
 						type="number"
 						class="input input-bordered input-sm w-28"
@@ -489,21 +487,21 @@
 						title="Gesamter Nachlauf nach der Prüfung (ersetzt Standard 15 Min); leer = 15"
 					/>
 				</label>
-				<span class="pb-2 text-xs text-base-content/40">leer = Standard 15 Min.</span>
+				<span class="pb-2 text-xs text-faint">leer = Standard 15 Min.</span>
 			</div>
 
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Kommentar</span>
+				<span class="text-xs font-medium text-muted">Kommentar</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.comments} />
 			</label>
 
 			<!-- Sperrtage: 5 Spalten Mo…Fr, je Woche eine Zeile -->
 			{#if weeks.length}
 				<div class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Sperrtage (nicht am)</span>
+					<span class="text-xs font-medium text-muted">Sperrtage (nicht am)</span>
 					<div class="grid grid-cols-5 gap-1 rounded-lg border border-base-300 p-2">
 						{#each ['Mo', 'Di', 'Mi', 'Do', 'Fr'] as wd}
-							<div class="text-center text-xs font-medium text-base-content/50">{wd}</div>
+							<div class="text-center text-xs font-medium text-faint">{wd}</div>
 						{/each}
 						{#each weeks as week}
 							{#each week as d}
@@ -530,12 +528,12 @@
 
 			<!-- gleicher Slot wie -->
 			<div class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">zur selben Zeit wie</span>
+				<span class="text-xs font-medium text-muted">zur selben Zeit wie</span>
 				<div class="flex flex-wrap items-center gap-1">
 					{#each form.sameSlot as a}
 						<span class="badge badge-ghost gap-1">
 							{a}{moduleOf(a) ? ` · ${moduleOf(a)}` : ''}
-							<button class="text-error" onclick={() => rmSameSlot(a)}>✕</button>
+							<button class="text-error-ink" onclick={() => rmSameSlot(a)}>✕</button>
 						</span>
 					{/each}
 				</div>
@@ -561,7 +559,7 @@
 			<!-- erlaubte Räume -->
 			{#if rooms.length}
 				<details>
-					<summary class="cursor-pointer text-xs font-medium text-base-content/60">
+					<summary class="cursor-pointer text-xs font-medium text-muted">
 						erlaubte Räume {form.allowedRooms.length ? `(${form.allowedRooms.length})` : ''}
 					</summary>
 					<div

@@ -226,7 +226,7 @@
 </script>
 
 {#if !weeks.length}
-	<div class="rounded-lg border border-base-300 p-6 text-center text-sm text-base-content/50">
+	<div class="rounded-lg border border-base-300 p-6 text-center text-sm text-faint">
 		Noch keine Prüfungen in Slots eingeplant und keine Räume gebucht.
 	</div>
 {:else}
@@ -243,9 +243,9 @@
 			></span> Vor-/Nachlauf
 		</span>
 		{#if readable}
-			<span class="text-base-content/50">↔ Breite = gleich breite Spuren (Lesemodus)</span>
+			<span class="text-faint">↔ Breite = gleich breite Spuren (Lesemodus)</span>
 		{:else}
-			<span class="text-base-content/50">
+			<span class="text-faint">
 				↔ Breite = Anteil an den gebuchten Plätzen (freie Breite = frei)
 			</span>
 		{/if}
@@ -254,24 +254,24 @@
 			title="Blöcke gleich breit und voll beschriftet; dafür passen nur noch ein bis drei Tage nebeneinander (die Woche scrollt horizontal)."
 		>
 			<input type="checkbox" class="toggle toggle-xs" bind:checked={readable} />
-			<span class="text-base-content/70">Lesemodus</span>
+			<span class="text-muted">Lesemodus</span>
 		</label>
 		<label
 			class="flex cursor-pointer items-center gap-1.5"
 			title="Buchungen anderer Personen schwach schraffiert einblenden; jeder Anny-Raum bekommt dann eine eigene Spalte — freie Fläche = der Raum ist zu der Zeit noch buchbar."
 		>
 			<input type="checkbox" class="toggle toggle-xs" bind:checked={showForeign} />
-			<span class="text-base-content/70">fremde Buchungen</span>
+			<span class="text-muted">fremde Buchungen</span>
 		</label>
-		<span class="text-base-content/30">|</span>
-		<span class="text-base-content/50">{showForeign ? 'Anny-Räume:' : 'gebuchte Räume:'}</span>
+		<span class="text-faint">|</span>
+		<span class="text-faint">{showForeign ? 'Anny-Räume:' : 'gebuchte Räume:'}</span>
 		{#each legendRooms as r}
 			<span class="flex items-center gap-1">
 				<span class="inline-block h-3 w-3 rounded-sm" style="background:{colorOf(r)}"></span>
 				<span class="font-mono">{r}</span>
 			</span>
 		{:else}
-			<span class="text-base-content/40">— keine T-Raum-Buchung im Zeitraum</span>
+			<span class="text-faint">— keine T-Raum-Buchung im Zeitraum</span>
 		{/each}
 		{#if showForeign}
 			<span class="flex items-center gap-1" title="Buchung einer anderen Person — für uns belegt">
@@ -310,7 +310,7 @@
 				<div class="relative shrink-0" style="width:1.9rem">
 					{#each hourMarks as h}
 						<div
-							class="absolute right-1 text-[10px] text-base-content/40 tabular-nums"
+							class="absolute right-1 text-[10px] text-faint tabular-nums"
 							style="top:{top(h * 60) - 6}px"
 						>
 							{h}
@@ -482,7 +482,7 @@
 	<div class="flex flex-col gap-4">
 		{#each weeks as week}
 			<div class="rounded-lg border border-base-300 bg-base-100 p-2">
-				<div class="mb-1 px-1 text-xs font-semibold text-base-content/60 tabular-nums">
+				<div class="mb-1 px-1 text-xs font-semibold text-muted tabular-nums">
 					{week.rangeLabel}
 				</div>
 				<!-- schmal: ein Tag pro Zeile (gestapelt); ab lg: ganze Woche nebeneinander.
@@ -508,11 +508,11 @@
 					<span class="badge badge-xs {o.kind === 'SEB' ? 'badge-info' : 'badge-error'}">
 						{o.kind}
 					</span>
-					<span class="text-base-content/70">
+					<span class="text-muted">
 						{o.need.seatsBooked}/{o.need.seatsNeeded} Plätze · {o.st.text}
 					</span>
 					{#if o.st.toBook?.length}
-						<span class="text-warning">→ {o.st.toBook.join(', ')}</span>
+						<span class="text-warning-ink">→ {o.st.toBook.join(', ')}</span>
 					{/if}
 				</div>
 			{/each}

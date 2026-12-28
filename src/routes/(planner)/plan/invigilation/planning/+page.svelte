@@ -278,7 +278,7 @@
 			<h1 class="text-2xl font-semibold">Aufsichten mit Anforderungen</h1>
 			<span class="badge badge-primary badge-lg">{invigilators.length}</span>
 		</div>
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Wer wie viel Aufsicht leisten soll. Die Angaben der Aufsichtspersonen (Faktor, Sperrtage,
 			anrechenbare Leistungen wie Beisitz) kommen aus dem ZPA und werden unter „ZPA-Import &amp;
 			Veröffentlichung“ geladen; weitere Vorgaben trägst du unter „Aufsichts-Vorgaben“ ein. Die
@@ -295,10 +295,10 @@
 						? 'border-warning/40 bg-warning/10'
 						: ''}"
 				>
-					<div class="text-xs leading-tight text-base-content/60">{stat.label}</div>
+					<div class="text-xs leading-tight text-muted">{stat.label}</div>
 					<div class="text-lg font-semibold tabular-nums">
 						{stat.value}
-						<span class="text-xs font-normal text-base-content/50">Min.</span>
+						<span class="text-xs font-normal text-faint">Min.</span>
 					</div>
 				</div>
 			{/each}
@@ -308,10 +308,10 @@
 			<!-- Verhältnis Räume/Reserve als Dot-Plot -->
 			<div class="rounded-lg border border-base-300 bg-base-100 p-3">
 				<div class="mb-3 flex items-baseline justify-between">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Verhältnis Räume / Reserve — ein Punkt pro Aufsicht
 					</span>
-					<span class="text-[10px] text-base-content/50">
+					<span class="text-[10px] text-faint">
 						{ratioCount} mit Aufsichten · {ratioWithoutCount} ohne Aufsichten
 					</span>
 				</div>
@@ -332,7 +332,7 @@
 						></button>
 					{/each}
 				</div>
-				<div class="mt-1 flex justify-between text-[10px] text-base-content/60">
+				<div class="mt-1 flex justify-between text-[10px] text-muted">
 					<span>nur Räume</span>
 					<span>50 / 50</span>
 					<span>nur Reserve</span>
@@ -342,16 +342,16 @@
 			<!-- Verteilung der noch offenen Minuten als Dot-Plot -->
 			<div class="rounded-lg border border-base-300 bg-base-100 p-3">
 				<div class="mb-3 flex items-baseline justify-between">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Verteilung „noch offen" — ein Punkt pro Aufsicht
 					</span>
-					<span class="text-[10px] text-base-content/50">{invigCount} Aufsichten</span>
+					<span class="text-[10px] text-faint">{invigCount} Aufsichten</span>
 				</div>
 				<div class="relative" style="height: {dotPlotHeight}px">
 					{#if zeroPct !== null}
 						<div class="absolute inset-y-0 w-px bg-base-300" style="left: {zeroPct}%"></div>
 						<div
-							class="absolute -top-3 -translate-x-1/2 text-[9px] text-base-content/50"
+							class="absolute -top-3 -translate-x-1/2 text-[9px] text-faint"
 							style="left: {zeroPct}%"
 						>
 							0
@@ -371,7 +371,7 @@
 						></button>
 					{/each}
 				</div>
-				<div class="mt-1 flex justify-between text-[10px] text-base-content/60">
+				<div class="mt-1 flex justify-between text-[10px] text-muted">
 					<span>min {openMin} Min.</span>
 					<span>max {openMax} Min.</span>
 				</div>
@@ -380,8 +380,8 @@
 			<!-- Manuell ausgeschlossene Aufsichten (Aufsichts-Vorgaben) -->
 			<div class="rounded-lg border border-warning/40 bg-warning/5 p-3">
 				<div class="mb-3 flex items-baseline justify-between">
-					<span class="text-xs font-medium text-base-content/60"> Manuell ausgeschlossen </span>
-					<span class="text-[10px] text-base-content/50">
+					<span class="text-xs font-medium text-muted"> Manuell ausgeschlossen </span>
+					<span class="text-[10px] text-faint">
 						{data.excludedByConfig.length} Person(en)
 					</span>
 				</div>
@@ -396,12 +396,12 @@
 							</span>
 						{/each}
 					</div>
-					<div class="mt-2 text-[10px] text-base-content/50">
+					<div class="mt-2 text-[10px] text-faint">
 						Würden Aufsicht machen (Faktor &gt; 0), sind aber per Konfiguration ausgenommen —
 						prüfen, ob die Liste noch aktuell ist.
 					</div>
 				{:else}
-					<div class="text-sm text-base-content/50">Niemand manuell ausgeschlossen.</div>
+					<div class="text-sm text-faint">Niemand manuell ausgeschlossen.</div>
 				{/if}
 			</div>
 		</div>

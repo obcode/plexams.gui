@@ -7,7 +7,7 @@
 		onedit
 	}: { nta: any; ontoggle?: (nta: any) => void; onedit?: (nta: any) => void } = $props();
 
-	const maybeColor = $derived(nta.needsRoomAlone ? 'text-error' : '');
+	const maybeColor = $derived(nta.needsRoomAlone ? 'text-error-ink' : '');
 </script>
 
 <tr class={nta.deactivated ? 'opacity-50' : ''}>
@@ -16,7 +16,7 @@
 		{#if nta.email}
 			{nta.email}
 		{:else}
-			<i class="text-base-content/40">fehlt</i>
+			<i class="text-faint">fehlt</i>
 		{/if}
 	</td>
 	<td class="font-mono">{nta.mtknr}</td>
@@ -36,7 +36,7 @@
 				disabled={page.data?.readOnly}
 				onchange={() => ontoggle?.(nta)}
 			/>
-			<span class="text-xs {nta.deactivated ? 'text-error' : 'text-success'}">
+			<span class="text-xs {nta.deactivated ? 'text-error-ink' : 'text-success-ink'}">
 				{nta.deactivated ? 'inaktiv' : 'aktiv'}
 			</span>
 		</label>

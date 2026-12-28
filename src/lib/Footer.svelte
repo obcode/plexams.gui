@@ -87,7 +87,7 @@
 </script>
 
 <footer
-	class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-base-300 pt-3 text-xs text-base-content/60"
+	class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-base-300 pt-3 text-xs text-muted"
 >
 	<!-- Eigene GUI-Version: immer als Link aufs (zugehörige) GitHub-Release -->
 	{#if guiDisplay}

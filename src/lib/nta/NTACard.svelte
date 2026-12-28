@@ -35,11 +35,11 @@
 	<div class="flex items-start justify-between gap-2">
 		<div class="min-w-0">
 			<div class="font-medium">{nta.nta.name}</div>
-			<div class="text-xs text-base-content/50">
+			<div class="text-xs text-faint">
 				{nta.nta.program} · <span class="font-mono">{nta.nta.mtknr}</span>
 			</div>
 			{#if nta.nta.email}
-				<a class="link text-xs text-base-content/60" href="mailto:{nta.nta.email}">
+				<a class="link text-xs text-muted" href="mailto:{nta.nta.email}">
 					{nta.nta.email}
 				</a>
 			{/if}
@@ -72,7 +72,7 @@
 		</div>
 	{/if}
 	{#if nta.nta.until}
-		<div class="-mt-1 text-xs text-base-content/50">gültig bis {nta.nta.until}</div>
+		<div class="-mt-1 text-xs text-faint">gültig bis {nta.nta.until}</div>
 	{/if}
 
 	<!-- Von mir geplante Prüfungen -->
@@ -82,7 +82,7 @@
 				<div class="rounded border border-base-300 px-3 py-1.5 text-sm">
 					<div class="font-medium">
 						{exam.ancode}. {exam.zpaExam.module}
-						<span class="font-normal text-base-content/50">· {exam.zpaExam.mainExamer}</span>
+						<span class="font-normal text-faint">· {exam.zpaExam.mainExamer}</span>
 					</div>
 					<div class="mt-1 flex flex-wrap items-center gap-1.5">
 						{#if exam.roomName}
@@ -114,7 +114,7 @@
 	{#if otherExams.length}
 		<div>
 			<button
-				class="btn btn-ghost btn-xs gap-1 px-1 text-base-content/60"
+				class="btn btn-ghost btn-xs gap-1 px-1 text-muted"
 				onclick={() => (showOther = !showOther)}
 			>
 				{showOther ? '▾' : '▸'}
@@ -126,7 +126,7 @@
 				<div class="mt-1 flex flex-col gap-1.5" transition:slide>
 					{#each otherExams as exam}
 						<div
-							class="rounded border border-base-300 bg-base-200/40 px-3 py-1.5 text-sm text-base-content/40"
+							class="rounded border border-base-300 bg-base-200/40 px-3 py-1.5 text-sm text-faint"
 						>
 							{exam.ancode}. {exam.zpaExam.mainExamer}: {exam.zpaExam.module}
 						</div>
@@ -140,15 +140,12 @@
 	     Prüfung gibt es nichts mitzuteilen — weder an die Person noch an Prüfende. -->
 	{#if plannedExams.length}
 		<div>
-			<button
-				class="btn btn-ghost btn-xs gap-1 px-1 text-base-content/60"
-				onclick={() => (showMail = true)}
-			>
+			<button class="btn btn-ghost btn-xs gap-1 px-1 text-muted" onclick={() => (showMail = true)}>
 				✉ E-Mail versenden
 			</button>
 		</div>
 	{:else}
-		<div class="text-xs text-base-content/40">
+		<div class="text-xs text-faint">
 			Keine E-Mail nötig – nur zu Prüfungen angemeldet, die nicht von uns geplant werden.
 		</div>
 	{/if}

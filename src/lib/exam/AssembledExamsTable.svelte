@@ -82,7 +82,7 @@
 	<!-- Suchleiste -->
 	<div class="flex flex-wrap items-end gap-2 rounded-lg border border-base-300 bg-base-100 p-3">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">AnCode</span>
+			<span class="text-xs font-medium text-muted">AnCode</span>
 			<input
 				class="input input-bordered input-sm w-28"
 				type="text"
@@ -91,7 +91,7 @@
 			/>
 		</label>
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Modul</span>
+			<span class="text-xs font-medium text-muted">Modul</span>
 			<input
 				class="input input-bordered input-sm w-56"
 				type="text"
@@ -100,7 +100,7 @@
 			/>
 		</label>
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Prüfender</span>
+			<span class="text-xs font-medium text-muted">Prüfender</span>
 			<input
 				class="input input-bordered input-sm w-48"
 				type="text"
@@ -109,7 +109,7 @@
 			/>
 		</label>
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Gruppe</span>
+			<span class="text-xs font-medium text-muted">Gruppe</span>
 			<input
 				class="input input-bordered input-sm w-32"
 				type="text"
@@ -155,7 +155,7 @@
 									<span class="tabular-nums">{mkStarttime(exam.planEntry.starttime)}</span>
 								</div>
 							{:else}
-								<span class="text-base-content/30">—</span>
+								<span class="text-faint">—</span>
 							{/if}
 						</td>
 						<td>
@@ -281,9 +281,7 @@
 			</tbody>
 		</table>
 		{#if filteredExams.length === 0}
-			<div class="p-6 text-center text-sm text-base-content/50">
-				Keine Prüfungen entsprechen den Filtern.
-			</div>
+			<div class="p-6 text-center text-sm text-faint">Keine Prüfungen entsprechen den Filtern.</div>
 		{/if}
 	</div>
 </div>

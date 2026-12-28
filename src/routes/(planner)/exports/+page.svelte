@@ -35,7 +35,7 @@
 <div class="mx-2 mt-4 flex max-w-4xl flex-col gap-6">
 	<div>
 		<h1 class="text-2xl font-bold">Downloads &amp; Exporte</h1>
-		<p class="mt-1 text-sm text-base-content/60">
+		<p class="mt-1 text-sm text-muted">
 			Listen, Plan-Entwürfe, CSV-Exporte und Kalender zum Herunterladen, jeweils mit dem aktuellen
 			Stand. Fehlen dafür noch Daten (z. B. noch kein Terminplan), kommt statt der Datei eine
 			Meldung, was fehlt. Ein Klick lädt nur herunter und ändert nichts.
@@ -48,13 +48,13 @@
 			? 'border-info/40 bg-info/10'
 			: 'border-base-300 bg-base-100'}"
 	>
-		<h2 class="flex items-center gap-2 text-sm font-semibold text-base-content/70">
+		<h2 class="flex items-center gap-2 text-sm font-semibold text-muted">
 			💾 Sicherung (Backup)
 			{#if $backupStatus.hasUnsavedChanges}
 				<span class="badge badge-info badge-sm">Änderungen seit letztem Backup</span>
 			{/if}
 		</h2>
-		<p class="text-sm text-base-content/60">
+		<p class="text-sm text-muted">
 			Alle handgepflegten Eingaben als ZIP mit je einer CSV pro Datensatz. Das ist die Sicherung,
 			die dir gehört — die Daten aus ZPA, Primuss und Anny sind ohnehin nachimportierbar. Die
 			Gesamtsicherung der Datenbank läuft nächtlich auf dem Server.
@@ -73,7 +73,7 @@
 
 	<!-- Listen (PDF) -->
 	<section class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
-		<h2 class="text-sm font-semibold text-base-content/70">Listen (PDF)</h2>
+		<h2 class="text-sm font-semibold text-muted">Listen (PDF)</h2>
 		<div class="flex flex-wrap gap-2">
 			{#each listPdfs as d (d.kind)}
 				<a class="btn btn-sm btn-outline" href={pdfDownloadUrl(d.kind)}>⬇️ {d.label}</a>
@@ -83,7 +83,7 @@
 
 	<!-- Entwürfe (PDF) -->
 	<section class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
-		<h2 class="text-sm font-semibold text-base-content/70">Plan-Entwürfe (PDF)</h2>
+		<h2 class="text-sm font-semibold text-muted">Plan-Entwürfe (PDF)</h2>
 		<div class="flex flex-wrap gap-2">
 			{#each draftPdfs as d (d.kind)}
 				<a class="btn btn-sm btn-outline" href={pdfDownloadUrl(d.kind)}>
@@ -96,7 +96,7 @@
 
 	<!-- Entwürfe (CSV) -->
 	<section class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
-		<h2 class="text-sm font-semibold text-base-content/70">Exporte (CSV)</h2>
+		<h2 class="text-sm font-semibold text-muted">Exporte (CSV)</h2>
 		<div class="flex flex-wrap gap-2">
 			{#each plainCsvs as d (d.kind)}
 				<a class="btn btn-sm btn-outline" href={csvDownloadUrl(d.kind)}>⬇️ {d.label}</a>
@@ -104,7 +104,7 @@
 		</div>
 		{#if draftCsv}
 			<div class="flex flex-wrap items-center gap-2">
-				<span class="text-sm text-base-content/70">{draftCsv.label}:</span>
+				<span class="text-sm text-muted">{draftCsv.label}:</span>
 				<select class="select select-bordered select-sm" bind:value={program}>
 					<option value="">Studiengang wählen…</option>
 					{#each programs as p (p)}
@@ -124,9 +124,9 @@
 
 	<!-- Kalender (ICS) -->
 	<section class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
-		<h2 class="text-sm font-semibold text-base-content/70">Kalender (ICS)</h2>
+		<h2 class="text-sm font-semibold text-muted">Kalender (ICS)</h2>
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="text-sm text-base-content/70">Kalender pro Studiengang:</span>
+			<span class="text-sm text-muted">Kalender pro Studiengang:</span>
 			<select class="select select-bordered select-sm" bind:value={program}>
 				<option value="">Studiengang wählen…</option>
 				{#each programs as p (p)}
@@ -142,7 +142,7 @@
 			</a>
 		</div>
 		{#if !programs.length}
-			<p class="text-xs text-base-content/40">Keine aktiven Studiengänge gefunden.</p>
+			<p class="text-xs text-faint">Keine aktiven Studiengänge gefunden.</p>
 		{/if}
 	</section>
 </div>

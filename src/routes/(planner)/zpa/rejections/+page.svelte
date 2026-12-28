@@ -106,7 +106,7 @@
 							{counts[k.id]}
 						</span>
 					</span>
-					<span class="text-xs text-base-content/60">{k.hint}</span>
+					<span class="text-xs text-muted">{k.hint}</span>
 				</button>
 			{/each}
 		</div>
@@ -129,13 +129,13 @@
 					alle Gründe zeigen
 				</button>
 			{/if}
-			<span class="ml-auto text-sm text-base-content/60 tabular-nums">
+			<span class="ml-auto text-sm text-muted tabular-nums">
 				{shown} Anmeldungen in {groups.length} Prüfungen
 			</span>
 		</div>
 
 		{#if groups.length === 0}
-			<p class="text-sm text-base-content/60">Keine Anmeldungen passen zum Filter.</p>
+			<p class="text-sm text-muted">Keine Anmeldungen passen zum Filter.</p>
 		{:else}
 			<div class="flex flex-wrap gap-2">
 				<button class="btn btn-ghost btn-xs" onclick={() => setAll(true)}>alle aufklappen</button>
@@ -156,13 +156,13 @@
 		{/if}
 
 		{#if notPlanned.length}
-			<h2 class="mt-2 text-xl font-semibold text-base-content/60">
+			<h2 class="mt-2 text-xl font-semibold text-muted">
 				Nicht von uns geplante Prüfungen
 				<span class="badge badge-ghost badge-sm align-middle tabular-nums">
 					{notPlanned.length}
 				</span>
 			</h2>
-			<p class="-mt-2 text-sm text-base-content/60">
+			<p class="-mt-2 text-sm text-muted">
 				Prüfungen, die nicht unter „Prüfungen auswählen &amp; Vorgaben“ zum Planen ausgewählt sind
 				oder die das ZPA gar nicht kennt.
 			</p>
@@ -180,7 +180,7 @@
 				Nicht übertragen
 				<span class="badge badge-info badge-sm align-middle tabular-nums">{notSentCount}</span>
 			</h2>
-			<p class="text-sm text-base-content/60">
+			<p class="text-sm text-muted">
 				Hinweise, keine Fehler: Diese Anmeldungen lässt Plexams beim Übertragen bewusst weg. Die
 				Liste entsteht aus dem aktuellen Stand, nicht aus dem letzten Übertragen.
 			</p>
@@ -190,11 +190,11 @@
 					<div class="flex flex-col gap-1 rounded-lg border border-info/40 bg-info/5 p-3">
 						<div class="font-medium">
 							{k.label}
-							<span class="text-sm font-normal text-base-content/60">
+							<span class="text-sm font-normal text-muted">
 								— {items.reduce((sum, n) => sum + n.students.length, 0)} Anmeldungen
 							</span>
 						</div>
-						<p class="text-sm text-base-content/70">{k.hint}</p>
+						<p class="text-sm text-muted">{k.hint}</p>
 						<ul class="mt-1 flex flex-col gap-1 text-sm">
 							{#each items as n (n.kind + n.program + n.primussAncode)}
 								<li>
@@ -202,17 +202,17 @@
 										<summary class="cursor-pointer">
 											<span class="font-mono">{n.program}/{n.primussAncode}</span>
 											{n.module ?? 'Modul unbekannt'}
-											{#if n.mainExamer}<span class="text-base-content/60">
+											{#if n.mainExamer}<span class="text-muted">
 													· {n.mainExamer}
 												</span>{/if}
 											{#if n.ancode}
-												<span class="text-base-content/60">· in Plexams Prüfung {n.ancode}</span>
+												<span class="text-muted">· in Plexams Prüfung {n.ancode}</span>
 											{/if}
 											<span class="badge badge-ghost badge-sm tabular-nums">
 												{n.students.length}
 											</span>
 										</summary>
-										<p class="mt-1 pl-4 text-base-content/70">{n.students.join(', ')}</p>
+										<p class="mt-1 pl-4 text-muted">{n.students.join(', ')}</p>
 									</details>
 								</li>
 							{/each}
@@ -230,7 +230,7 @@
 			class="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 hover:bg-base-200/50"
 		>
 			<svg
-				class="h-4 w-4 shrink-0 text-base-content/40 transition group-open:rotate-90"
+				class="h-4 w-4 shrink-0 text-faint transition group-open:rotate-90"
 				fill="none"
 				viewBox="0 0 24 24"
 				stroke="currentColor"
@@ -250,7 +250,7 @@
 			{/if}
 			<span class="font-medium">{g.module ?? 'Modul unbekannt'}</span>
 			{#if g.mainExamer}
-				<span class="text-sm text-base-content/60">{g.mainExamer}</span>
+				<span class="text-sm text-muted">{g.mainExamer}</span>
 			{/if}
 			{#if !g.examInZPA && g.kind !== 'NOT_CONNECTED'}
 				<span class="badge {g.examExternal ? 'badge-info' : 'badge-warning'} badge-xs">
@@ -273,7 +273,7 @@
 				</a>
 			{/if}
 			{#if g.exam}
-				<div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/70">
+				<div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
 					{#if g.exam.examTypeFull}<span>{g.exam.examTypeFull}</span>{/if}
 					{#if g.exam.duration}<span>{g.exam.duration} Minuten</span>{/if}
 					{#if g.exam.isRepeaterExam}<span>Wiederholungsprüfung</span>{/if}
@@ -304,11 +304,11 @@
 					<span class="badge badge-ghost badge-sm">in Primuss nicht gefunden</span>
 				{/if}
 				{#if !g.module}
-					<span class="text-xs text-base-content/60">
+					<span class="text-xs text-muted">
 						Weder ZPA noch Primuss kennen einen Modulnamen zu diesem Ancode.
 					</span>
 				{:else if !g.examInZPA && !g.examExternal}
-					<span class="text-xs text-base-content/60">Modulname aus Primuss</span>
+					<span class="text-xs text-muted">Modulname aus Primuss</span>
 				{/if}
 			</div>
 			<div class="overflow-x-auto">
@@ -327,7 +327,7 @@
 								<td class="whitespace-nowrap">
 									{r.program}
 									{#if r.zpaProgram}
-										<span class="text-base-content/50">→ ZPA:</span>&nbsp;{r.zpaProgram}
+										<span class="text-faint">→ ZPA:</span>&nbsp;{r.zpaProgram}
 									{/if}
 								</td>
 								<td>

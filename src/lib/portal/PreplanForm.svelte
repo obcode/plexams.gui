@@ -57,7 +57,7 @@
 					<option value={t.id} selected={t.id === ownId}>{t.fullname}</option>
 				{/each}
 			</select>
-			<span class="text-xs text-base-content/60">
+			<span class="text-xs text-muted">
 				Als Prof der FK07 können Sie auch für Lehrbeauftragte melden.
 			</span>
 		</label>

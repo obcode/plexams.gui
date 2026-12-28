@@ -199,7 +199,7 @@
 				{/if}
 			</div>
 			{#if description}
-				<div class="text-xs text-base-content/60">{description}</div>
+				<div class="text-xs text-muted">{description}</div>
 			{/if}
 		</div>
 		<div class="flex items-center gap-2">
@@ -233,7 +233,7 @@
 	</div>
 
 	{#if hasDryRun && dryRun && status !== 'running'}
-		<div class="text-[10px] text-base-content/50">
+		<div class="text-[10px] text-faint">
 			{dryRunHint}
 		</div>
 	{/if}

@@ -304,7 +304,7 @@
 	<!-- Eingaben -->
 	<div class="flex flex-wrap items-end gap-6 rounded-lg border border-base-300 bg-base-100 p-4">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Startwert (Seed)</span>
+			<span class="text-xs font-medium text-muted">Startwert (Seed)</span>
 			<input
 				type="number"
 				class="input input-bordered input-sm w-24"
@@ -315,7 +315,7 @@
 		</label>
 		<div class="flex flex-col gap-1">
 			<div class="flex items-baseline justify-between gap-3">
-				<span class="text-xs font-medium text-base-content/60">Durchläufe</span>
+				<span class="text-xs font-medium text-muted">Durchläufe</span>
 				<span class="text-sm font-semibold tabular-nums">{fmt(iterations)}</span>
 			</div>
 			<input
@@ -327,7 +327,7 @@
 				bind:value={iterations}
 				disabled={running}
 			/>
-			<div class="flex justify-between text-[10px] text-base-content/50">
+			<div class="flex justify-between text-[10px] text-faint">
 				<span>{fmt(ITER_MIN)}</span>
 				<span>{fmt(ITER_MAX)}</span>
 			</div>
@@ -350,7 +350,7 @@
 				▶ Planen &amp; speichern
 			</button>
 		{/if}
-		<span class="max-w-xl text-xs text-base-content/50">
+		<span class="max-w-xl text-xs text-faint">
 			Der Probelauf speichert nichts. „Planen &amp; speichern“ überschreibt die Termine aller
 			EXaHM/SEB-Prüfungen außer denen mit im Prüfungsplan fixiertem Termin; andere Prüfungen bleiben
 			unberührt. Gespeichert wird auch der Raumvorschlag (als vorgeplante Räume für die
@@ -366,11 +366,11 @@
 	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 		<div class="text-sm font-medium">
 			T-Bau-Kapazität
-			<span class="font-normal text-base-content/50">
+			<span class="font-normal text-faint">
 				· gilt für alle Semester · wirkt ab dem nächsten Lauf, auch in der Raumplanung
 			</span>
 		</div>
-		<div class="max-w-3xl text-xs text-base-content/50">
+		<div class="max-w-3xl text-xs text-faint">
 			Im T-Bau funktionieren nicht alle Rechner. Deshalb plant Plexams jeden Raum nur bis zum
 			eingestellten Anteil; der Rest bleibt als Reserve frei. Ausnahme ist ein kleiner Überlauf
 			(zweites Feld): Bevor wegen ein, zwei SEB-Plätzen ein Raum im R-Bau samt Aufsicht gebraucht
@@ -454,7 +454,7 @@
 			<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
 				{#each [{ label: 'Prüfungen', value: fmt(r.units) }, { label: 'eingeplant', value: fmt(r.placed) }, { label: 'fester Termin', value: fmt(r.fixed) }, { label: 'nicht eingeplant', value: fmt(r.unplaced) }, { label: 'Strafpunkte', value: fmt(r.cost) }, { label: 'Durchläufe', value: fmt(r.iterations) }] as stat}
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs leading-tight text-base-content/60">{stat.label}</div>
+						<div class="text-xs leading-tight text-muted">{stat.label}</div>
 						<div class="text-lg font-semibold tabular-nums">{stat.value}</div>
 					</div>
 				{/each}
@@ -530,7 +530,7 @@
 			{#if fixBusy}<span class="loading loading-spinner loading-xs"></span>{/if}
 			<ExamRoomsPhaseBadge state={phaseState} />
 		</div>
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Fixieren hält die Termine aller EXaHM/SEB-Prüfungen fest: „Terminplan generieren“ verschiebt
 			sie dann nicht mehr. „Fixierung aufheben“ gibt sie wieder frei; Prüfungen, deren Termin im
 			Prüfungsplan fixiert ist (🔒), bleiben fixiert.

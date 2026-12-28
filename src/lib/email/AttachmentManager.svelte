@@ -180,7 +180,7 @@
 		<div class="min-w-0">
 			<div class="font-medium">{title}</div>
 			{#if description}
-				<div class="text-xs text-base-content/50">{description}</div>
+				<div class="text-xs text-faint">{description}</div>
 			{/if}
 		</div>
 		<div class="flex items-center gap-2">
@@ -211,11 +211,11 @@
 			<div class="font-medium">
 				{expectedKeys.length - missing.length} von {expectedKeys.length} vorhanden
 				{#if !missing.length}
-					<span class="text-success">— vollständig ✓</span>
+					<span class="text-success-ink">— vollständig ✓</span>
 				{/if}
 			</div>
 			{#if missing.length}
-				<div class="mt-1 text-xs text-base-content/60">Fehlend ({missing.length}):</div>
+				<div class="mt-1 text-xs text-muted">Fehlend ({missing.length}):</div>
 				<div class="mt-1 flex flex-wrap gap-1">
 					{#each missing as m}
 						<span class="badge badge-outline badge-warning badge-sm">{m.label}</span>
@@ -256,7 +256,7 @@
 
 		{#if confirming}
 			<div class="flex items-center gap-2 rounded-lg bg-error/10 px-2 py-1" transition:slide>
-				<span class="text-xs font-medium text-error">Wirklich alle {unitPlural} löschen?</span>
+				<span class="text-xs font-medium text-error-ink">Wirklich alle {unitPlural} löschen?</span>
 				<button class="btn btn-error btn-xs" disabled={clearing} onclick={doClear}>Ja</button>
 				<button class="btn btn-ghost btn-xs" onclick={() => (confirming = false)}>Abbrechen</button>
 			</div>
@@ -277,7 +277,7 @@
 			class="flex flex-wrap items-end gap-3 rounded-lg border border-base-300 bg-base-200/40 p-3"
 		>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Einzelne Datei nachreichen</span>
+				<span class="text-xs font-medium text-muted">Einzelne Datei nachreichen</span>
 				<select class="select select-bordered select-sm w-72" bind:value={singleKey}>
 					<option value="">key aus Dateiname ableiten</option>
 					{#each expectedKeys as k (k.key)}
@@ -368,13 +368,13 @@
 							<td class="tabular-nums">{a.key}</td>
 							<td class="break-all">{a.filename}</td>
 							<td class="text-right tabular-nums">{fmtSize(a.size)}</td>
-							<td class="whitespace-nowrap text-base-content/60">{a.uploadedAt}</td>
+							<td class="whitespace-nowrap text-muted">{a.uploadedAt}</td>
 						</tr>
 					{/each}
 				</tbody>
 			</table>
 		</div>
 	{:else if !loading}
-		<div class="text-sm text-base-content/50">Noch keine {unitPlural} hochgeladen.</div>
+		<div class="text-sm text-faint">Noch keine {unitPlural} hochgeladen.</div>
 	{/if}
 </div>

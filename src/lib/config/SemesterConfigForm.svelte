@@ -353,7 +353,7 @@
 		<div class="font-semibold">Prüfungszeitraum</div>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">erster Prüfungstag</span>
+				<span class="text-xs font-medium text-muted">erster Prüfungstag</span>
 				<input
 					type="date"
 					class="input input-bordered input-sm"
@@ -362,7 +362,7 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">letzter Prüfungstag</span>
+				<span class="text-xs font-medium text-muted">letzter Prüfungstag</span>
 				<input
 					type="date"
 					class="input input-bordered input-sm"
@@ -371,7 +371,7 @@
 				/>
 			</label>
 		</div>
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			Der erste Prüfungstag ist „Tag 1“ in der Tabelle der reservierten Zeiten weiter unten.
 		</p>
 	</div>
@@ -384,18 +384,18 @@
 			<button class="btn btn-ghost btn-xs" onclick={addStartTime}>+ Startzeit</button>
 		</div>
 		{#if form.startTimes.length === 0}
-			<div class="text-xs text-base-content/50">keine</div>
+			<div class="text-xs text-faint">keine</div>
 		{:else}
 			<div class="flex flex-wrap gap-2">
 				{#each form.startTimes as _, i}
 					<div class="flex items-center gap-1">
-						<span class="text-xs text-base-content/50">{i + 1}.</span>
+						<span class="text-xs text-faint">{i + 1}.</span>
 						<input
 							type="time"
 							class="input input-bordered input-sm w-28"
 							bind:value={form.startTimes[i]}
 						/>
-						<button class="btn btn-ghost btn-xs text-error" onclick={() => rmStartTime(i)}>
+						<button class="btn btn-ghost btn-xs text-error-ink" onclick={() => rmStartTime(i)}>
 							✕
 						</button>
 					</div>
@@ -409,29 +409,27 @@
 		<div class="font-semibold">Zeitabstände &amp; Kapazität</div>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">
-					Pause zwischen zwei Belegungen, Min
-				</span>
+				<span class="text-xs font-medium text-muted"> Pause zwischen zwei Belegungen, Min </span>
 				<input
 					type="number"
 					min="0"
 					class="input input-bordered input-sm w-32"
 					bind:value={form.timelagMin}
 				/>
-				<span class="text-[11px] text-base-content/40">leer = 15</span>
+				<span class="text-[11px] text-faint">leer = 15</span>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">„zu nah“ unter, Min</span>
+				<span class="text-xs font-medium text-muted">„zu nah“ unter, Min</span>
 				<input
 					type="number"
 					min="0"
 					class="input input-bordered input-sm w-32"
 					bind:value={form.notTooCloseMinutes}
 				/>
-				<span class="text-[11px] text-base-content/40">leer = 120</span>
+				<span class="text-[11px] text-faint">leer = 120</span>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Reisezeit zwischen Campus, Min</span>
+				<span class="text-xs font-medium text-muted">Reisezeit zwischen Campus, Min</span>
 				<input
 					type="number"
 					min="0"
@@ -439,10 +437,10 @@
 					class="input input-bordered input-sm w-32"
 					bind:value={form.crossCampusGapMinutes}
 				/>
-				<span class="text-[11px] text-base-content/40">leer = 120</span>
+				<span class="text-[11px] text-faint">leer = 120</span>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Max. Plätze pro Startzeit</span>
+				<span class="text-xs font-medium text-muted">Max. Plätze pro Startzeit</span>
 				<input
 					type="number"
 					min="0"
@@ -450,7 +448,7 @@
 					class="input input-bordered input-sm w-32"
 					bind:value={form.maxSeatsPerSlot}
 				/>
-				<span class="text-[11px] text-base-content/40">
+				<span class="text-[11px] text-faint">
 					0 = unbegrenzt{#if effective}
 						· effektiv: {effective.maxSeatsPerSlot === 0
 							? 'unbegrenzt'
@@ -458,7 +456,7 @@
 				</span>
 			</label>
 		</div>
-		<ul class="flex list-disc flex-col gap-0.5 pl-5 text-xs text-base-content/50">
+		<ul class="flex list-disc flex-col gap-0.5 pl-5 text-xs text-faint">
 			<li>
 				<strong>Pause zwischen zwei Belegungen:</strong> so viele Minuten liegen mindestens zwischen zwei
 				Prüfungen im selben Raum und zwischen zwei Aufsichten derselben Person.
@@ -495,11 +493,11 @@
 				</button>
 			{/if}
 		</div>
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			Ankreuzen, zu welchen Terminen Prüfungen des gewählten gemeinsamen Studiengangs beginnen
 			dürfen. Klick auf einen Spalten- oder Zeilenkopf schaltet die ganze Spalte/Zeile um.
 		</p>
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			Üblicherweise an Tag 1 nachmittags und dann immer abwechselnd vor- und nachmittags.
 		</p>
 		{#if noJointTimesYet}
@@ -512,7 +510,7 @@
 			</div>
 		{/if}
 		{#if jointPrograms.length === 0}
-			<div class="text-xs text-base-content/50">
+			<div class="text-xs text-faint">
 				Keine gemeinsamen Studiengänge angelegt — unter „Studiengänge" einen Studiengang mit
 				Kategorie „Gemeinsamer Studiengang" anlegen.
 			</div>
@@ -521,7 +519,7 @@
 			<div class="flex flex-col gap-1">
 				{#each programsByFaculty as grp}
 					<div class="flex flex-wrap items-center gap-1">
-						<span class="w-28 shrink-0 text-xs font-medium text-base-content/60">
+						<span class="w-28 shrink-0 text-xs font-medium text-muted">
 							{grp.faculty}
 						</span>
 						{#each grp.programs as jp}
@@ -547,7 +545,7 @@
 		{#if selectedProgram && matrixDays.length > 0 && matrixRows.length > 0}
 			<!-- Vorbelegungen: schnelle Muster statt einzeln klicken -->
 			<div class="flex flex-wrap items-center gap-1">
-				<span class="text-xs text-base-content/50">Vorbelegung:</span>
+				<span class="text-xs text-faint">Vorbelegung:</span>
 				<button class="btn btn-outline btn-xs" onclick={fillAll}>alle wählen</button>
 				<button
 					class="btn btn-outline btn-xs"
@@ -573,7 +571,7 @@
 					</button>
 				{/if}
 				{#if copyableFrom.length > 0}
-					<span class="ml-2 text-xs text-base-content/50">übernehmen von</span>
+					<span class="ml-2 text-xs text-faint">übernehmen von</span>
 					<select class="select select-bordered select-xs" bind:value={copySource}>
 						<option value="">–</option>
 						{#each copyableFrom as sn}
@@ -592,7 +590,7 @@
 		{/if}
 		{#if jointPrograms.length === 0 || matrixDays.length === 0 || matrixRows.length === 0}
 			{#if jointPrograms.length > 0}
-				<div class="text-xs text-base-content/50">
+				<div class="text-xs text-faint">
 					Bitte zuerst den Prüfungszeitraum und die Startzeiten eintragen.
 				</div>
 			{/if}
@@ -608,7 +606,7 @@
 										class="flex w-full flex-col items-center rounded px-1 py-0.5 leading-tight hover:bg-base-200 {forbiddenSet.has(
 											d.iso
 										)
-											? 'text-base-content/40'
+											? 'text-faint'
 											: ''}"
 										title="Tag {d.number} – ganze Spalte umschalten{forbiddenSet.has(d.iso)
 											? ' (Sperrtag)'
@@ -617,7 +615,7 @@
 									>
 										<span class="text-[10px] font-medium">{d.wd}</span>
 										<span class="text-[10px] tabular-nums">{d.label}</span>
-										<span class="text-[9px] text-base-content/40">#{d.number}</span>
+										<span class="text-[9px] text-faint">#{d.number}</span>
 									</button>
 								</th>
 							{/each}
@@ -662,7 +660,7 @@
 			<button class="btn btn-ghost btn-xs" onclick={addForbidden}>+ Sperrtag</button>
 		</div>
 		{#if form.forbiddenDays.length === 0}
-			<div class="text-xs text-base-content/50">keine</div>
+			<div class="text-xs text-faint">keine</div>
 		{:else}
 			<div class="flex flex-wrap gap-2">
 				{#each form.forbiddenDays as _, i}
@@ -674,7 +672,7 @@
 							onchange={(e) =>
 								(form.forbiddenDays[i] = setDate(form.forbiddenDays[i], e.currentTarget.value))}
 						/>
-						<button class="btn btn-ghost btn-xs text-error" onclick={() => rmForbidden(i)}>
+						<button class="btn btn-ghost btn-xs text-error-ink" onclick={() => rmForbidden(i)}>
 							✕
 						</button>
 					</div>
@@ -688,15 +686,15 @@
 		<div class="font-semibold">E-Mail-Empfänger</div>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Profs</span>
+				<span class="text-xs font-medium text-muted">Profs</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.emails.profs} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">LBAs</span>
+				<span class="text-xs font-medium text-muted">LBAs</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.emails.lbas} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">LBAs (letztes Sem.)</span>
+				<span class="text-xs font-medium text-muted">LBAs (letztes Sem.)</span>
 				<input
 					type="text"
 					class="input input-bordered input-sm"
@@ -704,15 +702,15 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Fachschaft</span>
+				<span class="text-xs font-medium text-muted">Fachschaft</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.emails.fs} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Sekretariat</span>
+				<span class="text-xs font-medium text-muted">Sekretariat</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.emails.sekr} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Gebäudemanagement</span>
+				<span class="text-xs font-medium text-muted">Gebäudemanagement</span>
 				<input
 					type="text"
 					class="input input-bordered input-sm"
@@ -720,11 +718,11 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">KDP (EXaHM/SEB)</span>
+				<span class="text-xs font-medium text-muted">KDP (EXaHM/SEB)</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.emails.kdp} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">LBA-Beauftragte:r</span>
+				<span class="text-xs font-medium text-muted">LBA-Beauftragte:r</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={form.emails.lbaba} />
 			</label>
 		</div>
@@ -734,7 +732,7 @@
 				<button class="btn btn-ghost btn-xs" onclick={addExaminer}>+ Adresse</button>
 			</div>
 			{#if form.emails.additionalExamer.length === 0}
-				<div class="text-xs text-base-content/50">keine</div>
+				<div class="text-xs text-faint">keine</div>
 			{:else}
 				<div class="flex flex-col gap-1">
 					{#each form.emails.additionalExamer as _, i}
@@ -744,7 +742,7 @@
 								class="input input-bordered input-sm w-full sm:w-80"
 								bind:value={form.emails.additionalExamer[i]}
 							/>
-							<button class="btn btn-ghost btn-xs text-error" onclick={() => rmExaminer(i)}>
+							<button class="btn btn-ghost btn-xs text-error-ink" onclick={() => rmExaminer(i)}>
 								✕
 							</button>
 						</div>

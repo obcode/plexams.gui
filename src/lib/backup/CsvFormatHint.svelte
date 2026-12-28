@@ -40,18 +40,18 @@
 			class="dropdown-content z-30 mt-1 flex w-[min(36rem,90vw)] flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-3 text-sm shadow-lg"
 		>
 			<div class="font-semibold">{format.title}</div>
-			<div class="text-base-content/70">
+			<div class="text-muted">
 				Trennzeichen: {delimiterName(format.delimiter)}. Die erste Zeile enthält die Spaltennamen:
 			</div>
 			<code class="block overflow-x-auto rounded bg-base-200 px-2 py-1 text-xs break-all">
 				{csvLine(format.columns, format.delimiter)}
 			</code>
-			<div class="text-base-content/70">Beispielzeile (ausgedacht):</div>
+			<div class="text-muted">Beispielzeile (ausgedacht):</div>
 			<code class="block overflow-x-auto rounded bg-base-200 px-2 py-1 text-xs break-all">
 				{csvLine(format.example, format.delimiter)}
 			</code>
 			{#if format.note}
-				<div class="text-xs text-base-content/60">{format.note}</div>
+				<div class="text-xs text-muted">{format.note}</div>
 			{/if}
 		</div>
 	</div>

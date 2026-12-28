@@ -154,7 +154,7 @@
 
 			<div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Frist</span>
+					<span class="text-xs font-medium text-muted">Frist</span>
 					<input
 						type="datetime-local"
 						class="input input-bordered input-sm w-full sm:w-64"
@@ -163,7 +163,7 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1 lg:col-span-2">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						Einleitung (erscheint über dem Formular im Portal)
 					</span>
 					<textarea
@@ -196,7 +196,7 @@
 					</button>
 				{/if}
 			</div>
-			<p class="text-xs text-base-content/60">
+			<p class="text-xs text-muted">
 				„Öffnen“ macht die Abfrage im Portal sichtbar; Prüfende können dann melden, ändern und
 				zurückziehen. Die Einladung verschickst du unter <a class="link" href="/email">E-Mails</a>
 				(„EXaHM / SEB“); solange eine solche Abfrage dieses oder eines späteren Semesters offen ist, enthält
@@ -216,7 +216,7 @@
 			</label>
 		</div>
 		{#if submissions.length === 0}
-			<p class="mt-2 text-sm text-base-content/70">
+			<p class="mt-2 text-sm text-muted">
 				{onlyOpen ? 'Nichts Ungesichtetes.' : 'Noch keine Meldungen.'}
 			</p>
 		{/if}
@@ -229,7 +229,7 @@
 							<h3 class="font-medium">
 								<span class="badge badge-outline">{s.preplan?.examKind}</span>
 								{s.preplan?.module}
-								<span class="text-sm font-normal text-base-content/70">· {s.teacherName}</span>
+								<span class="text-sm font-normal text-muted">· {s.teacherName}</span>
 							</h3>
 							<span class="flex flex-wrap gap-1">
 								{#if s.withdrawn}<span class="badge badge-warning">zurückgezogen</span>{/if}
@@ -247,7 +247,7 @@
 							{#if s.preplan?.durationMin}· {s.preplan.durationMin} min{/if}
 						</p>
 						{#if s.preplan?.remark}
-							<p class="text-sm whitespace-pre-line text-base-content/70">„{s.preplan.remark}"</p>
+							<p class="text-sm whitespace-pre-line text-muted">„{s.preplan.remark}"</p>
 						{/if}
 						{#if s.review === 'OPEN' && changes.length > 0}
 							<ul class="text-sm">
@@ -259,7 +259,7 @@
 								{/each}
 							</ul>
 						{/if}
-						<p class="text-xs text-base-content/60">
+						<p class="text-xs text-muted">
 							Rev. {s.revision} · {formatBerlin(s.submittedAt)} von {s.submittedBy}{s.channel ===
 							'TOKEN'
 								? ' (über die Schnittstelle, mit Token)'
@@ -324,12 +324,12 @@
 
 <section class="mt-8">
 	<h2 class="text-lg font-medium">Weitere Abfragen</h2>
-	<p class="mt-1 text-sm text-base-content/70">
+	<p class="mt-1 text-sm text-muted">
 		Diese Abfragen gibt es noch nicht; sie kommen mit den nächsten Ausbaustufen des Portals.
 	</p>
 	<ul class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
 		{#each others as i (i.kind)}
-			<li class="rounded border border-base-300 p-3 text-sm text-base-content/60">
+			<li class="rounded border border-base-300 p-3 text-sm text-muted">
 				{KIND_LABEL[i.kind] ?? i.kind}
 			</li>
 		{/each}

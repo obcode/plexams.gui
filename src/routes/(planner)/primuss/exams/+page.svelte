@@ -272,7 +272,7 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Prüfungslisten aus Primuss</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.primussExams.length}</span>
-		<span class="text-sm text-base-content/60">Studiengänge</span>
+		<span class="text-sm text-muted">Studiengänge</span>
 		<div class="flex-1"></div>
 		<label class="btn btn-outline btn-sm" class:btn-disabled={uploading || resetting}>
 			{uploading ? 'lädt hoch …' : 'Sammellisten-ZIP hochladen'}
@@ -294,7 +294,7 @@
 		</WriteButton>
 	</div>
 
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Hier lädst du die Prüfungsanmeldungen aus <Term id="primuss" /> hoch: das ZIP mit den
 		<Term id="sammelliste">Sammellisten</Term> aller Studiengänge, das das Prüfungsamt nach Ende der Anmeldefrist
 		bereitstellt. Daraus entstehen Teilnehmerzahlen und <Term id="konflikt">Konflikte</Term>. Ein
@@ -334,7 +334,7 @@
 		<section class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-3">
 			<div class="flex items-center gap-2">
 				<h2 class="font-semibold">Import-Ergebnis</h2>
-				<span class="text-xs text-base-content/50">
+				<span class="text-xs text-faint">
 					inkrementell — Gruppen nacheinander und später erneut (geänderte Daten) hochladbar
 				</span>
 				<div class="flex-1"></div>
@@ -373,7 +373,7 @@
 											{p.changedAncodes.length} geändert
 										</span>
 									{:else}
-										<span class="text-base-content/30">—</span>
+										<span class="text-faint">—</span>
 									{/if}
 								</td>
 								<td>
@@ -384,12 +384,12 @@
 											{/each}
 										</div>
 									{:else}
-										<span class="text-base-content/30">—</span>
+										<span class="text-faint">—</span>
 									{/if}
 								</td>
 							</tr>
 						{:else}
-							<tr><td colspan="6" class="py-4 text-center text-sm text-base-content/50">—</td></tr>
+							<tr><td colspan="6" class="py-4 text-center text-sm text-faint">—</td></tr>
 						{/each}
 					</tbody>
 				</table>
@@ -417,11 +417,11 @@
 					<h3 class="text-sm font-semibold">Update-Mails</h3>
 					<span class="badge badge-info badge-sm tabular-nums">{affected.length} betroffen</span>
 				</div>
-				<p class="text-xs text-base-content/60">
+				<p class="text-xs text-muted">
 					Nur die durch den Import <strong>geänderten</strong> ZPA-Prüfungen — je Prüfung einzeln senden.
 				</p>
 				<div class="flex flex-wrap items-center gap-1">
-					<span class="mr-1 text-sm text-base-content/50">betroffene Ancodes:</span>
+					<span class="mr-1 text-sm text-faint">betroffene Ancodes:</span>
 					{#each affected as a}
 						<button
 							class="badge gap-1 tabular-nums {mailAncode === a ? 'badge-primary' : 'badge-ghost'}"
@@ -456,7 +456,7 @@
 		<div class="flex flex-col gap-2 {searching ? 'pointer-events-none opacity-40' : ''}">
 			{#each groups as group}
 				<div class="flex flex-wrap items-center gap-2">
-					<span class="w-20 text-sm font-medium text-base-content/60">{group.label}</span>
+					<span class="w-20 text-sm font-medium text-muted">{group.label}</span>
 					<div class="join flex-wrap">
 						{#each group.items as primussExam}
 							<input
@@ -481,12 +481,12 @@
 	</div>
 
 	<div class="flex flex-wrap items-center gap-3 text-sm">
-		<span class="text-base-content/50">
+		<span class="text-faint">
 			<span class="tabular-nums">{displayedRows.length}</span>
 			{searching ? 'Treffer (alle Studiengänge)' : 'Prüfungen'}
 		</span>
 		<label class="flex items-center gap-1">
-			<span class="text-base-content/50">Ansicht:</span>
+			<span class="text-faint">Ansicht:</span>
 			<select class="select select-bordered select-xs" bind:value={view}>
 				{#each VIEWS as v}
 					<option value={v.key}>{v.label}</option>
@@ -501,14 +501,14 @@
 			⚠ unverbunden
 		</button>
 		{#if openFK07}
-			<span class="text-warning">{openFK07} offen (FK07 &amp; nicht verbunden)</span>
+			<span class="text-warning-ink">{openFK07} offen (FK07 &amp; nicht verbunden)</span>
 		{/if}
 		{#if searching}
 			<button class="btn btn-ghost btn-xs" onclick={() => (q = '')}>✕ Suche</button>
 		{/if}
 	</div>
 
-	<p class="max-w-3xl text-xs text-base-content/50">
+	<p class="max-w-3xl text-xs text-faint">
 		<span class="badge badge-info badge-xs align-middle">🎓 FK07</span> markiert Prüfungen, deren
 		Prüfende:r zur <strong>Fakultät 07</strong> gehört (Quelle: Personenliste des Backends,
 		<code>Teacher.fk</code>). Der Abgleich läuft über Nachname + erste Initiale, da die Namen in der
@@ -536,9 +536,10 @@
 			<tbody>
 				{#each displayedRows as exam}
 					<tr
-						class="{isDimmed(exam) && connectExam !== exam
-							? 'text-base-content/40'
-							: ''} {exam.fk07 && !exam.connected ? 'bg-warning/10' : ''}"
+						class="{isDimmed(exam) && connectExam !== exam ? 'text-faint' : ''} {exam.fk07 &&
+						!exam.connected
+							? 'bg-warning/10'
+							: ''}"
 					>
 						<td>
 							{#if !exam.connected}
@@ -632,7 +633,7 @@
 									/>
 									{#if connectPreview}
 										<span class="text-sm">
-											<span class="font-bold text-success">✓</span>
+											<span class="font-bold text-success-ink">✓</span>
 											{connectPreview.module} · {connectPreview.mainExamer}
 											{#if connectIsExternal}
 												<span class="badge badge-ghost badge-xs">extern</span>
@@ -641,7 +642,7 @@
 									{:else if connectLookupBusy}
 										<span class="loading loading-spinner loading-xs"></span>
 									{:else}
-										<span class="text-sm font-medium text-warning">
+										<span class="text-sm font-medium text-warning-ink">
 											keine Prüfung mit Ancode {connectTarget}
 										</span>
 									{/if}
@@ -665,7 +666,7 @@
 					{/if}
 				{:else}
 					<tr>
-						<td colspan={searching ? 7 : 6} class="py-6 text-center text-sm text-base-content/50">
+						<td colspan={searching ? 7 : 6} class="py-6 text-center text-sm text-faint">
 							keine Treffer
 						</td>
 					</tr>

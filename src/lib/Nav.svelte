@@ -454,7 +454,7 @@
 						class="btn btn-ghost btn-sm gap-1 whitespace-nowrap rounded-full px-2.5 font-medium hover:bg-base-200 {menu.label ===
 						activeMenu
 							? 'bg-primary/10 text-primary'
-							: 'text-base-content/70 hover:text-base-content'}"
+							: 'text-muted hover:text-base-content'}"
 					>
 						{menu.label}
 						<svg
@@ -641,8 +641,8 @@
 			download
 			onclick={onBackupDownload}
 			class="btn btn-ghost btn-sm btn-circle relative {$backupStatus.hasUnsavedChanges
-				? 'text-warning'
-				: 'text-base-content/60'}"
+				? 'text-warning-ink'
+				: 'text-muted'}"
 			title={$backupStatus.hasUnsavedChanges
 				? `Seit der letzten Sicherung geändert — eigene Eingaben herunterladen · ${lastBackupLabel}`
 				: `Eigene Eingaben als CSV sichern · ${lastBackupLabel}`}
@@ -715,7 +715,7 @@
 					tabindex="0"
 					role="button"
 					class="inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-sm font-medium hover:bg-base-200 {viewer
-						? 'border-warning/40 text-warning'
+						? 'border-warning/40 text-warning-ink'
 						: 'border-base-300 text-base-content/80'}"
 					title="Angemeldet als {meName}{meRole ? ` · ${meRole}` : ''}"
 					aria-label="Angemeldet als {meName}"
@@ -746,7 +746,7 @@
 						<span class="flex flex-col gap-0.5">
 							<span class="text-sm font-semibold text-base-content">{meName}</span>
 							{#if me.email && me.email !== meName}
-								<span class="text-xs font-normal break-all text-base-content/50">{me.email}</span>
+								<span class="text-xs font-normal break-all text-faint">{me.email}</span>
 							{/if}
 						</span>
 					</li>
@@ -822,7 +822,7 @@
 					<span class="loading loading-spinner loading-xs"></span>
 				{/if}
 				<span class="tabular-nums">{semester}</span>
-				{#if noData(currentSem)}<span class="text-warning" title="Semester ohne Daten">
+				{#if noData(currentSem)}<span class="text-warning-ink" title="Semester ohne Daten">
 						· ⚠
 					</span>{/if}
 				{#if readOnly}<span title="nur lesen (read-only)">🔒</span>{/if}
@@ -844,9 +844,9 @@
 				{#each allSemesters as s}
 					<li>
 						{#if !s.compatible}
-							<span class="rounded-lg text-base-content/30" title="inkompatibel (keine Config)">
+							<span class="rounded-lg text-faint" title="inkompatibel (keine Config)">
 								<span class="font-medium tabular-nums">{s.id}</span>
-								<span class="text-warning">⚠ inkompatibel</span>
+								<span class="text-warning-ink">⚠ inkompatibel</span>
 							</span>
 						{:else}
 							<button
@@ -861,7 +861,7 @@
 									{#if s.readOnly}<span title="nur lesen (read-only)">🔒</span>{/if}
 								</span>
 								{#if noData(s)}
-									<span class="text-xs text-warning">⚠ keine Daten</span>
+									<span class="text-xs text-warning-ink">⚠ keine Daten</span>
 								{/if}
 							</button>
 						{/if}
@@ -920,9 +920,9 @@
 							{#each allSemesters as s}
 								<li>
 									{#if !s.compatible}
-										<span class="text-base-content/30" title="inkompatibel (keine Config)">
+										<span class="text-faint" title="inkompatibel (keine Config)">
 											<span class="font-medium tabular-nums">{s.id}</span>
-											<span class="text-warning">⚠ inkompatibel</span>
+											<span class="text-warning-ink">⚠ inkompatibel</span>
 										</span>
 									{:else}
 										<button
@@ -937,7 +937,7 @@
 												{#if s.readOnly}<span title="nur lesen (read-only)">🔒</span>{/if}
 											</span>
 											{#if noData(s)}
-												<span class="text-xs text-warning">⚠ keine Daten</span>
+												<span class="text-xs text-warning-ink">⚠ keine Daten</span>
 											{/if}
 										</button>
 									{/if}
@@ -1055,7 +1055,7 @@
 			? $assembledExamsState.changedAt
 			: $studentRegsState.changedAt}
 		<div
-			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-warning/40 bg-warning/15 px-3 py-1.5 text-sm text-warning-content"
+			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-warning/40 bg-warning/15 px-3 py-1.5 text-sm"
 		>
 			<span>⚠</span>
 			<span class="font-medium">
@@ -1108,7 +1108,7 @@
 	<!-- Banner: seit dem letzten Backup geändert (dezenter Hinweis, kein Modal) -->
 	{#if $backupStatus.hasUnsavedChanges}
 		<div
-			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-info/40 bg-info/15 px-3 py-1.5 text-sm text-info-content"
+			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-info/40 bg-info/15 px-3 py-1.5 text-sm"
 		>
 			<span>💾</span>
 			<span class="font-medium">Seit dem letzten Backup geändert</span>
@@ -1123,7 +1123,7 @@
 	<!-- Banner: Semester read-only -->
 	{#if readOnly}
 		<div
-			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-error/40 bg-error/15 px-3 py-1.5 text-sm text-error-content"
+			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-error/40 bg-error/15 px-3 py-1.5 text-sm"
 		>
 			<span>🔒</span>
 			<span class="font-medium">Dieses Semester ist geschützt (nur lesen)</span>
@@ -1142,7 +1142,7 @@
 	<!-- Banner: nur-Lese-Zugang (VIEWER-Rolle) -->
 	{#if viewer}
 		<div
-			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-warning/40 bg-warning/15 px-3 py-1.5 text-sm text-warning-content"
+			class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-warning/40 bg-warning/15 px-3 py-1.5 text-sm"
 		>
 			<span>👁️</span>
 			<span class="font-medium">Nur-Lese-Zugang (Rolle VIEWER)</span>

@@ -132,11 +132,11 @@
 
 <div class="mt-3 flex flex-col gap-2 rounded-lg border border-base-300 p-2">
 	<div class="flex flex-wrap items-baseline gap-x-2">
-		<span class="text-xs font-medium text-base-content/60">
+		<span class="text-xs font-medium text-muted">
 			Termin <Term id="fixieren">fixieren</Term>
 		</span>
 		{#if !blocked && !viewer}
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				wird sofort gespeichert, unabhängig von „Speichern“ unten
 			</span>
 		{/if}
@@ -155,20 +155,20 @@
 			{/if}
 		</div>
 		{#if entry.phaseFixed}
-			<div class="text-xs text-base-content/60">
+			<div class="text-xs text-muted">
 				🏗️ Der Termin stammt aus „EXaHM/SEB in T-Bau planen“ und hat dort schon Räume. Verschieben
 				kannst du die Prüfung im <a class="link" href="/plan/exams">Prüfungsplan</a>.
 			</div>
 		{/if}
 	{:else if !blocked}
-		<div class="text-sm text-base-content/70">
+		<div class="text-sm text-muted">
 			Noch kein Termin. Steht der Termin dieser Prüfung schon fest, trägst du ihn hier ein;
 			„Terminplan generieren“ plant dann alle anderen Prüfungen darum herum.
 		</div>
 	{/if}
 
 	{#if blocked}
-		<div class="text-sm text-base-content/70">{blocked}</div>
+		<div class="text-sm text-muted">{blocked}</div>
 	{:else if !viewer}
 		{#if picking}
 			<div class="flex flex-wrap items-center gap-2">
@@ -218,13 +218,13 @@
 				{/if}
 			</div>
 			{#if timeChoice === 'other' && otherTime && !standardTimes.includes(otherTime)}
-				<div class="text-xs text-warning">
+				<div class="text-xs text-warning-ink">
 					{otherTime} ist keine der Anfangszeiten des Semesters. Das geht, die Prüfung liegt dann aber
 					außerhalb des Rasters.
 				</div>
 			{/if}
 			{#if computerExam}
-				<div class="text-xs text-base-content/60">
+				<div class="text-xs text-muted">
 					EXaHM- und SEB-Prüfungen brauchen einen Termin, zu dem T-Bau-Räume in Anny gebucht sind.
 					Ob das passt, zeigt dir „Terminplanung validieren“.
 				</div>
@@ -259,5 +259,5 @@
 		{/if}
 	{/if}
 
-	{#if error}<div class="text-xs text-error">{error}</div>{/if}
+	{#if error}<div class="text-xs text-error-ink">{error}</div>{/if}
 </div>

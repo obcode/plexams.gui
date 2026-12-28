@@ -143,7 +143,7 @@
 										>
 											{e.module || `Ancode ${e.ancode}`}
 										</a>
-										<div class="flex flex-wrap items-center gap-1 text-xs text-base-content/60">
+										<div class="flex flex-wrap items-center gap-1 text-xs text-muted">
 											<span class="truncate">
 												{#if e.module}{e.mainExamer}, Ancode {e.ancode}{/if}
 											</span>
@@ -192,7 +192,7 @@
 												{/each}
 												{#if e.reserveSeats}
 													<div
-														class="text-xs text-info"
+														class="text-xs text-info-ink"
 														title="Plätze, die sonst wegen defekter Rechner frei gehalten werden – so bleibt die Prüfung ganz im T-Bau"
 													>
 														davon {e.reserveSeats} aus der Reserve
@@ -200,7 +200,7 @@
 												{/if}
 											</div>
 										{:else}
-											<span class="text-base-content/50">–</span>
+											<span class="text-faint">–</span>
 										{/if}
 									</td>
 									<td class="text-right tabular-nums">{e.rbauSeats || '–'}</td>
@@ -225,8 +225,8 @@
 							>
 								<div class="flex items-baseline justify-between gap-1 text-xs">
 									<span class="font-medium">{r.name}</span>
-									<span class="tabular-nums text-base-content/60">
-										{r.used - lent}/{r.usableSeats}{#if lent}<span class="text-info">
+									<span class="tabular-nums text-muted">
+										{r.used - lent}/{r.usableSeats}{#if lent}<span class="text-info-ink">
 												+{lent}
 											</span>{/if}
 									</span>

@@ -608,7 +608,7 @@
 	</PageIntro>
 
 	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			📄 Als CSV exportieren / importieren (Bewertungen der Konflikte, „darf zeitgleich“)
 		</summary>
 		<div class="mt-2 flex flex-col gap-3">
@@ -650,7 +650,7 @@
 	<!-- Eingaben -->
 	<div class="flex flex-wrap items-end gap-6 rounded-lg border border-base-300 bg-base-100 p-4">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Startwert (Seed)</span>
+			<span class="text-xs font-medium text-muted">Startwert (Seed)</span>
 			<input
 				type="number"
 				class="input input-bordered input-sm w-24"
@@ -661,7 +661,7 @@
 		</label>
 		<div class="flex flex-col gap-1">
 			<div class="flex items-baseline justify-between gap-3">
-				<span class="text-xs font-medium text-base-content/60">Durchläufe</span>
+				<span class="text-xs font-medium text-muted">Durchläufe</span>
 				<span class="text-sm font-semibold tabular-nums">{fmt(iterations)}</span>
 			</div>
 			<input
@@ -673,17 +673,17 @@
 				bind:value={iterations}
 				disabled={running}
 			/>
-			<div class="flex justify-between text-[10px] text-base-content/50">
+			<div class="flex justify-between text-[10px] text-faint">
 				<span>{fmt(ITER_MIN)}</span>
 				<span>{fmt(ITER_MAX)}</span>
 			</div>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Voreinstellung 1 Mio.; mehr bringt meist nichts. 100.000 dauern etwa 0,3 s (schnelle
 				Vorschau), 1 Mio. etwa 3 s.
 			</span>
 		</div>
 		<label class="flex max-w-xs flex-col gap-1">
-			<span class="flex cursor-pointer items-center gap-2 text-xs font-medium text-base-content/60">
+			<span class="flex cursor-pointer items-center gap-2 text-xs font-medium text-muted">
 				<input
 					type="checkbox"
 					class="toggle toggle-sm"
@@ -692,13 +692,13 @@
 				/>
 				bestehenden Plan nur verbessern
 			</span>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Geht vom gespeicherten Plan aus und übernimmt nur Änderungen, die ihn besser machen.
 				Sinnvoll nach kleinen Anpassungen von Hand oder neuen Vorgaben; für einen ganz neuen Plan
 				ausgeschaltet lassen. Welche Prüfungen sich dadurch verschieben, zeigt schon der Probelauf.
 			</span>
 			{#if (data.heldPrograms ?? []).length}
-				<span class="text-xs text-base-content/70">
+				<span class="text-xs text-muted">
 					Festgehalten:
 					{#each data.heldPrograms as hp, i (hp.program)}{i ? ', ' : ''}<strong>
 							{hp.program}
@@ -716,7 +716,7 @@
 	<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
 		<div class="flex flex-wrap items-end gap-3">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">
+				<span class="text-xs font-medium text-muted">
 					Zwischenzeit zwischen Prüfungen (Minuten)
 				</span>
 				<input
@@ -731,10 +731,10 @@
 			<button class="btn btn-outline btn-sm" disabled={gapBusy} onclick={saveGap}>
 				{gapBusy ? 'speichert …' : 'speichern'}
 			</button>
-			{#if gapInfo}<span class="text-xs text-success">{gapInfo}</span>{/if}
-			{#if gapError}<span class="text-xs text-error">{gapError}</span>{/if}
+			{#if gapInfo}<span class="text-xs text-success-ink">{gapInfo}</span>{/if}
+			{#if gapError}<span class="text-xs text-error-ink">{gapError}</span>{/if}
 		</div>
-		<span class="max-w-3xl text-xs text-base-content/50">
+		<span class="max-w-3xl text-xs text-faint">
 			So viele Minuten liegen mindestens zwischen dem Ende der einen und dem Beginn der nächsten
 			Prüfung einer Person (bei verschiedenen Standorten gilt die Reisezeit aus der
 			Semester-Konfiguration). Leer heißt 30. Bei Startzeiten im Abstand von zwei Stunden passen
@@ -779,7 +779,7 @@
 			</button>
 			{#if phaseCheckBusy}<span class="loading loading-spinner loading-xs"></span>{/if}
 		{/if}
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Der Probelauf speichert nichts. „Generieren &amp; speichern“ überschreibt die Termine aller
 			Prüfungen außer denen mit im Prüfungsplan fixiertem Termin, den fixierten EXaHM/SEB-Prüfungen
 			und denen anderer FKs; was dabei keinen Termin findet, verliert seinen alten. Derselbe
@@ -798,7 +798,7 @@
 			>
 				{resetBusy ? 'Setzt zurück…' : 'Generierten Terminplan zurücksetzen'}
 			</WriteButton>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Löscht die generierten Termine. Prüfungen mit im Prüfungsplan fixiertem Termin, fixierte
 				EXaHM/SEB-Prüfungen und die Prüfungen anderer FKs bleiben. Sollen auch die EXaHM/SEB-Termine
 				weg, vorher unter „EXaHM/SEB in T-Bau planen“ die Fixierung aufheben.
@@ -876,7 +876,7 @@
 			<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
 				{#each [{ label: 'Prüfungen', value: fmt(r.units) }, { label: 'eingeplant', value: fmt(r.placed) }, { label: 'fester Termin', value: fmt(r.fixed) }, { label: 'nicht eingeplant', value: fmt(r.unplaced) }, { label: 'Strafpunkte', value: fmt(r.cost) }, { label: 'Durchläufe', value: fmt(r.iterations) }] as stat}
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs leading-tight text-base-content/60">{stat.label}</div>
+						<div class="text-xs leading-tight text-muted">{stat.label}</div>
 						<div class="text-lg font-semibold tabular-nums">{stat.value}</div>
 					</div>
 				{/each}
@@ -925,36 +925,36 @@
 				<h3 class="font-semibold">Qualität für Studierende</h3>
 				<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs text-base-content/60">zu nah</div>
+						<div class="text-xs text-muted">zu nah</div>
 						<div class="text-lg font-semibold tabular-nums">{fmt(d.tooClose)}</div>
-						<div class="text-xs text-base-content/50">
+						<div class="text-xs text-faint">
 							{fmt(d.studentsWithTooClose)} Studierende betroffen
 						</div>
 					</div>
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs text-base-content/60">selber Tag (sameDay)</div>
+						<div class="text-xs text-muted">selber Tag (sameDay)</div>
 						<div class="text-lg font-semibold tabular-nums">{fmt(d.sameDay)}</div>
-						<div class="text-xs text-base-content/50">
+						<div class="text-xs text-faint">
 							{fmt(d.studentsWithSameDay)} Studierende betroffen
 						</div>
 					</div>
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs text-base-content/60">Folgetag (nextDay)</div>
+						<div class="text-xs text-muted">Folgetag (nextDay)</div>
 						<div class="text-lg font-semibold tabular-nums">{fmt(d.nextDay)}</div>
 					</div>
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs text-base-content/60">schlechteste:r Studierende:r</div>
+						<div class="text-xs text-muted">schlechteste:r Studierende:r</div>
 						<div class="text-lg font-semibold tabular-nums">{fmt(d.worstStudentPenalty)}</div>
-						<div class="text-xs text-base-content/50">Strafpunkte</div>
+						<div class="text-xs text-faint">Strafpunkte</div>
 					</div>
 				</div>
 				<div class="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 xl:grid-cols-6">
 					<div class="rounded border border-base-200 px-2 py-1">
-						<span class="text-base-content/50">Studierende</span>
+						<span class="text-faint">Studierende</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.students)}</span>
 					</div>
 					<div class="rounded border border-base-200 px-2 py-1">
-						<span class="text-base-content/50">Paare</span>
+						<span class="text-faint">Paare</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.pairs)}</span>
 					</div>
 					<div
@@ -963,17 +963,17 @@
 							: 'border-base-200'}"
 						title="Überschneidungen (gleichzeitig geprüft) — sollte 0 sein"
 					>
-						<span class="text-base-content/50">Überschneidungen</span>
-						<span class="ml-1 font-medium tabular-nums {d.overlaps > 0 ? 'text-error' : ''}">
+						<span class="text-faint">Überschneidungen</span>
+						<span class="ml-1 font-medium tabular-nums {d.overlaps > 0 ? 'text-error-ink' : ''}">
 							{fmt(d.overlaps)}
 						</span>
 					</div>
 					<div class="rounded border border-base-200 px-2 py-1">
-						<span class="text-base-content/50">in 3 Tagen</span>
+						<span class="text-faint">in 3 Tagen</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.within3)}</span>
 					</div>
 					<div class="rounded border border-base-200 px-2 py-1">
-						<span class="text-base-content/50">weiter</span>
+						<span class="text-faint">weiter</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.further)}</span>
 					</div>
 				</div>
@@ -981,25 +981,25 @@
 				<h3 class="mt-2 font-semibold">Auslastung je Startzeit</h3>
 				<div class="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
 					<div class="rounded border border-base-200 px-2 py-1">
-						<span class="text-base-content/50">Startzeiten genutzt</span>
+						<span class="text-faint">Startzeiten genutzt</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.starttimesUsed)}</span>
 					</div>
 					<div
 						class="rounded border border-base-200 px-2 py-1"
 						title="größte Zahl gleichzeitig (zur selben Startzeit) geprüfter Studierender"
 					>
-						<span class="text-base-content/50">max. Plätze gleichzeitig</span>
+						<span class="text-faint">max. Plätze gleichzeitig</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.maxSeatsAt)}</span>
 					</div>
 					<div class="rounded border border-base-200 px-2 py-1">
-						<span class="text-base-content/50">max. Prüfungen/Startzeit</span>
+						<span class="text-faint">max. Prüfungen/Startzeit</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.maxExamsAt)}</span>
 					</div>
 					<div
 						class="rounded border border-base-200 px-2 py-1"
 						title="Startzeiten über der Platz-Schwelle (Max. Plätze pro Startzeit)"
 					>
-						<span class="text-base-content/50">über Schwelle</span>
+						<span class="text-faint">über Schwelle</span>
 						<span class="ml-1 font-medium tabular-nums">{fmt(d.slotsOverThreshold)}</span>
 					</div>
 				</div>
@@ -1033,9 +1033,9 @@
 	{#if conflictDiff}
 		<div class="alert flex-wrap gap-3 py-2 text-sm" transition:fade>
 			<span class="font-medium">Änderung durch den letzten Lauf:</span>
-			<span class="text-success">− {conflictDiff.removed.length} weg</span>
-			<span class="text-base-content/60">= {conflictDiff.stayed.length} geblieben</span>
-			<span class="text-warning">＋ {conflictDiff.added.length} neu</span>
+			<span class="text-success-ink">− {conflictDiff.removed.length} weg</span>
+			<span class="text-muted">= {conflictDiff.stayed.length} geblieben</span>
+			<span class="text-warning-ink">＋ {conflictDiff.added.length} neu</span>
 		</div>
 	{/if}
 
@@ -1060,13 +1060,13 @@
 	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 		<div class="flex items-baseline gap-2">
 			<span class="font-medium">Tageszeit-Fenster</span>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				· gilt für alle Semester · wirkt ab dem nächsten Lauf
 			</span>
 		</div>
 		<div class="flex flex-wrap items-end gap-4">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Tageszeit-Fenster</span>
+				<span class="text-xs font-medium text-muted">Tageszeit-Fenster</span>
 				<select
 					class="select select-bordered select-sm w-52"
 					bind:value={slotTimeMode}
@@ -1080,7 +1080,7 @@
 				</select>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Zeitfenster erzwingen</span>
+				<span class="text-xs font-medium text-muted">Zeitfenster erzwingen</span>
 				<select
 					class="select select-bordered select-sm w-64"
 					bind:value={slotTimeEnforcement}
@@ -1092,7 +1092,7 @@
 				</select>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Winter: frühester Beginn</span>
+				<span class="text-xs font-medium text-muted">Winter: frühester Beginn</span>
 				<input
 					type="time"
 					class="input input-bordered input-sm w-28"
@@ -1101,7 +1101,7 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Sommer: spätester Beginn</span>
+				<span class="text-xs font-medium text-muted">Sommer: spätester Beginn</span>
 				<input
 					type="time"
 					class="input input-bordered input-sm w-28"
@@ -1112,7 +1112,7 @@
 			</label>
 			<label class="flex flex-col gap-1">
 				<span
-					class="text-xs font-medium text-base-content/60"
+					class="text-xs font-medium text-muted"
 					class:opacity-40={slotTimeEnforcement === 'HARD'}
 				>
 					Fenster-Strafe (nur im SOFT-Modus)
@@ -1131,7 +1131,7 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Sommer: milder Früh-Sog</span>
+				<span class="text-xs font-medium text-muted">Sommer: milder Früh-Sog</span>
 				<input
 					type="number"
 					step="any"
@@ -1149,10 +1149,10 @@
 			>
 				{slotTimeBusy ? 'speichert …' : 'speichern'}
 			</button>
-			{#if slotTimeInfo}<span class="text-xs text-success">{slotTimeInfo}</span>{/if}
-			{#if slotTimeError}<span class="text-xs text-error">{slotTimeError}</span>{/if}
+			{#if slotTimeInfo}<span class="text-xs text-success-ink">{slotTimeInfo}</span>{/if}
+			{#if slotTimeError}<span class="text-xs text-error-ink">{slotTimeError}</span>{/if}
 		</div>
-		<span class="max-w-3xl text-xs text-base-content/50">
+		<span class="max-w-3xl text-xs text-faint">
 			Begrenzt, wann Prüfungen beginnen dürfen. <strong>Automatik</strong> richtet sich nach dem
 			Semester: Im Wintersemester beginnt keine Prüfung vor „Winter: frühester Beginn“, im
 			Sommersemester keine nach „Sommer: spätester Beginn“. Bei <strong>hart</strong> bleibt eine
@@ -1167,12 +1167,12 @@
 	<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 		<summary class="collapse-title text-sm font-medium">
 			⚙️ Feineinstellung (Gewichte)
-			<span class="font-normal text-base-content/50">
+			<span class="font-normal text-faint">
 				· gilt für alle Semester · wirkt ab dem nächsten Lauf
 			</span>
 		</summary>
 		<div class="collapse-content flex flex-col gap-3">
-			<div class="max-w-3xl text-xs text-base-content/50">
+			<div class="max-w-3xl text-xs text-faint">
 				Feinjustierung der Terminplan-Optimierung. Alle Werte sind mit sinnvollen Defaults vorbelegt
 				— nur bei Bedarf ändern. <strong>„ungeplante Prüfung"</strong> ist dominant und sollte hoch bleiben.
 				Die T-Bau-Gewichtung der Phase A steht auf „EXaHM/SEB in T-Bau planen".
@@ -1188,7 +1188,7 @@
 	<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 		<summary class="collapse-title text-sm font-medium">
 			Angewandte Regeln
-			<span class="font-normal text-base-content/50">
+			<span class="font-normal text-faint">
 				· {(data.constraints ?? []).length} · nur zur Ansicht
 			</span>
 		</summary>
@@ -1214,7 +1214,7 @@
 									</span>
 								</td>
 								<td class="font-medium">{c.title}</td>
-								<td class="text-sm text-base-content/70">{c.description}</td>
+								<td class="text-sm text-muted">{c.description}</td>
 								<td class="text-right tabular-nums">{c.kind === 'hard' ? '—' : fmt(c.weight)}</td>
 							</tr>
 						{/each}
@@ -1230,7 +1230,7 @@
 	<div class="modal modal-open" role="dialog">
 		<div class="modal-box">
 			<h3 class="flex items-center gap-2 text-lg font-semibold">
-				<span class="text-warning">⚠️</span> EXaHM/SEB nicht vollständig fixiert
+				<span class="text-warning-ink">⚠️</span> EXaHM/SEB nicht vollständig fixiert
 			</h3>
 			<p class="py-3 text-sm">
 				Es sind erst <strong class="tabular-nums">{phaseWarnState.fixed}</strong> von
@@ -1238,7 +1238,7 @@
 				EXaHM/SEB-Prüfungen fixiert. Die übrigen plant der Generator neu ein; sie können dabei einen anderen
 				Termin bekommen als auf der Seite „EXaHM/SEB in T-Bau planen“. Trotzdem generieren und speichern?
 			</p>
-			<p class="pb-2 text-xs text-base-content/50">
+			<p class="pb-2 text-xs text-faint">
 				Tipp: Auf der Seite „EXaHM/SEB in T-Bau planen“ zuerst „EXaHM/SEB fixieren“.
 			</p>
 			<div class="modal-action">

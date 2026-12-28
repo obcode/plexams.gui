@@ -229,7 +229,7 @@
 						onchange={onFiles}
 					/>
 				</label>
-				<span class="text-xs text-base-content/60"> Einlesen ändert noch keine Stammdaten. </span>
+				<span class="text-xs text-muted"> Einlesen ändert noch keine Stammdaten. </span>
 			</div>
 			{#if blocked}
 				<div class="alert alert-warning py-2 text-sm">
@@ -253,13 +253,11 @@
 	{/if}
 
 	{#if lists.length === 0}
-		<div
-			class="rounded-lg border border-dashed border-base-300 p-6 text-center text-sm text-base-content/60"
-		>
+		<div class="rounded-lg border border-dashed border-base-300 p-6 text-center text-sm text-muted">
 			Für dieses Semester ist noch keine NTA-Liste eingelesen.
 		</div>
 	{:else if !data.preview.primussRegsAvailable}
-		<p class="text-xs text-base-content/60">
+		<p class="text-xs text-muted">
 			Es sind noch keine Primuss-Anmeldungen importiert. Sobald sie da sind, vergleicht diese Seite
 			die Anmeldungen der Liste mit denen aus Primuss.
 		</p>
@@ -287,7 +285,7 @@
 					Liste entfernen
 				</WriteButton>
 			</div>
-			<div class="text-xs text-base-content/60">
+			<div class="text-xs text-muted">
 				<span class="font-mono">{list.filename}</span>
 				{#if list.stand}· Stand {formatDate(list.stand, true)}{/if}
 				· eingelesen {formatDate(list.importedAt, true)}{#if list.importedBy}&nbsp;von {list.importedBy}{/if}
@@ -360,7 +358,7 @@
 				{selectedRows.length === 1 ? 'Ausgewähltes NTA' : `Ausgewählte ${selectedRows.length} NTAs`} in
 				die Stammdaten übernehmen
 			</WriteButton>
-			<span class="hidden text-xs text-base-content/60 sm:inline">
+			<span class="hidden text-xs text-muted sm:inline">
 				Neue werden angelegt, bestehende aktualisiert. Ein deaktiviertes NTA bleibt deaktiviert.
 			</span>
 			{#if applyError}
@@ -379,7 +377,7 @@
 	<div class="modal modal-open">
 		<div class="modal-box max-w-2xl">
 			<h3 class="mb-1 text-lg font-semibold">Vorschlag korrigieren: {editing.row.name}</h3>
-			<p class="mb-4 text-xs text-base-content/60">
+			<p class="mb-4 text-xs text-muted">
 				Laut Liste: „{editing.row.compensation}“, gültig {editing.row.validity}. Gespeichert wird
 				erst beim Übernehmen.
 			</p>

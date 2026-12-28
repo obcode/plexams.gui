@@ -84,13 +84,13 @@
 	{#each sections as section}
 		<div class="flex flex-col gap-2">
 			{#if section.label}
-				<div class="text-xs font-medium text-base-content/50">{section.label}</div>
+				<div class="text-xs font-medium text-faint">{section.label}</div>
 			{/if}
 			<div class="grid grid-cols-1 gap-3 {section.cols ?? 'sm:grid-cols-3 xl:grid-cols-4'}">
 				{#each section.fields as f}
 					<label class="flex flex-col gap-1">
 						<span
-							class="flex items-center gap-1 text-xs font-medium text-base-content/60"
+							class="flex items-center gap-1 text-xs font-medium text-muted"
 							title={f.hint ?? ''}
 						>
 							{f.label}
@@ -120,7 +120,7 @@
 							/>
 						{/if}
 						{#if f.hint}
-							<span class="text-[10px] leading-tight text-base-content/40">{f.hint}</span>
+							<span class="text-[10px] leading-tight text-faint">{f.hint}</span>
 						{/if}
 					</label>
 				{/each}

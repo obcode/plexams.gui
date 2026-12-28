@@ -18,7 +18,7 @@
 	<div class="flex items-center gap-2">
 		<span class="font-semibold">Eigene Eingaben sichern</span>
 	</div>
-	<p class="text-sm text-base-content/60">
+	<p class="text-sm text-muted">
 		Der Download enthält alle handgepflegten Eingaben (Constraints, Vorplanung, Raumanfragen,
 		externe Prüfungen, …) als ZIP mit je einer CSV pro Datensatz. Die CSVs tragen absolute Datums-
 		und Zeitangaben und bleiben damit auch dann gültig, wenn sich der Prüfungszeitraum verschiebt.

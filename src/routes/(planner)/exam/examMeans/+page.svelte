@@ -132,16 +132,16 @@
 			<span class="text-xs break-words opacity-80">{data.loadError}</span>
 		</div>
 	{:else if overview}
-		<p class="text-sm text-base-content/70">
+		<p class="text-sm text-muted">
 			{#if overview.examsWithMeans === 0}
 				Im ZPA sind noch bei keiner Prüfung Hilfsmittel eingetragen. Sie kommen mit dem nächsten
 				ZPA-Import (nachts automatisch); die Nacht-Mail meldet, wenn es so weit ist.
 			{:else}
 				Hilfsmittel eingetragen bei {overview.examsWithMeans} von {overview.examsTotal} ZPA-Prüfungen.
 				{#if overview.open === 0}
-					<span class="text-success">Keine offenen Abweichungen.</span>
+					<span class="text-success-ink">Keine offenen Abweichungen.</span>
 				{:else}
-					<span class="text-warning">
+					<span class="text-warning-ink">
 						{overview.open === 1
 							? 'Eine offene Abweichung'
 							: `${overview.open} offene Abweichungen`}.
@@ -182,7 +182,7 @@
 		</div>
 
 		{#if !items.length}
-			<div class="text-sm text-base-content/50">
+			<div class="text-sm text-faint">
 				{filter === 'open'
 					? 'Nichts offen: Hilfsmittel und Kennzeichnung passen zusammen.'
 					: 'Keine passenden Prüfungen.'}
@@ -204,7 +204,7 @@
 							<tr class="align-top">
 								<td class="min-w-48">
 									<div class="font-medium">{it.zpaExam.module}</div>
-									<div class="text-xs text-base-content/60">
+									<div class="text-xs text-muted">
 										{it.zpaExam.mainExamer}, Ancode {it.ancode}
 									</div>
 									{#if !it.planned}
@@ -228,22 +228,20 @@
 										<div class="mt-1 whitespace-pre-line italic">{it.zpaExam.extraExamMeans}</div>
 									{/if}
 									{#if !it.zpaExam.examMeans.length && !it.zpaExam.extraExamMeans}
-										<span class="text-base-content/50">nichts eingetragen</span>
+										<span class="text-faint">nichts eingetragen</span>
 									{/if}
 								</td>
 								<td>
 									<span class="badge badge-outline badge-sm">{KIND_LABEL[it.detected]}</span>
 									{#if it.hits.length}
-										<div class="mt-1 text-xs text-base-content/60">{it.hits.join(', ')}</div>
+										<div class="mt-1 text-xs text-muted">{it.hits.join(', ')}</div>
 									{/if}
 								</td>
 								<td>
 									<span class="badge badge-outline badge-sm">{MARKED_LABEL[it.marked]}</span>
 									{#if it.preplanKind}
 										<div
-											class="mt-1 text-xs {it.preplanDiffers
-												? 'text-warning'
-												: 'text-base-content/60'}"
+											class="mt-1 text-xs {it.preplanDiffers ? 'text-warning-ink' : 'text-muted'}"
 										>
 											Vorplanung: {it.preplanKind}{it.preplanDiffers ? ' (weicht ab)' : ''}
 										</div>
@@ -256,17 +254,19 @@
 									{/if}
 									{#if it.acceptance}
 										<div
-											class="mt-1 text-xs {it.acceptance.stale ? 'text-warning' : 'text-success'}"
+											class="mt-1 text-xs {it.acceptance.stale
+												? 'text-warning-ink'
+												: 'text-success-ink'}"
 										>
 											{it.acceptance.stale ? 'Galt nur bis zur letzten Änderung:' : 'Passt so:'}
 											{it.acceptance.note}
-											<span class="text-base-content/50">
+											<span class="text-faint">
 												({it.acceptance.by ?? 'unbekannt'}, {date(it.acceptance.at)})
 											</span>
 										</div>
 									{/if}
 									{#if it.inquirySentAt}
-										<div class="mt-1 text-xs text-base-content/60">
+										<div class="mt-1 text-xs text-muted">
 											Nachfrage verschickt am {date(it.inquirySentAt)}
 										</div>
 									{/if}
@@ -309,7 +309,7 @@
 										</div>
 									{/if}
 									{#if errors[it.ancode]}
-										<div class="mt-1 text-xs text-error">{errors[it.ancode]}</div>
+										<div class="mt-1 text-xs text-error-ink">{errors[it.ancode]}</div>
 									{/if}
 								</td>
 							</tr>
@@ -329,7 +329,7 @@
 											>
 												„Passt so“ speichern
 											</WriteButton>
-											<span class="text-xs text-base-content/60">
+											<span class="text-xs text-muted">
 												Gilt, bis sich die Hilfsmittel oder die Kennzeichnung ändern.
 											</span>
 										</div>

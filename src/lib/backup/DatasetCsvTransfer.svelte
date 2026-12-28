@@ -81,9 +81,9 @@
 	</div>
 
 	{#if children}
-		<p class="text-sm text-base-content/60">{@render children()}</p>
+		<p class="text-sm text-muted">{@render children()}</p>
 	{/if}
-	<p class="text-xs text-base-content/50">
+	<p class="text-xs text-faint">
 		{#if fullReplace}
 			Der Import <strong>ersetzt die gesamte Sammlung</strong> (leere Datei wird abgelehnt).
 		{:else}
@@ -98,7 +98,7 @@
 		</a>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Datei wählen (CSV)</span>
+			<span class="text-xs font-medium text-muted">Datei wählen (CSV)</span>
 			<input
 				bind:this={fileInput}
 				type="file"

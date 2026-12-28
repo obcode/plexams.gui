@@ -107,7 +107,7 @@
 		<div class="flex-1"></div>
 		<button class="btn btn-primary btn-sm" onclick={openAdd}>+ Special Interest</button>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Ein Special Interest ist eine benannte Liste von Prüfungen (Ancodes), zum Beispiel für eine
 		Gruppe, die nur ihre eigenen Prüfungen sehen soll. Für jede Liste erzeugt Plexams einen eigenen
 		Plan-Entwurf als PDF; alle zusammen lädst du unter „Downloads“ als „Entwurf Special Interests“
@@ -119,7 +119,7 @@
 	{/if}
 
 	{#if data.interests.length === 0}
-		<div class="text-sm text-base-content/50">Noch keine Special Interests angelegt.</div>
+		<div class="text-sm text-faint">Noch keine Special Interests angelegt.</div>
 	{:else}
 		<div class="overflow-x-auto rounded-lg border border-base-300">
 			<table class="table table-sm">
@@ -135,13 +135,13 @@
 					{#each data.interests as si (si.name)}
 						<tr class="hover">
 							<td class="font-medium">{si.name}</td>
-							<td class="font-mono text-sm text-base-content/70">{si.filename || '—'}</td>
+							<td class="font-mono text-sm text-muted">{si.filename || '—'}</td>
 							<td>
 								<div class="flex flex-wrap gap-1">
 									{#each si.ancodes ?? [] as a}
 										<span class="badge badge-ghost badge-xs tabular-nums">{a}</span>
 									{:else}
-										<span class="text-base-content/40">—</span>
+										<span class="text-faint">—</span>
 									{/each}
 								</div>
 							</td>
@@ -149,7 +149,7 @@
 								<button class="btn btn-ghost btn-xs" onclick={() => openEdit(si)}>
 									Bearbeiten
 								</button>
-								<WriteButton class="btn btn-ghost btn-xs text-error" onclick={() => del(si)}>
+								<WriteButton class="btn btn-ghost btn-xs text-error-ink" onclick={() => del(si)}>
 									Löschen
 								</WriteButton>
 							</td>
@@ -167,22 +167,22 @@
 			<h2 class="text-lg font-semibold">Special Interest {isNew ? 'anlegen' : editing.name}</h2>
 			<div class="mt-3 flex flex-col gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Name</span>
+					<span class="text-xs font-medium text-muted">Name</span>
 					<input type="text" class="input input-bordered input-sm" bind:value={editing.name} />
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Datei (optional)</span>
+					<span class="text-xs font-medium text-muted">Datei (optional)</span>
 					<input type="text" class="input input-bordered input-sm" bind:value={editing.filename} />
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Ancodes</span>
+					<span class="text-xs font-medium text-muted">Ancodes</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm"
 						bind:value={editing.ancodes}
 						placeholder="z. B. 123, 456, 789"
 					/>
-					<span class="text-xs text-base-content/40">durch Komma/Leerzeichen getrennt</span>
+					<span class="text-xs text-faint">durch Komma/Leerzeichen getrennt</span>
 				</label>
 			</div>
 			{#if editError}

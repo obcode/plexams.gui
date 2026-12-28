@@ -11,7 +11,7 @@
 	let { children } = $props();
 </script>
 
-<div class="flex max-w-3xl flex-col gap-1 text-sm text-base-content/70">
+<div class="flex max-w-3xl flex-col gap-1 text-sm text-muted">
 	<p>
 		{#if children}{@render children()}{/if}
 		Die Validierung liest nur und ändert nichts; während sie läuft, sind Änderungen kurz gesperrt.
@@ -27,7 +27,7 @@
 			• <span class="font-medium">Infos</span> nur zur Kenntnis.
 		</span>
 		„Übersprungen" heißt: Die Daten für diese Prüfung gibt es noch nicht.
-		<a class="link link-hover whitespace-nowrap text-base-content/50" href="/hilfe#validierung">
+		<a class="link link-hover whitespace-nowrap text-faint" href="/hilfe#validierung">
 			Mehr dazu in der Hilfe →
 		</a>
 	</p>

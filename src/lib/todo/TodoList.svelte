@@ -51,7 +51,7 @@
 {/if}
 
 {#if todos.length === 0}
-	<p class="text-sm text-base-content/50">{empty}</p>
+	<p class="text-sm text-faint">{empty}</p>
 {:else}
 	<ul class="flex flex-col divide-y divide-base-200">
 		{#each todos as todo (todo.id)}
@@ -71,7 +71,7 @@
 						<a
 							href="/todos/{todo.id}"
 							class="link link-hover text-sm font-medium {todo.done
-								? 'text-base-content/50 line-through'
+								? 'text-faint line-through'
 								: ''}"
 						>
 							{todo.title}
@@ -103,7 +103,7 @@
 							</a>
 						{/each}
 						{#if todo.commentCount}
-							<span class="text-xs text-base-content/50" title="Kommentare">
+							<span class="text-xs text-faint" title="Kommentare">
 								💬 {todo.commentCount}
 							</span>
 						{/if}

@@ -23,3 +23,54 @@
 		border-color: var(--color-gray-200, currentColor);
 	}
 }
+
+/*
+  Secondary text. Use these instead of text-base-content/<n>: at 60 % and below
+  the text falls under the WCAG contrast of 4.5:1 in the default theme.
+    text-muted  descriptions, labels, secondary columns
+    text-faint  the least important text that still has to be readable
+*/
+@utility text-muted {
+	color: color-mix(in oklab, var(--color-base-content) 86%, transparent);
+}
+@utility text-faint {
+	color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+
+/*
+  Status colors as text. The daisyUI colors are meant for surfaces (badges, alerts)
+  and are too light for letters; mixing in the text color works in light and dark themes.
+*/
+@utility text-success-ink {
+	color: color-mix(in oklab, var(--color-success) 40%, var(--color-base-content));
+}
+@utility text-warning-ink {
+	color: color-mix(in oklab, var(--color-warning) 35%, var(--color-base-content));
+}
+@utility text-error-ink {
+	color: color-mix(in oklab, var(--color-error) 55%, var(--color-base-content));
+}
+@utility text-info-ink {
+	color: color-mix(in oklab, var(--color-info) 45%, var(--color-base-content));
+}
+
+/* The page sits one step behind the cards (bg-base-100), so that they stand out. */
+:root {
+	background-color: var(--color-base-200);
+}
+
+/* Default theme: nord with white cards, darker text and a primary that carries white text. */
+[data-theme='nord'] {
+	--color-base-100: oklch(99.5% 0.002 260);
+	--color-base-200: oklch(96% 0.007 260);
+	--color-base-300: oklch(89% 0.014 262);
+	--color-base-content: oklch(29% 0.025 264);
+	--color-primary: oklch(49% 0.09 254);
+	--color-primary-content: oklch(99% 0.003 254);
+}
+
+/* daisyUI's 10 px is too small for the group names and codes shown in these badges. */
+.badge-xs {
+	font-size: 0.75rem;
+	height: 1.15rem;
+}

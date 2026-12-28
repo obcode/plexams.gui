@@ -80,6 +80,6 @@ liefert preplanSubmissions(semester: "…"). Ändere nichts, ohne mich zu fragen
 <pre class="mt-2 overflow-x-auto rounded-lg bg-base-200 p-3 text-sm whitespace-pre-wrap"><code
 		>{claudeHint}</code
 	></pre>
-<p class="mt-2 text-sm text-base-content/70">
+<p class="mt-2 text-sm text-muted">
 	Legen Sie Tokens nie in Dateien ab, die in ein Repository wandern.
 </p>

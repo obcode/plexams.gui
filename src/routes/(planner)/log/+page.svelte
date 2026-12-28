@@ -152,9 +152,9 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Änderungsprotokoll</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{logs.length}</span>
-		<span class="text-sm text-base-content/50">neueste zuerst</span>
+		<span class="text-sm text-faint">neueste zuerst</span>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Wer wann was in Plexams geändert hat: jede Änderung, jedes Hochladen und jeder Lauf (Import,
 		Generieren, E-Mail-Versand). Hier liest du nach, wenn ein Stand überrascht; ändern lässt sich
 		hier nichts.
@@ -178,7 +178,7 @@
 	<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-3">
 		<div class="flex flex-wrap items-end gap-3">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Vorgang (technischer Name)</span>
+				<span class="text-xs font-medium text-muted">Vorgang (technischer Name)</span>
 				<select class="select select-bordered select-sm w-56" bind:value={name} onchange={apply}>
 					<option value="">alle</option>
 					{#each names as n}
@@ -187,7 +187,7 @@
 				</select>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Bearbeiter</span>
+				<span class="text-xs font-medium text-muted">Bearbeiter</span>
 				<input
 					type="text"
 					class="input input-bordered input-sm w-56"
@@ -203,7 +203,7 @@
 				</datalist>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Ancode</span>
+				<span class="text-xs font-medium text-muted">Ancode</span>
 				<input
 					type="number"
 					class="input input-bordered input-sm w-28"
@@ -213,15 +213,15 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">von</span>
+				<span class="text-xs font-medium text-muted">von</span>
 				<input type="datetime-local" class="input input-bordered input-sm" bind:value={since} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">bis</span>
+				<span class="text-xs font-medium text-muted">bis</span>
 				<input type="datetime-local" class="input input-bordered input-sm" bind:value={until} />
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">max.</span>
+				<span class="text-xs font-medium text-muted">max.</span>
 				<input
 					type="number"
 					class="input input-bordered input-sm w-24"
@@ -233,9 +233,7 @@
 
 		<!-- Parameter-Paare (UND) -->
 		<div class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">
-				Parameter (key = Wert, UND-verknüpft)
-			</span>
+			<span class="text-xs font-medium text-muted"> Parameter (key = Wert, UND-verknüpft) </span>
 			{#each params as p, i}
 				<div class="flex flex-wrap items-center gap-2">
 					<input
@@ -245,7 +243,7 @@
 						onkeydown={onEnter}
 						placeholder="key, z. B. program"
 					/>
-					<span class="text-base-content/40">=</span>
+					<span class="text-faint">=</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm w-40"
@@ -317,7 +315,7 @@
 									{l.user}
 								</button>
 							{:else}
-								<span class="text-base-content/30">—</span>
+								<span class="text-faint">—</span>
 							{/if}
 						</td>
 						<td>
@@ -328,12 +326,12 @@
 										title="nach {a.key} = {a.value} filtern"
 										onclick={() => filterByArg(a.key, a.value)}
 									>
-										<span class="text-base-content/50">{a.key}:</span>&nbsp;{a.value}
+										<span class="text-faint">{a.key}:</span>&nbsp;{a.value}
 									</button>
 								{/each}
 							</div>
 							{#if l.error}
-								<div class="mt-1 text-xs text-error">{l.error}</div>
+								<div class="mt-1 text-xs text-error-ink">{l.error}</div>
 							{/if}
 						</td>
 						<td>
@@ -349,13 +347,13 @@
 								{/each}
 							</div>
 						</td>
-						<td class="text-right tabular-nums text-base-content/70">
+						<td class="text-right tabular-nums text-muted">
 							{l.type === 'subscription' && !l.durationMs ? '—' : `${l.durationMs} ms`}
 						</td>
 					</tr>
 				{:else}
 					<tr>
-						<td colspan="7" class="py-8 text-center text-sm text-base-content/50">
+						<td colspan="7" class="py-8 text-center text-sm text-faint">
 							Keine Log-Einträge für diesen Filter.
 						</td>
 					</tr>

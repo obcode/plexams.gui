@@ -142,7 +142,7 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Dozierende &amp; Aufsichten</h1>
 		{#if loading}
-			<span class="loading loading-spinner loading-sm text-base-content/50"></span>
+			<span class="loading loading-spinner loading-sm text-faint"></span>
 		{:else}
 			<span class="badge badge-primary badge-lg tabular-nums" title="Dozierende gesamt">
 				{teachers.length}
@@ -156,11 +156,11 @@
 				</span>
 			{/if}
 			{#if currentSemester}
-				<span class="text-sm text-base-content/50">aktuelles Semester: {currentSemester}</span>
+				<span class="text-sm text-faint">aktuelles Semester: {currentSemester}</span>
 			{/if}
 		{/if}
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Alle Lehrenden, wie sie das <Term id="zpa" /> liefert, und wer davon für Aufsichten in Frage kommt.
 		Die Daten kommen aus dem ZPA und lassen sich hier nicht ändern; aktualisiert werden sie unter
 		<a class="link" href="/zpa/publish">ZPA-Import &amp; Veröffentlichung</a> mit „Dozierende
@@ -196,16 +196,16 @@
 		{/if}
 		<div class="flex-1"></div>
 		{#if !loading}
-			<span class="tabular-nums text-sm text-base-content/50">{rows.length} angezeigt</span>
+			<span class="tabular-nums text-sm text-faint">{rows.length} angezeigt</span>
 		{/if}
 	</div>
 
 	{#if loading}
-		<div class="flex items-center gap-2 text-sm text-base-content/50">
+		<div class="flex items-center gap-2 text-sm text-faint">
 			<span class="loading loading-spinner loading-sm"></span> lädt …
 		</div>
 	{:else if rows.length === 0}
-		<div class="text-sm text-base-content/50">Keine Treffer.</div>
+		<div class="text-sm text-faint">Keine Treffer.</div>
 	{:else}
 		<div class="overflow-x-auto rounded-lg border border-base-300">
 			<table class="table table-sm">
@@ -228,7 +228,7 @@
 										class="flex w-full items-center gap-2 px-4 py-2 text-left text-sm font-semibold hover:bg-base-200"
 										onclick={() => toggleSection(sec.key)}
 									>
-										<span class="text-base-content/50">
+										<span class="text-faint">
 											{isOpen(sec, openSections, term) ? '▾' : '▸'}
 										</span>
 										letztes Semester: {sec.label}
@@ -255,21 +255,21 @@
 												</span>
 											{/if}
 										</div>
-										<div class="text-xs text-base-content/50">{t.fullname}</div>
+										<div class="text-xs text-faint">{t.fullname}</div>
 									</td>
-									<td class="text-sm text-base-content/70">{t.fk || '—'}</td>
+									<td class="text-sm text-muted">{t.fk || '—'}</td>
 									<td>
 										<div class="flex flex-wrap gap-1">
 											{#each roles(t) as role}
 												<span class="badge badge-ghost badge-sm">{role}</span>
 											{:else}
-												<span class="text-base-content/40">—</span>
+												<span class="text-faint">—</span>
 											{/each}
 										</div>
 									</td>
 									<td>
 										{#if !s.isInvig}
-											<span class="text-base-content/40">—</span>
+											<span class="text-faint">—</span>
 										{:else if s.submitted}
 											<span class="badge badge-success badge-sm">Aufsicht ✓</span>
 										{:else}
@@ -282,10 +282,10 @@
 										{#if t.email}
 											<a class="link link-hover text-sm" href="mailto:{t.email}">{t.email}</a>
 										{:else}
-											<span class="text-base-content/40">—</span>
+											<span class="text-faint">—</span>
 										{/if}
 									</td>
-									<td class="text-right font-mono text-xs text-base-content/50">{t.id}</td>
+									<td class="text-right font-mono text-xs text-faint">{t.id}</td>
 								</tr>
 							{/each}
 						{/if}

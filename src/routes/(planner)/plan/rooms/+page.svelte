@@ -259,7 +259,7 @@
 			</div>
 		</div>
 
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			Die Raumzuteilung zum Ansehen und Nachbessern von Hand. „nach Prüfungen“ zeigt je Prüfung ihre
 			Räume; dort planst du mit „➕ Raum vorplanen“ einen Raum fest ein (📌), den „Räume generieren“
 			dann einhält. „nach Räumen“ zeigt die Belegung je Raum; dort sperrst du einen Raum für
@@ -291,7 +291,7 @@
 				<a class="btn btn-primary btn-sm gap-2" href="/plan/rooms/generate">
 					✨ Räume generieren
 				</a>
-				<span class="text-xs text-base-content/50">
+				<span class="text-xs text-faint">
 					Die automatische Raumzuteilung mit Probelauf und Bericht hat eine eigene Seite.
 				</span>
 			</div>
@@ -299,7 +299,7 @@
 				actions={[{ field: 'importAnnyBookings', label: 'Anny-Buchungen importieren' }]}
 				ondone={onGenerated}
 			/>
-			<p class="text-xs text-base-content/50">
+			<p class="text-xs text-faint">
 				EXaHM-Räume gibt es nur über Anny: Ohne geladene Anny-Buchungen bekommt keine EXaHM-Prüfung
 				einen Raum.
 			</p>
@@ -311,7 +311,7 @@
 				>
 					{resetBusy ? 'Setzt zurück…' : 'Raumzuteilung zurücksetzen'}
 				</WriteButton>
-				<span class="text-xs text-base-content/50">
+				<span class="text-xs text-faint">
 					Löscht die Raumzuteilung; nur vorgeplante Räume (📌) bleiben. Lässt sich nicht rückgängig
 					machen.
 				</span>
@@ -394,7 +394,7 @@
 		{#key reloadKey}
 			<!-- ============== nach Prüfungen ============== -->
 			{#if view === 'exams'}
-				<div class="flex flex-col gap-1 text-xs text-base-content/70">
+				<div class="flex flex-col gap-1 text-xs text-muted">
 					<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 						<span class="font-medium">Legende:</span>
 						{#each ROOM_CATEGORIES as c}
@@ -418,9 +418,9 @@
 								class="flex w-full items-center gap-2 px-4 py-2 text-left font-medium hover:bg-base-200"
 								onclick={() => (showDays[day.number] = !showDays[day.number])}
 							>
-								<span class="text-base-content/50">{showDays[day.number] ? '▾' : '▸'}</span>
+								<span class="text-faint">{showDays[day.number] ? '▾' : '▸'}</span>
 								{mkDateShort(day.date)}
-								<span class="text-sm font-normal text-base-content/50">{mkDate(day.date)}</span>
+								<span class="text-sm font-normal text-faint">{mkDate(day.date)}</span>
 							</button>
 							{#if showDays[day.number]}
 								<!-- Klick auf freie Fläche (nicht auf Karten/Slots) klappt den Tag zu -->
@@ -439,7 +439,7 @@
 													class="rounded-lg border border-base-300 bg-base-200 px-3 py-2 text-sm"
 												>
 													<div class="font-semibold">{time.start.slice(0, 5)}</div>
-													<div class="text-xs text-base-content/60">{time.start}</div>
+													<div class="text-xs text-muted">{time.start}</div>
 												</div>
 												{#if showRooms === 'all'}
 													<RoomNamesInSlot
@@ -469,7 +469,7 @@
 
 									<!-- Fuß-Leiste zum Zuklappen, ohne nach oben scrollen zu müssen -->
 									<button
-										class="-mx-3 -mb-3 mt-1 flex items-center justify-center gap-2 rounded-b-lg border-t border-base-300 px-4 py-2 text-sm font-medium text-base-content/50 hover:bg-base-200"
+										class="-mx-3 -mb-3 mt-1 flex items-center justify-center gap-2 rounded-b-lg border-t border-base-300 px-4 py-2 text-sm font-medium text-faint hover:bg-base-200"
 										onclick={() => (showDays[day.number] = false)}
 									>
 										▴ {mkDateShort(day.date)} zuklappen
@@ -482,7 +482,7 @@
 
 				<!-- ============== nach Räumen ============== -->
 			{:else}
-				<p class="text-xs text-base-content/50">
+				<p class="text-xs text-faint">
 					Übersicht, in welchen Slots ein Raum eingeplant ist (Uhrzeit = Startzeit). Klick auf eine
 					Zelle sperrt/entsperrt den Raum für diesen Slot (durchgestrichen = gesperrt); danach neu
 					zuordnen.
@@ -494,7 +494,7 @@
 								<th class="sticky left-0 bg-base-200">Raum</th>
 								{#each data.semesterConfig.days as day}
 									<th class="text-center whitespace-nowrap">
-										{mkDateShort(day.date)}<br /><span class="font-normal text-base-content/50">
+										{mkDateShort(day.date)}<br /><span class="font-normal text-faint">
 											{mkDate(day.date)}
 										</span>
 									</th>
@@ -520,10 +520,10 @@
 													{@const isBlocked = blockedReason !== undefined}
 													<WriteButton
 														class="flex h-5 w-5 items-center justify-center rounded text-[10px] {isBlocked
-															? 'bg-error/20 text-error line-through'
+															? 'bg-error/20 text-error-ink line-through'
 															: planned
 																? 'bg-primary font-semibold text-primary-content'
-																: 'bg-base-200 text-base-content/30 hover:bg-base-300'}"
+																: 'bg-base-200 text-faint hover:bg-base-300'}"
 														title={isBlocked
 															? `gesperrt${blockedReason ? ': ' + blockedReason : ''} — klicken zum Entsperren`
 															: `${mkDateShort(day.date)} · ${slot.start.slice(0, 5)}${planned ? ' · geplant' : ''} — klicken zum Sperren`}
@@ -534,8 +534,8 @@
 												{/each}
 												<WriteButton
 													class="ml-0.5 text-[9px] {dayAllBlocked
-														? 'text-error'
-														: 'text-base-content/30 hover:text-error'}"
+														? 'text-error-ink'
+														: 'text-faint hover:text-error-ink'}"
 													title={dayAllBlocked
 														? 'ganzen Tag freigeben'
 														: 'ganzen Tag für diesen Raum sperren'}

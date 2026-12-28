@@ -69,7 +69,7 @@
 			/>
 		</div>
 
-		<p class="max-w-3xl text-sm text-base-content/60">
+		<p class="max-w-3xl text-sm text-muted">
 			Jede E-Mail wird aus einer Markdown-Vorlage erzeugt. Hier lassen sich die Texte anpassen;
 			Platzhalter in doppelten geschweiften Klammern <span class="font-mono">{'{{ … }}'}</span>
 			werden beim Versand durch echte Werte ersetzt. Die Vorschau im Editor nutzt Beispieldaten. Die Vorlagen
@@ -78,14 +78,14 @@
 		</p>
 
 		{#if grouped.length === 0}
-			<div class="text-sm text-base-content/50">Keine Vorlage passt zur Suche.</div>
+			<div class="text-sm text-faint">Keine Vorlage passt zur Suche.</div>
 		{:else}
 			{#each grouped as { group, templates: items } (group.id)}
 				<section class="flex flex-col gap-3">
 					<div class="flex flex-col gap-1">
 						<h2 class="text-lg font-semibold text-base-content/80">{group.title}</h2>
 						{#if group.note}
-							<p class="text-sm text-base-content/60">{group.note}</p>
+							<p class="text-sm text-muted">{group.note}</p>
 						{/if}
 					</div>
 					<div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -104,9 +104,9 @@
 									{/if}
 								</div>
 								{#if t.usedBy}
-									<span class="text-xs text-base-content/70">📤 {t.usedBy}</span>
+									<span class="text-xs text-muted">📤 {t.usedBy}</span>
 								{/if}
-								<span class="font-mono text-xs text-base-content/50">{t.name}</span>
+								<span class="font-mono text-xs text-faint">{t.name}</span>
 							</button>
 						{/each}
 					</div>

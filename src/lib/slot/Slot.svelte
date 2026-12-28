@@ -104,9 +104,9 @@
 	// R-/T-building load (from the backend's buildingLoadPerSlot): students vs. seats.
 	function loadColor(students: number, seats: number) {
 		const level = loadLevel(students, seats);
-		if (level === 2) return 'text-error font-semibold';
-		if (level === 1) return 'text-warning';
-		return level === null ? 'text-base-content/60' : 'text-base-content/70';
+		if (level === 2) return 'text-error-ink font-semibold';
+		if (level === 1) return 'text-warning-ink';
+		return level === null ? 'text-muted' : 'text-muted';
 	}
 
 	const SOURCE_TEXT: Record<string, string> = {
@@ -216,7 +216,7 @@
 					</span>
 				{/if}
 				{#if buildingLoad.source === 'INFERRED' && buildingLoad.rbauStudents + buildingLoad.tbauStudents > 0}
-					<span class="text-base-content/50" title={SOURCE_TEXT.INFERRED}>≈</span>
+					<span class="text-faint" title={SOURCE_TEXT.INFERRED}>≈</span>
 				{/if}
 			</div>
 		{/if}
@@ -229,7 +229,7 @@
 		{/if}
 
 		{#if loadError}
-			<div class="m-1 text-xs text-error" title={loadError}>
+			<div class="m-1 text-xs text-error-ink" title={loadError}>
 				Prüfungen nicht ladbar: {loadError}
 			</div>
 		{/if}

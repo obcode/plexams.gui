@@ -72,9 +72,9 @@
 <div class="mx-2 mt-4 flex flex-col gap-4">
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Anny-Anforderungen (KDP)</h1>
-		<span class="text-sm text-base-content/60">EXaHM/SEB-Bedarf und Anny-Buchungen</span>
+		<span class="text-sm text-muted">EXaHM/SEB-Bedarf und Anny-Buchungen</span>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Je Termin: welche EXaHM- und SEB-Prüfungen dort liegen und welche T-Bau-Räume dafür in
 		<Term id="anny" /> gebucht und genutzt sind. Grün heißt gebucht und genutzt, rot genutzt, aber nicht
 		gebucht, gelb gebucht, aber nicht genutzt (kann storniert werden). So siehst du, was in Anny noch
@@ -86,7 +86,7 @@
 			<input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={hideEmpty} />
 			<span class="label-text">nur Termine mit Bedarf</span>
 		</label>
-		<span class="text-xs text-base-content/50">Wdh. = Wiederholungsprüfung</span>
+		<span class="text-xs text-faint">Wdh. = Wiederholungsprüfung</span>
 	</div>
 
 	{#each filteredSlots as slot}
@@ -107,7 +107,7 @@
 					{:else}
 						ohne Termin
 					{/if}
-					<span class="text-sm text-base-content/50">
+					<span class="text-sm text-faint">
 						({slot.date ? mkDateShort(slot.date) : '—'} · {slot.start
 							? slot.start.slice(0, 5)
 							: '—'})
@@ -122,7 +122,7 @@
 									? 'border-error/40 bg-error/10'
 									: rs.booked && !rs.used
 										? 'border-warning/40 bg-warning/10'
-										: 'border-base-300 text-base-content/40'}"
+										: 'border-base-300 text-faint'}"
 							title={rs.used || rs.booked
 								? `gebucht: ${rs.booked ? 'ja' : 'nein'} · genutzt: ${rs.used ? 'ja' : 'nein'}`
 								: 'frei'}
@@ -137,7 +137,7 @@
 					<div class="overflow-x-auto rounded-lg border border-base-300 bg-base-100 p-3">
 						<div class="mb-2 font-medium">Anny-Buchungen</div>
 						{#if !slot.annyBookings || slot.annyBookings.length === 0}
-							<div class="text-sm text-base-content/50">Keine Buchungen</div>
+							<div class="text-sm text-faint">Keine Buchungen</div>
 						{:else}
 							<table class="table table-sm">
 								<thead><tr><th>Raum</th><th>Zeit</th><th>Beschreibung</th></tr></thead>
@@ -167,7 +167,7 @@
 					<div class="overflow-x-auto rounded-lg border border-base-300 bg-base-100 p-3">
 						<div class="mb-2 font-medium">Verfügbare T-Räume</div>
 						{#if slot.tRooms.length === 0}
-							<div class="text-sm text-base-content/50">Keine T-Räume</div>
+							<div class="text-sm text-faint">Keine T-Räume</div>
 						{:else}
 							<table class="table table-sm">
 								<thead><tr><th>Raum</th><th class="text-right">Sitze</th></tr></thead>
@@ -185,7 +185,7 @@
 					>
 						<div class="mb-2 font-medium">Prüfungen mit EXaHM / SEB-Bedarf</div>
 						{#if slot.exams.length === 0}
-							<div class="text-sm text-base-content/50">Keine Prüfungen mit Bedarf</div>
+							<div class="text-sm text-faint">Keine Prüfungen mit Bedarf</div>
 						{:else}
 							<table class="table table-sm">
 								<thead>
@@ -211,7 +211,7 @@
 											</td>
 											<td>
 												{#if e.plannedRooms.length === 0}
-													<span class="text-sm text-base-content/40">—</span>
+													<span class="text-sm text-faint">—</span>
 												{:else}
 													{#each e.plannedRooms as pr}
 														<div class="whitespace-nowrap">

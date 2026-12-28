@@ -220,7 +220,7 @@
 		<h1 class="text-2xl font-semibold">Aufsichts-Vorgaben</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.constraints.length}</span>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/60">
+	<p class="max-w-3xl text-sm text-muted">
 		Was du je Aufsichtsperson für dieses Semester <strong>zusätzlich</strong> zu ihren Angaben im ZPA
 		festlegst (die stehen unter „Aufsichten mit Anforderungen“): ganz keine Aufsichten (z. B. Mutterschutz),
 		weitere Sperrtage oder Zeitfenster, in denen sie nur verfügbar ist (an einem Tag, in einer Woche oder
@@ -232,7 +232,7 @@
 	<div class="text-sm font-medium">Vorgaben für dieses Semester</div>
 	<div class="flex flex-wrap items-end gap-4 rounded-lg border border-base-300 bg-base-100 p-3">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Aufsicht</span>
+			<span class="text-xs font-medium text-muted">Aufsicht</span>
 			<select class="select select-bordered select-sm w-72" bind:value={addTeacherID}>
 				<option value={0}>Aufsicht wählen…</option>
 				{#each addableTeachers as t}
@@ -256,7 +256,7 @@
 
 	<!-- Liste -->
 	{#if rows.length === 0}
-		<div class="text-sm text-base-content/50">
+		<div class="text-sm text-faint">
 			{showAll ? 'Keine Aufsichten vorhanden.' : 'Noch keine Aufsichts-Vorgaben angelegt.'}
 		</div>
 	{:else}
@@ -277,18 +277,18 @@
 						<tr class="hover {c._empty && !perm ? 'opacity-60' : ''}">
 							<td>
 								<div class="font-medium">{c.shortname}</div>
-								{#if c.fullname}<div class="text-xs text-base-content/50">{c.fullname}</div>{/if}
+								{#if c.fullname}<div class="text-xs text-faint">{c.fullname}</div>{/if}
 							</td>
 							<td>
 								{#if perm}
 									<span class="badge badge-neutral badge-sm">keine Aufsichten (permanent)</span>
-									<div class="text-xs text-base-content/50">{perm.reason}</div>
+									<div class="text-xs text-faint">{perm.reason}</div>
 								{:else if c.isNotInvigilator}
 									<span class="badge badge-error badge-sm">keine Aufsichten (Semester)</span>
 								{:else if c._empty}
-									<span class="text-base-content/40">ohne Vorgaben</span>
+									<span class="text-faint">ohne Vorgaben</span>
 								{:else}
-									<span class="text-base-content/50">—</span>
+									<span class="text-faint">—</span>
 								{/if}
 							</td>
 							<td>
@@ -299,7 +299,7 @@
 										{/each}
 									</div>
 								{:else}
-									<span class="text-base-content/40">—</span>
+									<span class="text-faint">—</span>
 								{/if}
 							</td>
 							<td>
@@ -313,20 +313,18 @@
 										{/each}
 									</div>
 								{:else}
-									<span class="text-base-content/40">—</span>
+									<span class="text-faint">—</span>
 								{/if}
 							</td>
 							<td class="text-right whitespace-nowrap">
 								{#if perm}
-									<span class="text-xs text-base-content/40">
-										permanent — kein Semester-Eintrag nötig
-									</span>
+									<span class="text-xs text-faint"> permanent — kein Semester-Eintrag nötig </span>
 								{:else}
 									<button class="btn btn-ghost btn-xs" onclick={() => openEdit(c)}>
 										{c._empty ? 'Anlegen' : 'Bearbeiten'}
 									</button>
 									{#if !c._empty}
-										<WriteButton class="btn btn-ghost btn-xs text-error" onclick={() => del(c)}>
+										<WriteButton class="btn btn-ghost btn-xs text-error-ink" onclick={() => del(c)}>
 											Löschen
 										</WriteButton>
 									{/if}
@@ -340,7 +338,7 @@
 	{/if}
 
 	<!-- Permanente Nicht-Aufsichten: nur Hinweis; Verwaltung unter Stammdaten → Aufsichten -->
-	<p class="text-xs text-base-content/50">
+	<p class="text-xs text-faint">
 		<strong>Permanente</strong> Nicht-Aufsichten ({data.permanent.length}) werden unter
 		<a class="link" href="/invigilators">Semester → „Dauerhaft keine Aufsicht“</a>
 		verwaltet (semesterübergreifend) und erscheinen oben mit dem Badge „permanent".
@@ -368,7 +366,7 @@
 					<button class="btn btn-ghost btn-xs" onclick={addExcluded}>+ Sperrtag</button>
 				</div>
 				{#if editExcluded.length === 0}
-					<div class="text-xs text-base-content/50">keine</div>
+					<div class="text-xs text-faint">keine</div>
 				{:else}
 					{#each editExcluded as _, i}
 						<div class="flex items-center gap-2">
@@ -377,7 +375,7 @@
 									<option value={datePart(d.date)}>{fmtDate(d.date)}</option>
 								{/each}
 							</select>
-							<button class="btn btn-ghost btn-xs text-error" onclick={() => removeExcluded(i)}>
+							<button class="btn btn-ghost btn-xs text-error-ink" onclick={() => removeExcluded(i)}>
 								✕
 							</button>
 						</div>
@@ -391,7 +389,7 @@
 					<span class="font-medium">Zeitfenster (nur dann verfügbar)</span>
 					<button class="btn btn-ghost btn-xs" onclick={addWindow}>+ Zeitfenster</button>
 				</div>
-				<p class="text-xs text-base-content/50">
+				<p class="text-xs text-faint">
 					Achtung, kein Sperrfenster: An den gewählten Tagen bekommt die Person <strong>nur</strong> Aufsichten,
 					die ganz in das Fenster passen (Beginn frühestens „von“, Ende spätestens „bis“). Mindestens
 					„von“ oder „bis“ angeben. Ein Fenster für eine Woche oder den gesamten Prüfungszeitraum gilt
@@ -399,7 +397,7 @@
 					und das der Woche vor dem des gesamten Zeitraums.
 				</p>
 				{#if editWindows.length === 0}
-					<div class="text-xs text-base-content/50">keine</div>
+					<div class="text-xs text-faint">keine</div>
 				{:else}
 					{#each editWindows as w, i}
 						<div class="flex flex-wrap items-center gap-2">
@@ -412,14 +410,14 @@
 								{/each}
 							</select>
 							<label class="flex items-center gap-1">
-								<span class="text-xs text-base-content/60">von</span>
+								<span class="text-xs text-muted">von</span>
 								<input type="time" class="input input-bordered input-sm" bind:value={w.from} />
 							</label>
 							<label class="flex items-center gap-1">
-								<span class="text-xs text-base-content/60">bis</span>
+								<span class="text-xs text-muted">bis</span>
 								<input type="time" class="input input-bordered input-sm" bind:value={w.until} />
 							</label>
-							<button class="btn btn-ghost btn-xs text-error" onclick={() => removeWindow(i)}>
+							<button class="btn btn-ghost btn-xs text-error-ink" onclick={() => removeWindow(i)}>
 								✕
 							</button>
 						</div>

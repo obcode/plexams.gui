@@ -109,14 +109,14 @@
 			<div class="flex flex-wrap items-baseline gap-x-2">
 				<span
 					class="font-mono text-lg font-semibold tabular-nums"
-					class:text-warning={exam.zpaExam.ancode >= 1000}
+					class:text-warning-ink={exam.zpaExam.ancode >= 1000}
 					title={exam.zpaExam.ancode >= 1000 ? 'Ancode ≥ 1000' : ''}
 				>
 					{exam.zpaExam.ancode}
 				</span>
 				<span class="font-medium">{exam.zpaExam.module}</span>
 			</div>
-			<div class="text-sm text-base-content/70">{exam.zpaExam.mainExamer}</div>
+			<div class="text-sm text-muted">{exam.zpaExam.mainExamer}</div>
 			{#if (exam.zpaExam.groups ?? []).length}
 				<div class="mt-1 flex flex-wrap gap-1">
 					{#each exam.zpaExam.groups as group}
@@ -134,11 +134,11 @@
 				{#each exam.primussExams ?? [] as p}
 					<div class="flex flex-wrap items-center gap-x-2 text-sm">
 						<span class="badge badge-neutral badge-sm">{p.program}</span>
-						<span class="font-mono tabular-nums text-base-content/50">{p.ancode}</span>
+						<span class="font-mono tabular-nums text-faint">{p.ancode}</span>
 						{#if editing}
 							{#if addedProgs.has(p.program)}
 								<WriteButton
-									class="btn btn-ghost btn-xs text-error"
+									class="btn btn-ghost btn-xs text-error-ink"
 									disabled={busy}
 									title="Zuordnung {p.program}/{p.ancode} entfernen"
 									onclick={() => remove(p.program)}
@@ -147,7 +147,7 @@
 								</WriteButton>
 							{:else}
 								<WriteButton
-									class="btn btn-ghost btn-xs text-error"
+									class="btn btn-ghost btn-xs text-error-ink"
 									disabled={busy}
 									title="Zuordnung {p.program}/{p.ancode} trennen. Sie kommt aus dem ZPA und wird deshalb nicht gelöscht, sondern hier abgeschaltet — auch nach dem nächsten ZPA-Import. Mit „↺ wiederherstellen“ rückgängig zu machen."
 									onclick={() => disconnect(p.program)}
@@ -163,13 +163,13 @@
 							{/if}
 						{/if}
 						<span>{p.module}</span>
-						<span class="text-base-content/50">· {p.mainExamer}</span>
+						<span class="text-faint">· {p.mainExamer}</span>
 					</div>
 				{:else}
-					<div class="text-sm font-medium text-error">— keine Primuss-Prüfung zugeordnet</div>
+					<div class="text-sm font-medium text-error-ink">— keine Primuss-Prüfung zugeordnet</div>
 				{/each}
 				{#each disconnectedProgs as program}
-					<div class="flex flex-wrap items-center gap-x-2 text-sm text-base-content/50">
+					<div class="flex flex-wrap items-center gap-x-2 text-sm text-faint">
 						<span class="badge badge-ghost badge-sm">{program}</span>
 						<span
 							title="Die Zuordnung aus dem ZPA ist für {program} abgeschaltet; Anmeldungen aus {program} zählen nicht für diese Prüfung."
@@ -204,7 +204,7 @@
 		</div>
 
 		{#if (exam.otherPrimussExams ?? []).length}
-			<div class="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-base-content/50">
+			<div class="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-faint">
 				<span>gleiche Nummer auch in:</span>
 				{#each exam.otherPrimussExams as o}
 					<span class="badge badge-outline badge-xs">{o.program}/{o.ancode}</span>
@@ -275,13 +275,13 @@
 					Mit Import-Zeile verbinden
 				</WriteButton>
 				{#if adoptChoice?.ancode != null && adoptChoice.ancode !== exam.zpaExam.ancode}
-					<span class="text-xs text-base-content/60">
+					<span class="text-xs text-muted">
 						{adoptChoice.ancode} wird dabei gelöscht; {exam.zpaExam.ancode} behält Ancode und Termin und
 						übernimmt Modul und Prüfende aus dem Import.
 					</span>
 				{/if}
 			{:else}
-				<span class="text-base-content/60">
+				<span class="text-muted">
 					Im Import der gemeinsamen Studiengänge gibt es keine passende Zeile. Erst die Datei des
 					Studiengangs importieren.
 				</span>
@@ -320,14 +320,10 @@
 	<!-- Hinweise (Schreibweise etc.) dezent & ausklappbar -->
 	{#if infos.length}
 		<details class="md:col-span-2">
-			<summary
-				class="cursor-pointer list-none text-xs text-base-content/50 hover:text-base-content/70"
-			>
+			<summary class="cursor-pointer list-none text-xs text-faint hover:text-muted">
 				ℹ {infos.length} Hinweis{infos.length === 1 ? '' : 'e'} (Schreibweise, nicht gefunden …)
 			</summary>
-			<ul
-				class="mt-1 ml-1 flex list-inside list-disc flex-col gap-0.5 text-xs text-base-content/50"
-			>
+			<ul class="mt-1 ml-1 flex list-inside list-disc flex-col gap-0.5 text-xs text-faint">
 				{#each infos as w}
 					<li class="flex flex-wrap items-center gap-2">
 						<span>{w.message}</span>

@@ -272,17 +272,14 @@
 		{/if}
 	</div>
 
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Hier verteilt Plexams alle Studierenden der terminierten Prüfungen auf Räume und hält dabei
 		Nachteilsausgleiche, Raumanforderungen und vorgeplante Räume (📌) ein. Vorher müssen der
 		Terminplan stehen, die Raum-Anfragen beim Gebäudemanagement gestellt und die Anny-Buchungen
 		geladen sein: Welche Räume wann verfügbar sind, ergibt sich aus Raumliste, Anfragen, Buchungen
 		und Sperren; EXaHM-Räume gibt es nur über Anny. Danach „Räume validieren“ und unter
 		„Raumplanung“ von Hand nachbessern.
-		<a
-			class="link link-hover whitespace-nowrap text-base-content/50"
-			href="/hilfe#schritt-roomsAssigned"
-		>
+		<a class="link link-hover whitespace-nowrap text-faint" href="/hilfe#schritt-roomsAssigned">
 			Mehr dazu in der Hilfe →
 		</a>
 	</p>
@@ -308,7 +305,7 @@
 	<!-- Eingaben -->
 	<div class="flex flex-wrap items-end gap-6 rounded-lg border border-base-300 bg-base-100 p-4">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Startwert (Seed)</span>
+			<span class="text-xs font-medium text-muted">Startwert (Seed)</span>
 			<input
 				type="number"
 				class="input input-bordered input-sm w-24"
@@ -319,7 +316,7 @@
 		</label>
 		<div class="flex flex-col gap-1">
 			<div class="flex items-baseline justify-between gap-3">
-				<span class="text-xs font-medium text-base-content/60">Durchläufe</span>
+				<span class="text-xs font-medium text-muted">Durchläufe</span>
 				<span class="text-sm font-semibold tabular-nums">{fmt(iterations)}</span>
 			</div>
 			<input
@@ -331,17 +328,17 @@
 				bind:value={iterations}
 				disabled={running}
 			/>
-			<div class="flex justify-between text-[10px] text-base-content/50">
+			<div class="flex justify-between text-[10px] text-faint">
 				<span>{fmt(ITER_MIN)}</span>
 				<span>{fmt(ITER_MAX)}</span>
 			</div>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Voreinstellung 100.000; mehr Durchläufe ergeben eine etwas bessere Zuteilung, dauern aber
 				länger.
 			</span>
 		</div>
 		<label class="flex max-w-xs flex-col gap-1">
-			<span class="flex cursor-pointer items-center gap-2 text-xs font-medium text-base-content/60">
+			<span class="flex cursor-pointer items-center gap-2 text-xs font-medium text-muted">
 				<input
 					type="checkbox"
 					class="toggle toggle-sm"
@@ -350,7 +347,7 @@
 				/>
 				bestehende Zuteilung nur verbessern
 			</span>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Geht von der gespeicherten Raumzuteilung aus und übernimmt nur Änderungen, die sie besser
 				machen. Sinnvoll nach kleinen Anpassungen; für eine ganz neue Zuteilung ausgeschaltet
 				lassen.
@@ -384,7 +381,7 @@
 				🎲 Neuer Vorschlag
 			</button>
 		{/if}
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			Probelauf schreibt nichts. Derselbe Seed erzeugt bei unveränderten Daten dieselbe Zuteilung —
 			nach einem guten Probelauf einfach mit demselben Seed „schreiben".
 		</span>
@@ -401,7 +398,7 @@
 			>
 				{resetBusy ? 'Setzt zurück…' : 'Raumzuteilung zurücksetzen'}
 			</WriteButton>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Entfernt die Raumzuteilung; vorgeplante (📌) Räume bleiben erhalten.
 			</span>
 		</div>
@@ -472,7 +469,7 @@
 			<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
 				{#each [{ label: 'Prüfungen', value: fmt(r.exams) }, { label: 'Studierende mit Platz', value: fmt(r.placedSeats) }, { label: 'Studierende ohne Platz', value: fmt(r.unplacedSeats) }, { label: 'Räume', value: fmt(r.rooms) }, { label: 'Strafpunkte', value: fmt(r.cost) }, { label: 'Durchläufe', value: fmt(r.iterations) }] as stat}
 					<div class="rounded-lg border border-base-300 bg-base-100 px-3 py-2">
-						<div class="text-xs leading-tight text-base-content/60">{stat.label}</div>
+						<div class="text-xs leading-tight text-muted">{stat.label}</div>
 						<div class="text-lg font-semibold tabular-nums">{stat.value}</div>
 					</div>
 				{/each}
@@ -546,12 +543,12 @@
 	<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 		<summary class="collapse-title text-sm font-medium">
 			⚙️ Feineinstellung
-			<span class="font-normal text-base-content/50">
+			<span class="font-normal text-faint">
 				· gilt für alle Semester · wirkt ab dem nächsten Lauf
 			</span>
 		</summary>
 		<div class="collapse-content flex flex-col gap-3">
-			<div class="max-w-3xl text-xs text-base-content/50">
+			<div class="max-w-3xl text-xs text-faint">
 				Steuert die automatische Raumzuteilung. Die Voreinstellungen passen in der Regel; nur bei
 				Bedarf ändern. <strong>„ungeplante Prüfung“</strong> muss alles andere überwiegen und sollte
 				hoch bleiben. Der <strong>Hitze-Modus</strong> vermeidet im Sommer heiße Räume in oberen Stockwerken.
@@ -567,7 +564,7 @@
 	<details class="collapse-arrow collapse border border-base-300 bg-base-100">
 		<summary class="collapse-title text-sm font-medium">
 			Angewandte Regeln
-			<span class="font-normal text-base-content/50">
+			<span class="font-normal text-faint">
 				· {(data.constraints ?? []).length} · nur zur Ansicht
 			</span>
 		</summary>
@@ -593,7 +590,7 @@
 									</span>
 								</td>
 								<td class="font-medium">{c.title}</td>
-								<td class="text-sm text-base-content/70">{c.description}</td>
+								<td class="text-sm text-muted">{c.description}</td>
 								<td class="text-right tabular-nums">{c.kind === 'hard' ? '—' : fmt(c.weight)}</td>
 							</tr>
 						{/each}

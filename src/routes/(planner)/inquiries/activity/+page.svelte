@@ -42,7 +42,7 @@
 <svelte:head><title>Änderungen im Portal</title></svelte:head>
 
 <h1 class="text-2xl font-semibold">Änderungen im Portal</h1>
-<p class="mt-1 text-sm text-base-content/70">
+<p class="mt-1 text-sm text-muted">
 	Jede Eingabe der Prüfenden, über alle Semester. Benachrichtigung per Mail einstellen unter
 	<a class="link" href="/account">Mein Account</a>. Zurück zu den
 	<a class="link" href="/inquiries">Abfragen</a>.
@@ -85,7 +85,7 @@
 </div>
 
 {#if activity.length === 0}
-	<p class="mt-6 text-sm text-base-content/70">Keine Eingaben.</p>
+	<p class="mt-6 text-sm text-muted">Keine Eingaben.</p>
 {:else}
 	<div class="mt-4 overflow-x-auto">
 		<table class="table table-sm">

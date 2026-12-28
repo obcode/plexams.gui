@@ -135,8 +135,8 @@
 <div class="flex flex-col gap-3">
 	<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">
-				Name {#if mode === 'edit'}<span class="text-base-content/40">(gesperrt)</span>{/if}
+			<span class="text-xs font-medium text-muted">
+				Name {#if mode === 'edit'}<span class="text-faint">(gesperrt)</span>{/if}
 			</span>
 			<input
 				type="text"
@@ -146,22 +146,22 @@
 				readonly={mode === 'edit'}
 				class:input-disabled={mode === 'edit'}
 			/>
-			{#if nameError && mode === 'add'}<span class="text-xs text-error">{nameError}</span>{/if}
+			{#if nameError && mode === 'add'}<span class="text-xs text-error-ink">{nameError}</span>{/if}
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Plätze</span>
+			<span class="text-xs font-medium text-muted">Plätze</span>
 			<input
 				type="number"
 				min="1"
 				class="input input-bordered input-sm {seatsError ? 'input-error' : ''}"
 				bind:value={form.seats}
 			/>
-			{#if seatsError}<span class="text-xs text-error">{seatsError}</span>{/if}
+			{#if seatsError}<span class="text-xs text-error-ink">{seatsError}</span>{/if}
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Anforderung über</span>
+			<span class="text-xs font-medium text-muted">Anforderung über</span>
 			<select class="select select-bordered select-sm" bind:value={form.requestWith}>
 				{#each REQUEST_OPTIONS as opt}
 					<option value={opt.value}>{opt.label}</option>
@@ -170,7 +170,7 @@
 		</label>
 
 		<label class="flex flex-col gap-1">
-			<span class="text-xs font-medium text-base-content/60">Hitzewert</span>
+			<span class="text-xs font-medium text-muted">Hitzewert</span>
 			<input
 				type="number"
 				step="1"
@@ -178,14 +178,14 @@
 				class="input input-bordered input-sm"
 				bind:value={form.hitzewert}
 			/>
-			<span class="text-[10px] leading-tight text-base-content/40">
+			<span class="text-[10px] leading-tight text-faint">
 				Steuert den Hitze-Term der Raumplanung. Leer lassen = aus dem Stockwerk im Namen ableiten.
 			</span>
 		</label>
 
 		{#if form.requestWith === 'ANNY'}
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Anny-Ressourcen-ID</span>
+				<span class="text-xs font-medium text-muted">Anny-Ressourcen-ID</span>
 				<input
 					type="text"
 					inputmode="numeric"
@@ -193,7 +193,7 @@
 					class="input input-bordered input-sm"
 					bind:value={form.annyResourceId}
 				/>
-				<span class="text-[10px] leading-tight text-base-content/40">
+				<span class="text-[10px] leading-tight text-faint">
 					Darüber ordnet Plexams die Anny-Buchungen diesem Raum zu. Fehlt sie, nennt der Anny-Abruf
 					die ID im Hinweis. Danach die Anny-Buchungen neu abrufen.
 				</span>
@@ -213,7 +213,7 @@
 	{#if form.seb}
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">SEB-Plätze</span>
+				<span class="text-xs font-medium text-muted">SEB-Plätze</span>
 				<input
 					type="number"
 					min="0"
@@ -222,7 +222,7 @@
 				/>
 			</label>
 			<label class="flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">HMEB-Plätze</span>
+				<span class="text-xs font-medium text-muted">HMEB-Plätze</span>
 				<input
 					type="number"
 					min="0"

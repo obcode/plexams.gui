@@ -66,7 +66,7 @@
 <div class="mx-2 mt-4 flex flex-col gap-6">
 	<div class="flex flex-col gap-2">
 		<h1 class="text-2xl font-semibold">E-Mail-Anhänge</h1>
-		<p class="max-w-3xl text-sm text-base-content/60">
+		<p class="max-w-3xl text-sm text-muted">
 			Anhänge werden im Backend zwischengespeichert und beim Versand automatisch der passenden
 			E-Mail beigelegt. Während eine Validierung oder ein Transfer läuft, lehnt der Server Uploads
 			und Versand ab — das wird hier nur als Hinweis angezeigt.
@@ -95,15 +95,15 @@
 				</a>
 			{/snippet}
 		</AttachmentManager>
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			Hinweis: Dieser Button wechselt auf die Seite „Aufsichten mit Anforderungen“. Dort musst du
 			den Upload mit „Kalender auf Server hochladen“ noch einmal auslösen.
 		</p>
 
 		<!-- Versand der veröffentlichten Aufsichten -->
 		<div class="flex flex-col gap-1">
-			<h3 class="text-sm font-semibold text-base-content/70">Versenden</h3>
-			<p class="text-xs text-base-content/50">
+			<h3 class="text-sm font-semibold text-muted">Versenden</h3>
+			<p class="text-xs text-faint">
 				Probelauf bündelt alle Mails als <span class="font-mono">.eml</span>-Anhänge an die
 				Testadresse (kein Einzelversand). Beim echten Versand bekommt jede Aufsicht eine Mail mit
 				ihrem Kalender; fehlt ein PNG, kommt dafür eine WARN-Zeile — der Rest läuft weiter.
@@ -128,7 +128,7 @@
 	<section class="flex flex-col gap-3">
 		<h2 class="text-lg font-semibold text-base-content/80">Deckblätter (cover-page)</h2>
 
-		<p class="max-w-3xl text-sm text-base-content/60">
+		<p class="max-w-3xl text-sm text-muted">
 			Plexams erzeugt die Deckblätter selbst aus dem Plan: je Prüfung und Raum eine Seite (auch
 			Reserveräume), je Prüfer:in ein PDF. Die zugelassenen Hilfsmittel kommen aus dem ZPA; neu
 			eingetragene erscheinen erst nach dem nächsten ZPA-Import der Prüfungen.
@@ -146,11 +146,11 @@
 					></span>{/if}
 				⬇ Alle Deckblätter (ZIP)
 			</button>
-			<span class="text-xs text-base-content/50">
+			<span class="text-xs text-faint">
 				Eine Datei <span class="font-mono">deckblatt-&lt;ID&gt;.pdf</span> je Prüfer:in.
 			</span>
 			{#if downloadError}
-				<span class="text-xs text-error">{downloadError}</span>
+				<span class="text-xs text-error-ink">{downloadError}</span>
 			{/if}
 		</div>
 
@@ -167,8 +167,8 @@
 
 		<!-- Versand der Deckblätter -->
 		<div class="flex flex-col gap-1">
-			<h3 class="text-sm font-semibold text-base-content/70">Versenden</h3>
-			<p class="text-xs text-base-content/50">
+			<h3 class="text-sm font-semibold text-muted">Versenden</h3>
+			<p class="text-xs text-faint">
 				Probelauf bündelt alle Mails als <span class="font-mono">.eml</span>-Anhänge an die
 				Testadresse. Liegt für eine Person ein hochgeladenes PDF vor, geht dieses raus, sonst das
 				erzeugte. Hat eine Person keine Prüfung mit geplantem Raum, kommt dafür eine ERROR-Zeile —
@@ -187,7 +187,7 @@
 		<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 			<div class="flex flex-wrap items-end gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Einzelner Prüfender</span>
+					<span class="text-xs font-medium text-muted">Einzelner Prüfender</span>
 					<select
 						class="select select-bordered select-sm w-64"
 						bind:value={selectedExamerId}

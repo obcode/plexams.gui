@@ -56,7 +56,7 @@
 </script>
 
 {#if loadError}
-	<div class="m-1 text-xs text-error">Prüfungen nicht ladbar: {loadError}</div>
+	<div class="m-1 text-xs text-error-ink">Prüfungen nicht ladbar: {loadError}</div>
 {/if}
 
 {#each examsInSlot as plannedExam}

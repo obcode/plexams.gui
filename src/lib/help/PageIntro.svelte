@@ -31,7 +31,7 @@
 			<span class="badge badge-primary badge-lg tabular-nums">{count}</span>
 		{/if}
 		{#if subtitle}
-			<span class="text-sm text-base-content/50">{subtitle}</span>
+			<span class="text-sm text-faint">{subtitle}</span>
 		{/if}
 		{#if actions}
 			<div class="flex-1"></div>
@@ -39,10 +39,10 @@
 		{/if}
 	</div>
 	{#if children}
-		<p class="max-w-3xl text-sm text-base-content/70">
+		<p class="max-w-3xl text-sm text-muted">
 			{@render children()}
 			{#if help}
-				<a class="link link-hover whitespace-nowrap text-base-content/50" href="/hilfe#{help}">
+				<a class="link link-hover whitespace-nowrap text-faint" href="/hilfe#{help}">
 					Mehr dazu in der Hilfe →
 				</a>
 			{/if}

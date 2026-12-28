@@ -13,7 +13,7 @@
 </script>
 
 <h1 class="text-2xl font-semibold">Zugang für Skripte</h1>
-<p class="mt-2 text-base-content/70">
+<p class="mt-2 text-muted">
 	Mit einem persönlichen Token können Skripte – oder Claude – das Portal in Ihrem Namen abfragen.
 	Ein Token kann nie mehr als Sie selbst. Wie das geht, steht in der
 	<a class="link" href="/portal/hilfe/api">Hilfe zur API</a>.
@@ -91,14 +91,14 @@
 
 <h2 class="mt-8 text-lg font-medium">Ihre Tokens</h2>
 {#if data.tokens.length === 0}
-	<p class="mt-2 text-base-content/70">Sie haben noch kein Token.</p>
+	<p class="mt-2 text-muted">Sie haben noch kein Token.</p>
 {:else}
 	<ul class="mt-2 flex flex-col gap-2">
 		{#each data.tokens as token (token.id)}
 			<li class="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-base-300 p-3">
 				<div class="grow">
 					<div class="font-medium">{token.description}</div>
-					<div class="text-sm text-base-content/70">
+					<div class="text-sm text-muted">
 						<span class="font-mono">{token.id}</span> ·
 						{token.scope === 'WRITE' ? 'lesen und eintragen' : 'nur lesen'} ·
 						{#if token.revokedAt}

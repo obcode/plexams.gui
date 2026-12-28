@@ -26,7 +26,7 @@
 	<section class="mt-6">
 		<h2 class="text-lg font-medium">Offene Abfragen</h2>
 		{#if open.length === 0}
-			<p class="mt-2 text-base-content/70">
+			<p class="mt-2 text-muted">
 				Derzeit ist keine Abfrage offen. Sobald die Prüfungsplanung eine Abfrage öffnet, finden Sie
 				sie hier und bekommen eine E-Mail.
 			</p>
@@ -44,7 +44,7 @@
 							<h3 class="card-title text-base">
 								{KIND_LABEL[inquiry.kind] ?? inquiry.kind} · {inquiry.semester}
 							</h3>
-							<p class="text-sm text-base-content/70">
+							<p class="text-sm text-muted">
 								{#if inquiry.deadline}Bitte bis {formatBerlin(inquiry.deadline)} Uhr.{/if}
 								{#if inquiry.nothingToReport}Sie haben angegeben, dass Sie nichts zu melden haben.{/if}
 							</p>
@@ -80,7 +80,7 @@
 	{#if session?.actsFor?.length > 0}
 		<section class="mt-6">
 			<h2 class="text-lg font-medium">Vertretungen</h2>
-			<p class="mt-2 text-base-content/70">
+			<p class="mt-2 text-muted">
 				Sie können hier auch für
 				{session.actsFor.map((/** @type {any} */ t) => t.fullname).join(', ')} handeln.
 			</p>
@@ -92,7 +92,7 @@
 	<a href="/portal/zugang" class="card border border-base-300 bg-base-100 hover:bg-base-200">
 		<div class="card-body">
 			<h2 class="card-title text-base">Zugang für Skripte</h2>
-			<p class="text-sm text-base-content/70">
+			<p class="text-sm text-muted">
 				Persönliche Tokens, um das Portal per API abzufragen – zum Beispiel mit Claude.
 			</p>
 		</div>
@@ -100,7 +100,7 @@
 	<a href="/portal/hilfe/api" class="card border border-base-300 bg-base-100 hover:bg-base-200">
 		<div class="card-body">
 			<h2 class="card-title text-base">Hilfe zur API</h2>
-			<p class="text-sm text-base-content/70">Adresse, Anmeldung und Beispiele.</p>
+			<p class="text-sm text-muted">Adresse, Anmeldung und Beispiele.</p>
 		</div>
 	</a>
 </section>

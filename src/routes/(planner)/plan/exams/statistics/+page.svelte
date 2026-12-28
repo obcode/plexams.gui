@@ -56,9 +56,9 @@
 	};
 	/** @type {Record<string, string>} */
 	const KPI_TEXT = {
-		error: 'text-error',
-		warning: 'text-warning',
-		success: 'text-success',
+		error: 'text-error-ink',
+		warning: 'text-warning-ink',
+		success: 'text-success-ink',
 		neutral: ''
 	};
 </script>
@@ -67,17 +67,17 @@
 	<div class="flex flex-wrap items-start justify-between gap-3">
 		<div>
 			<h1 class="text-2xl font-bold">Prüfungsverteilung / Statistik</h1>
-			<p class="mt-1 text-sm text-base-content/60">
+			<p class="mt-1 text-sm text-muted">
 				Qualitätskennzahlen des aktuellen Terminplans: Wie gut sind die Prüfungen der Studierenden
 				zeitlich entzerrt? Konflikt = Überschneidung, „selber Tag" &amp; „aufeinanderfolgend" sind
 				eng.
 			</p>
 			{#if stats}
-				<p class="mt-1 text-sm text-base-content/70">
+				<p class="mt-1 text-sm text-muted">
 					Studierende mit höchstens {stats.maxRegularNonRepeatExams} Nicht-Wiederholungsprüfungen (normaler
 					Studienverlauf).
 				</p>
-				<p class="mt-1 text-xs text-base-content/40">
+				<p class="mt-1 text-xs text-faint">
 					Konflikt-Schwellen: &lt;&nbsp;{stats.examGapMinutes}&nbsp;min Puffer = Überschneidung,
 					&lt;&nbsp;{stats.notTooCloseMinutes}&nbsp;min Start-zu-Start am selben Tag = zu&nbsp;eng.
 					Freier Tag = Kalendertag (Wochenende zählt).
@@ -137,7 +137,7 @@
 			<span>Statistik konnte nicht geladen werden: {data.loadError}</span>
 		</div>
 	{:else if !stats || stats.studentCount === 0}
-		<div class="rounded-lg border border-base-300 bg-base-100 p-6 text-center text-base-content/60">
+		<div class="rounded-lg border border-base-300 bg-base-100 p-6 text-center text-muted">
 			Noch keine geplanten Prüfungen — es liegen keine Verteilungsdaten vor.
 		</div>
 	{:else}
@@ -157,13 +157,13 @@
 			<div
 				class="flex flex-col justify-center rounded-xl border border-success/40 bg-success/10 p-6 lg:col-span-1"
 			>
-				<span class="text-sm font-medium text-base-content/70">
+				<span class="text-sm font-medium text-muted">
 					Mind. ein freier Tag zwischen allen Prüfungen
 				</span>
-				<span class="mt-2 text-5xl font-bold tabular-nums text-success">
+				<span class="mt-2 text-5xl font-bold tabular-nums text-success-ink">
 					{formatShare(stats.freeDayShare)}
 				</span>
-				<span class="mt-1 text-xs text-base-content/50">
+				<span class="mt-1 text-xs text-faint">
 					Anteil der Studierenden mit ≥ 2 Prüfungen, die durchweg entzerrt sind
 				</span>
 			</div>
@@ -217,7 +217,7 @@
 
 		<!-- Ausgeblendete Wiederholer:innen: „kaum abweichend"-Hinweis -->
 		{#if stats.excludedStudentCount > 0}
-			<p class="-mt-3 text-xs text-base-content/50">
+			<p class="-mt-3 text-xs text-faint">
 				Ausgeblendet: <span class="tabular-nums">{stats.excludedStudentCount}</span>
 				Wiederholer:innen; über alle: {formatShare(stats.allFreeDayShare)} (hier:
 				{formatShare(stats.freeDayShare)}) — kaum abweichend.
@@ -228,7 +228,7 @@
 		<section class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 			<div class="flex flex-wrap items-baseline justify-between gap-2">
 				<h2 class="font-semibold">Studierende nach engstem Prüfungsabstand</h2>
-				<span class="text-xs text-base-content/50">
+				<span class="text-xs text-faint">
 					jede:r Studierende zählt in genau eine Kategorie (schlechtester Abstand)
 				</span>
 			</div>
@@ -240,7 +240,7 @@
 			<section class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 				<div class="flex flex-wrap items-baseline justify-between gap-2">
 					<h2 class="font-semibold">Alle aufeinanderfolgenden Prüfungspaare nach Abstand</h2>
-					<span class="text-xs text-base-content/50">jedes Prüfungspaar einzeln gezählt</span>
+					<span class="text-xs text-faint">jedes Prüfungspaar einzeln gezählt</span>
 				</div>
 				{@render bucketChart(pairBuckets)}
 			</section>
@@ -265,7 +265,7 @@
 						</thead>
 						<tbody>
 							{#each byProgram as p (p.program)}
-								<tr class={p.lowSampleSize ? 'text-base-content/40 italic' : ''}>
+								<tr class={p.lowSampleSize ? 'text-faint italic' : ''}>
 									<td class="font-medium">
 										{p.program}{#if p.lowSampleSize}<span title="geringe Fallzahl">
 												&nbsp;*
@@ -277,7 +277,7 @@
 									<td class="text-right tabular-nums">{formatShare(p.freeDayShare)}</td>
 									<td
 										class="text-right tabular-nums {p.sameDayShare > 0 && !p.lowSampleSize
-											? 'text-warning'
+											? 'text-warning-ink'
 											: ''}"
 									>
 										{formatShare(p.sameDayShare)}
@@ -289,7 +289,7 @@
 					</table>
 				</div>
 				{#if hasLowSample}
-					<span class="text-xs text-base-content/50">
+					<span class="text-xs text-faint">
 						* geringe Fallzahl (&lt; 5) — Anteile mit Vorsicht lesen.
 					</span>
 				{/if}
@@ -309,7 +309,7 @@
 			<section class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 				<div class="flex flex-wrap items-baseline justify-between gap-2">
 					<h2 class="font-semibold">Am engsten geplante Studierende</h2>
-					<span class="text-xs text-base-content/50">
+					<span class="text-xs text-faint">
 						zum Aufklappen — zeigt die Prüfungen der/des Studierenden
 					</span>
 				</div>
@@ -320,11 +320,9 @@
 							<summary
 								class="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-sm marker:content-['']"
 							>
-								<span class="text-base-content/40 transition-transform group-open:rotate-90">
-									▸
-								</span>
+								<span class="text-faint transition-transform group-open:rotate-90"> ▸ </span>
 								<span class="font-medium">{s.name}</span>
-								<span class="text-xs text-base-content/50">{s.program} · {s.group}</span>
+								<span class="text-xs text-faint">{s.program} · {s.group}</span>
 								<span class="badge badge-sm {BADGE[tone]} ml-auto">{s.worstLabel}</span>
 								<span class="badge badge-ghost badge-sm tabular-nums">{s.examCount} Prüf.</span>
 							</summary>
@@ -368,11 +366,11 @@
 	/** @type {string | undefined} */ tip
 )}
 	<div class="flex flex-col justify-center rounded-lg border p-3 {KPI_BOX[tone]}" title={tip}>
-		<span class="text-xs text-base-content/60">{title}</span>
+		<span class="text-xs text-muted">{title}</span>
 		<span class="mt-0.5 text-2xl font-semibold tabular-nums {KPI_TEXT[tone]}">
 			{value}
 		</span>
-		<span class="mt-0.5 text-[0.7rem] leading-tight text-base-content/40">{hint}</span>
+		<span class="mt-0.5 text-[0.7rem] leading-tight text-faint">{hint}</span>
 	</div>
 {/snippet}
 
@@ -382,7 +380,7 @@
 		{#each buckets as b (b.key)}
 			{@const tone = bucketTone(b.key)}
 			<div class="flex items-center gap-3 text-sm">
-				<span class="w-56 shrink-0 truncate text-base-content/70" title={b.label}>{b.label}</span>
+				<span class="w-56 shrink-0 truncate text-muted" title={b.label}>{b.label}</span>
 				<div class="h-4 flex-1 overflow-hidden rounded bg-base-300/50">
 					<div
 						class="h-full rounded {BAR_BG[tone]}"
@@ -391,12 +389,12 @@
 				</div>
 				<span class="w-24 shrink-0 text-right tabular-nums">
 					{b.count}
-					<span class="text-xs text-base-content/50">({formatShare(b.share)})</span>
+					<span class="text-xs text-faint">({formatShare(b.share)})</span>
 				</span>
 			</div>
 		{/each}
 		{#if total === 0}
-			<span class="text-xs text-base-content/40">Keine Daten.</span>
+			<span class="text-xs text-faint">Keine Daten.</span>
 		{/if}
 	</div>
 {/snippet}
@@ -406,7 +404,7 @@
 	<div class="flex flex-col gap-2">
 		{#each buckets as b (b.examCount)}
 			<div class="flex items-center gap-3 text-sm">
-				<span class="w-20 shrink-0 text-right text-base-content/70">{b.label}</span>
+				<span class="w-20 shrink-0 text-right text-muted">{b.label}</span>
 				<div class="h-4 flex-1 overflow-hidden rounded bg-base-300/50">
 					<div
 						class="h-full rounded bg-neutral"
@@ -415,12 +413,12 @@
 				</div>
 				<span class="w-24 shrink-0 text-right tabular-nums">
 					{b.students}
-					<span class="text-xs text-base-content/50">({formatShare(b.share)})</span>
+					<span class="text-xs text-faint">({formatShare(b.share)})</span>
 				</span>
 			</div>
 		{/each}
 		{#if total === 0}
-			<span class="text-xs text-base-content/40">Keine Daten.</span>
+			<span class="text-xs text-faint">Keine Daten.</span>
 		{/if}
 	</div>
 {/snippet}

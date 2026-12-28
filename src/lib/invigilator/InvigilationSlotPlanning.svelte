@@ -60,7 +60,7 @@
 			{/if}
 		</div>
 		{#if loadError}
-			<div class="m-2 text-xs text-error">Räume/Aufsichten nicht ladbar: {loadError}</div>
+			<div class="m-2 text-xs text-error-ink">Räume/Aufsichten nicht ladbar: {loadError}</div>
 		{/if}
 		{#if !noRooms}
 			<div

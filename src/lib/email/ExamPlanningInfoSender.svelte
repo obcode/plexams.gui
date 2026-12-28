@@ -66,13 +66,13 @@
 >
 	<div class="min-w-0">
 		<div class="font-medium">Prüfungsplanungs-Info an Prüfende</div>
-		<div class="text-xs text-base-content/50">
+		<div class="text-xs text-faint">
 			Info zur Prüfungsplanung an die ausgewählten Prüfenden; sie fasst die früheren E-Mails zu
 			Vorgaben und Wünschen und zu den vorbereiteten Prüfungen zusammen. Wer keine E-Mail-Adresse
 			hat, wird übersprungen.
 		</div>
 		{#if conditionsDone?.examPlanningInfoSent}
-			<div class="mt-1 text-xs text-base-content/60">
+			<div class="mt-1 text-xs text-muted">
 				An alle verschickt. An einzelne Prüfende (z. B. später hinzugekommene) kannst du weiter
 				senden; ein erneuter Versand an alle geht erst, wenn du auf der Startseite das Häkchen
 				zurücknimmst.
@@ -100,7 +100,7 @@
 	</div>
 
 	{#if meansHints}
-		<p class="text-sm text-warning">
+		<p class="text-sm text-warning-ink">
 			{meansHints === 1 ? 'Bei einer Prüfung passen' : `Bei ${meansHints} Prüfungen passen`} die Hilfsmittel
 			im ZPA nicht zu unserer EXaHM/SEB-Kennzeichnung. Die E-Mail fragt danach („Bitte prüfen“). Lieber
 			vorher klären? Auf
@@ -138,31 +138,31 @@
 							<span class="badge badge-info badge-xs" title="Lehrbeauftragte:r">LBA</span>
 						{/if}
 						{#if noMail}
-							<span class="text-xs text-warning">keine E-Mail — übersprungen</span>
+							<span class="text-xs text-warning-ink">keine E-Mail — übersprungen</span>
 						{:else}
-							<span class="truncate text-xs text-base-content/40">{r.teacher.email}</span>
+							<span class="truncate text-xs text-faint">{r.teacher.email}</span>
 						{/if}
 					</div>
-					<div class="truncate text-xs text-base-content/50" title={examList(r.exams)}>
+					<div class="truncate text-xs text-faint" title={examList(r.exams)}>
 						{examList(r.exams) || '—'}
 					</div>
 					{#each (r.exams ?? []).filter((e) => e.meansHint) as e (e.ancode)}
-						<div class="text-xs text-warning" title={e.meansHint}>
+						<div class="text-xs text-warning-ink" title={e.meansHint}>
 							Hilfsmittel prüfen: {e.ancode}
 							{e.module}
 						</div>
 					{/each}
 				</div>
 				{#if hasExams}
-					<span class="mt-0.5 shrink-0 tabular-nums text-base-content/40">
+					<span class="mt-0.5 shrink-0 tabular-nums text-faint">
 						{r.exams.length}&nbsp;Pr.
 					</span>
 				{:else}
-					<span class="mt-0.5 shrink-0 font-medium text-warning">keine&nbsp;Pr.</span>
+					<span class="mt-0.5 shrink-0 font-medium text-warning-ink">keine&nbsp;Pr.</span>
 				{/if}
 			</label>
 		{:else}
-			<div class="px-2 py-3 text-center text-sm text-base-content/40">keine Empfänger</div>
+			<div class="px-2 py-3 text-center text-sm text-faint">keine Empfänger</div>
 		{/each}
 	</div>
 

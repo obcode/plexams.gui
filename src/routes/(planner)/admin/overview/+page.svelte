@@ -91,13 +91,13 @@
 	<header class="mb-6 flex flex-wrap items-end justify-between gap-3">
 		<div>
 			<h1 class="text-2xl font-bold">🛠️ Administration · Überblick</h1>
-			<p class="mt-1 text-sm text-base-content/60">
+			<p class="mt-1 text-sm text-muted">
 				Für Administrator:innen: wie es dem Server geht, wer Zugang hat, ob der nächtliche Abgleich
 				mit ZPA und Anny gelaufen ist und was zuletzt geändert wurde.
 			</p>
 		</div>
 		{#if overview}
-			<span class="text-xs text-base-content/50">Stand: {fmt(overview.generatedAt)}</span>
+			<span class="text-xs text-faint">Stand: {fmt(overview.generatedAt)}</span>
 		{/if}
 	</header>
 
@@ -115,9 +115,9 @@
 			<!-- Server -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">🖥️ Server</h2>
+					<h2 class="text-sm font-semibold text-muted">🖥️ Server</h2>
 					<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-						<dt class="text-base-content/60">Version</dt>
+						<dt class="text-muted">Version</dt>
 						<dd class="font-medium">
 							{server?.version || '—'}
 							{#if server?.releaseURL}
@@ -131,11 +131,11 @@
 								</a>
 							{/if}
 						</dd>
-						<dt class="text-base-content/60">Commit</dt>
+						<dt class="text-muted">Commit</dt>
 						<dd class="font-mono text-xs break-all">{server?.commit || '—'}</dd>
-						<dt class="text-base-content/60">Aktives Semester</dt>
+						<dt class="text-muted">Aktives Semester</dt>
 						<dd class="font-medium">{overview.activeSemester || '—'}</dd>
-						<dt class="text-base-content/60">Datenbank-Host</dt>
+						<dt class="text-muted">Datenbank-Host</dt>
 						<dd class="font-mono text-xs break-all">{server?.dbHost || '—'}</dd>
 					</dl>
 				</div>
@@ -144,7 +144,7 @@
 			<!-- Laufzeit -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">⚙️ Laufzeit</h2>
+					<h2 class="text-sm font-semibold text-muted">⚙️ Laufzeit</h2>
 					<div class="flex flex-wrap items-center gap-2">
 						{#if live?.writesAllowed}
 							<span class="badge badge-success gap-1">Schreiben möglich</span>
@@ -159,7 +159,7 @@
 							<span class="badge badge-ghost">nicht schreibgeschützt</span>
 						{/if}
 					</div>
-					<p class="text-xs text-base-content/50">
+					<p class="text-xs text-faint">
 						Während einer Validierung, einer Übertragung ins ZPA oder eines E-Mail-Versands nimmt
 						der Server keine Änderungen an.
 					</p>
@@ -169,7 +169,7 @@
 			<!-- Auto-Sync -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="flex items-center gap-2 text-sm font-semibold text-base-content/70">
+					<h2 class="flex items-center gap-2 text-sm font-semibold text-muted">
 						🔄 Nächtlicher Abgleich (ZPA, Anny)
 						<span class="badge badge-sm {syncAmpel.badge} gap-1.5">
 							<span class="inline-block h-2 w-2 rounded-full {syncAmpel.dot}"></span>
@@ -177,38 +177,36 @@
 						</span>
 					</h2>
 					{#if sched?.autoSyncEnabled}
-						<p class="text-sm text-base-content/70">
+						<p class="text-sm text-muted">
 							Aktiviert — täglich um <span class="font-medium">{sched.autoSyncTime || '—'}</span>.
 						</p>
 					{:else}
-						<p class="text-sm text-warning">Deaktiviert.</p>
+						<p class="text-sm text-warning-ink">Deaktiviert.</p>
 					{/if}
 
 					{#if sched?.neverRan}
-						<p class="text-sm text-base-content/50">
-							Der nächtliche Abgleich ist noch nie gelaufen.
-						</p>
+						<p class="text-sm text-faint">Der nächtliche Abgleich ist noch nie gelaufen.</p>
 					{:else if sched}
 						<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-							<dt class="text-base-content/60">Letzter Lauf</dt>
+							<dt class="text-muted">Letzter Lauf</dt>
 							<dd>
 								{fmt(sched.lastFireAt)}{sched.lastFinished ? ` – ${fmt(sched.lastFinished)}` : ''}
 							</dd>
-							<dt class="text-base-content/60">Auslöser</dt>
+							<dt class="text-muted">Auslöser</dt>
 							<dd>{triggerLabel(sched.lastTrigger)}</dd>
-							<dt class="text-base-content/60">Semester</dt>
+							<dt class="text-muted">Semester</dt>
 							<dd>{sched.lastSemester || '—'}</dd>
-							<dt class="text-base-content/60">Änderungen</dt>
+							<dt class="text-muted">Änderungen</dt>
 							<dd class="font-medium tabular-nums">{sched.lastTotalChanges}</dd>
 						</dl>
 					{/if}
 
-					<div class="mt-1 border-t border-base-200 pt-2 text-xs text-base-content/60">
+					<div class="mt-1 border-t border-base-200 pt-2 text-xs text-muted">
 						Tägliche Zusammenfassung:
 						{#if sched?.adminMailEnabled}
-							<span class="text-success">aktiviert</span>, täglich {sched.adminMailTime || '—'}
+							<span class="text-success-ink">aktiviert</span>, täglich {sched.adminMailTime || '—'}
 						{:else}
-							<span class="text-base-content/50">deaktiviert</span>
+							<span class="text-faint">deaktiviert</span>
 						{/if}
 						<span class="opacity-70">
 							· geht an alle mit der Rolle ADMIN (Server-Konfiguration)
@@ -220,7 +218,7 @@
 			<!-- Backup -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">💾 Sicherung</h2>
+					<h2 class="text-sm font-semibold text-muted">💾 Sicherung</h2>
 					{#if backup?.hasUnsavedChanges}
 						<div class="alert alert-warning py-2 text-sm">
 							<span>
@@ -232,12 +230,12 @@
 							⬇️ Semester-Dump herunterladen
 						</a>
 					{:else}
-						<p class="text-sm text-success">Aktuell — keine ungesicherten Änderungen.</p>
+						<p class="text-sm text-success-ink">Aktuell — keine ungesicherten Änderungen.</p>
 					{/if}
 					<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-						<dt class="text-base-content/60">Letzte Sicherung</dt>
+						<dt class="text-muted">Letzte Sicherung</dt>
 						<dd>{fmt(backup?.lastDumpAt)}</dd>
-						<dt class="text-base-content/60">Letzte Änderung</dt>
+						<dt class="text-muted">Letzte Änderung</dt>
 						<dd>{fmt(backup?.lastChangeAt)}</dd>
 					</dl>
 				</div>
@@ -246,7 +244,7 @@
 			<!-- Zugriff & Rollen -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm lg:col-span-2">
 				<div class="card-body gap-3 p-4">
-					<h2 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-base-content/70">
+					<h2 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-muted">
 						🔐 Zugriff &amp; Rollen
 						{#if roleCounts}
 							<span class="badge badge-primary badge-sm">ADMIN {roleCounts.admin}</span>
@@ -272,13 +270,13 @@
 								{#each users as u (u.email)}
 									<tr>
 										<td class="font-medium">{u.name || '—'}</td>
-										<td class="break-all text-base-content/70">{u.email}</td>
-										<td class="text-base-content/70">{u.shortname || '—'}</td>
+										<td class="break-all text-muted">{u.email}</td>
+										<td class="text-muted">{u.shortname || '—'}</td>
 										<td><span class="badge badge-sm {roleBadge(u.role)}">{u.role}</span></td>
 									</tr>
 								{:else}
 									<tr>
-										<td colspan="4" class="text-center text-base-content/50">Keine Benutzer.</td>
+										<td colspan="4" class="text-center text-faint">Keine Benutzer.</td>
 									</tr>
 								{/each}
 							</tbody>
@@ -290,7 +288,7 @@
 			<!-- Aktivität (Audit) -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm lg:col-span-2">
 				<div class="card-body gap-3 p-4">
-					<h2 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-base-content/70">
+					<h2 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-muted">
 						📊 Aktivität (Audit)
 						<a class="link link-primary ml-auto text-xs" href="/log">Änderungsprotokoll →</a>
 					</h2>
@@ -299,11 +297,11 @@
 						<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 							<div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
 								<div class="text-2xl font-bold tabular-nums">{activity.last24h}</div>
-								<div class="text-xs text-base-content/60">Operationen (24 h)</div>
+								<div class="text-xs text-muted">Operationen (24 h)</div>
 							</div>
 							<div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
 								<div class="text-2xl font-bold tabular-nums">{activity.last7d}</div>
-								<div class="text-xs text-base-content/60">Operationen (7 T)</div>
+								<div class="text-xs text-muted">Operationen (7 T)</div>
 							</div>
 							<div
 								class="rounded-lg border p-3 {activity.errors7d > 0
@@ -312,16 +310,16 @@
 							>
 								<div
 									class="text-2xl font-bold tabular-nums {activity.errors7d > 0
-										? 'text-error'
+										? 'text-error-ink'
 										: ''}"
 								>
 									{activity.errors7d}
 								</div>
-								<div class="text-xs text-base-content/60">Fehler (7 T)</div>
+								<div class="text-xs text-muted">Fehler (7 T)</div>
 							</div>
 							<div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
 								<div class="text-2xl font-bold tabular-nums">{activity.distinctUsers7d}</div>
-								<div class="text-xs text-base-content/60">aktive Nutzer (7 T)</div>
+								<div class="text-xs text-muted">aktive Nutzer (7 T)</div>
 							</div>
 						</div>
 					{/if}
@@ -329,7 +327,7 @@
 					<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 						<!-- Top-Operationen -->
 						<div>
-							<h3 class="mb-1.5 text-xs font-semibold text-base-content/60">
+							<h3 class="mb-1.5 text-xs font-semibold text-muted">
 								Häufigste Vorgänge (letzte 7 Tage)
 							</h3>
 							<ul class="flex flex-col gap-1">
@@ -339,36 +337,36 @@
 										<span class="badge badge-ghost badge-sm tabular-nums">{op.count}</span>
 									</li>
 								{:else}
-									<li class="text-sm text-base-content/50">Keine Daten.</li>
+									<li class="text-sm text-faint">Keine Daten.</li>
 								{/each}
 							</ul>
 						</div>
 
 						<!-- Jüngste Fehler -->
 						<div>
-							<h3 class="mb-1.5 text-xs font-semibold text-base-content/60">Jüngste Fehler</h3>
+							<h3 class="mb-1.5 text-xs font-semibold text-muted">Jüngste Fehler</h3>
 							{#if recentErrors.length}
 								<ul class="flex flex-col gap-1">
 									{#each recentErrors as e}
 										<li class="rounded border border-error/30 bg-error/10 p-1.5 text-xs">
 											<div class="flex items-center justify-between gap-2">
 												<span class="font-medium">{e.name}</span>
-												<span class="text-base-content/50">{fmtTime(e.time)}</span>
+												<span class="text-faint">{fmtTime(e.time)}</span>
 											</div>
-											{#if e.user}<div class="text-base-content/60">{e.user}</div>{/if}
-											<div class="text-error break-words">{e.error}</div>
+											{#if e.user}<div class="text-muted">{e.user}</div>{/if}
+											<div class="text-error-ink break-words">{e.error}</div>
 										</li>
 									{/each}
 								</ul>
 							{:else}
-								<p class="text-sm text-success">Keine Fehler.</p>
+								<p class="text-sm text-success-ink">Keine Fehler.</p>
 							{/if}
 						</div>
 					</div>
 
 					<!-- Jüngste Aktivität -->
 					<div>
-						<h3 class="mb-1.5 text-xs font-semibold text-base-content/60">Jüngste Aktivität</h3>
+						<h3 class="mb-1.5 text-xs font-semibold text-muted">Jüngste Aktivität</h3>
 						<div class="overflow-x-auto rounded-lg border border-base-300">
 							<table class="table table-xs">
 								<thead>
@@ -385,15 +383,15 @@
 										<tr class={a.error ? 'bg-error/10' : ''}>
 											<td class="tabular-nums whitespace-nowrap">{fmtTime(a.time)}</td>
 											<td class="font-medium">{a.name}</td>
-											<td class="text-base-content/60">{a.type}</td>
-											<td class="break-all text-base-content/70">{a.user || '—'}</td>
-											<td class="text-right tabular-nums text-base-content/60">
+											<td class="text-muted">{a.type}</td>
+											<td class="break-all text-muted">{a.user || '—'}</td>
+											<td class="text-right tabular-nums text-muted">
 												{a.type === 'subscription' && !a.durationMs ? '—' : `${a.durationMs} ms`}
 											</td>
 										</tr>
 									{:else}
 										<tr>
-											<td colspan="5" class="text-center text-base-content/50">Keine Einträge.</td>
+											<td colspan="5" class="text-center text-faint">Keine Einträge.</td>
 										</tr>
 									{/each}
 								</tbody>
@@ -406,7 +404,7 @@
 			<!-- Semester -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">🗂️ Semester</h2>
+					<h2 class="text-sm font-semibold text-muted">🗂️ Semester</h2>
 					<div class="overflow-x-auto rounded-lg border border-base-300">
 						<table class="table table-sm">
 							<thead>
@@ -425,7 +423,7 @@
 												<span class="badge badge-primary badge-xs ml-1">aktiv</span>
 											{/if}
 										</td>
-										<td class="text-right tabular-nums text-base-content/60">
+										<td class="text-right tabular-nums text-muted">
 											{w.schemaVersion ?? '—'}
 										</td>
 										<td class="text-right">
@@ -435,7 +433,7 @@
 										</td>
 									</tr>
 								{:else}
-									<tr><td colspan="4" class="text-center text-base-content/50">Keine.</td></tr>
+									<tr><td colspan="4" class="text-center text-faint">Keine.</td></tr>
 								{/each}
 							</tbody>
 						</table>
@@ -446,7 +444,7 @@
 			<!-- Letzte Transfers -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">🔁 Letzte Transfers</h2>
+					<h2 class="text-sm font-semibold text-muted">🔁 Letzte Transfers</h2>
 					<div class="overflow-x-auto rounded-lg border border-base-300">
 						<table class="table table-sm">
 							<thead>
@@ -464,7 +462,7 @@
 										<td><span class="badge badge-ghost badge-sm">{s.system}</span></td>
 										<td>
 											<div class="font-medium">{s.label}</div>
-											<div class="text-xs text-base-content/60">{s.summary}</div>
+											<div class="text-xs text-muted">{s.summary}</div>
 										</td>
 										<td class="text-right">
 											{#if s.ok}
@@ -475,7 +473,7 @@
 										</td>
 									</tr>
 								{:else}
-									<tr><td colspan="4" class="text-center text-base-content/50">Keine.</td></tr>
+									<tr><td colspan="4" class="text-center text-faint">Keine.</td></tr>
 								{/each}
 							</tbody>
 						</table>
@@ -486,8 +484,8 @@
 			<!-- Admin-Digest jetzt senden -->
 			<section class="card border border-base-300 bg-base-100 shadow-sm lg:col-span-2">
 				<div class="card-body gap-3 p-4">
-					<h2 class="text-sm font-semibold text-base-content/70">✉️ Admin-Digest jetzt senden</h2>
-					<p class="text-sm text-base-content/60">
+					<h2 class="text-sm font-semibold text-muted">✉️ Admin-Digest jetzt senden</h2>
+					<p class="text-sm text-muted">
 						Sendet den Tages-Digest sofort. <span class="font-medium">Probelauf</span> schickt die
 						Vorschau nur an die Testadresse (<code>smtp.testmail</code>) — ohne Probelauf geht der
 						Digest an alle ADMIN-Nutzer.

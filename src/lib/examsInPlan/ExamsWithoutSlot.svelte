@@ -35,7 +35,7 @@
 		class="mx-1 mt-6 mb-2 flex items-center gap-2 text-left"
 		onclick={() => (showExamsPlannedByMe = !showExamsPlannedByMe)}
 	>
-		<span class="text-base-content/50">{showExamsPlannedByMe ? '▾' : '▸'}</span>
+		<span class="text-faint">{showExamsPlannedByMe ? '▾' : '▸'}</span>
 		<h2 class="text-xl font-semibold">Noch einzuplanen</h2>
 		<span class="badge badge-warning badge-sm tabular-nums">{examsPlannedByMe.length}</span>
 	</button>

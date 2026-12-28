@@ -507,7 +507,7 @@
 			? 'border-error/40 bg-error/5'
 			: level === 'WARNING'
 				? 'border-warning/40 bg-warning/5'
-				: 'border-base-300 bg-base-200/40 text-base-content/60';
+				: 'border-base-300 bg-base-200/40 text-muted';
 	// Findings der aktuellen Prüfung (Fallback: messages → INFO, solange das Backend
 	// beide Felder liefert).
 	let findings = $derived(
@@ -790,7 +790,7 @@
 		<h1 class="text-2xl font-semibold">SEB/EXaHM-Vorplanung</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.exams.length}</span>
 		<div class="flex-1"></div>
-		<span class="text-xs text-base-content/50">
+		<span class="text-xs text-faint">
 			„Automatisch verteilen“ setzt alle Prüfungen neu, die nicht mit 🔒 fixiert sind.
 		</span>
 		<button
@@ -828,7 +828,7 @@
 	</div>
 
 	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			📄 CSV Export / Import (Vorplanung)
 		</summary>
 		<div class="mt-2">
@@ -871,7 +871,7 @@
 		<details class="collapse-arrow collapse w-full border border-base-300 bg-base-100">
 			<summary class="collapse-title text-sm font-medium">
 				📏 Regeln der automatischen Verteilung
-				<span class="font-normal text-base-content/50">
+				<span class="font-normal text-faint">
 					· {data.hardRules.length} hart · {data.softRules.length} weich · read-only
 				</span>
 			</summary>
@@ -886,7 +886,7 @@
 							{#each data.hardRules as r}
 								<li class="rounded border border-error/30 bg-error/5 px-3 py-2 text-sm">
 									<div class="font-semibold">{r.title}</div>
-									<div class="text-base-content/70">{r.description}</div>
+									<div class="text-muted">{r.description}</div>
 								</li>
 							{/each}
 						</ul>
@@ -902,7 +902,7 @@
 							{#each data.softRules as r}
 								<li class="rounded border border-warning/30 bg-warning/5 px-3 py-2 text-sm">
 									<div class="font-semibold">{r.title}</div>
-									<div class="text-base-content/70">{r.description}</div>
+									<div class="text-muted">{r.description}</div>
 								</li>
 							{/each}
 						</ul>
@@ -916,12 +916,10 @@
 	<details class="collapse-arrow collapse w-full border border-base-300 bg-base-100">
 		<summary class="collapse-title text-sm font-medium">
 			⚙️ Pre-Plan-Parameter
-			<span class="font-normal text-base-content/50">
-				· global · wirkt beim „Automatisch verteilen"
-			</span>
+			<span class="font-normal text-faint"> · global · wirkt beim „Automatisch verteilen" </span>
 		</summary>
 		<div class="collapse-content flex flex-col gap-3">
-			<div class="max-w-3xl text-xs text-base-content/50">
+			<div class="max-w-3xl text-xs text-faint">
 				Steuert die automatische SEB/EXaHM-Verteilung: welcher Anteil der in Anny gebuchten
 				T-Bau-Sitze genutzt werden darf (1.0 = voll füllen). Mit sinnvollem Default vorbelegt — nur
 				bei Bedarf ändern.
@@ -952,11 +950,11 @@
 				<span class="font-medium">
 					{validationKind === 'generate' ? 'Zuordnung generieren' : 'Validierung'}
 				</span>
-				<span class="badge badge-ghost badge-sm text-base-content/60">übersprungen</span>
+				<span class="badge badge-ghost badge-sm text-muted">übersprungen</span>
 				<div class="flex-1"></div>
 				<button class="btn btn-ghost btn-xs" onclick={() => (validation = null)}>schließen</button>
 			</div>
-			<div class="text-sm text-base-content/60">
+			<div class="text-sm text-muted">
 				übersprungen{#if validation.skipReason}: {validation.skipReason}{/if}
 			</div>
 		</div>
@@ -1046,7 +1044,7 @@
 							proposeBookings();
 						}}
 					/>
-					<span class="text-base-content/70">komplett neu planen</span>
+					<span class="text-muted">komplett neu planen</span>
 				</label>
 				<div class="flex-1"></div>
 				<button class="btn btn-ghost btn-xs" onclick={() => (proposal = null)}>schließen</button>
@@ -1064,7 +1062,7 @@
 			{/if}
 
 			{#if proposalByDay.length}
-				<div class="text-xs text-base-content/60">
+				<div class="text-xs text-muted">
 					In Anny zu buchen (die Zeiten enthalten Vor-/Nachlauf; im Kalender gestrichelt).
 					{#if !proposeKeepAssigned}
 						Die Vorschläge gehören zu einer <strong>gedachten</strong> Neuverteilung — die Vorplanung
@@ -1085,7 +1083,7 @@
 										<span class="tabular-nums">
 											{hhmm(minutesOfIso(s.from) ?? 0)}–{hhmm(minutesOfIso(s.until) ?? 0)}
 										</span>
-										<span class="text-base-content/50 tabular-nums">{s.seats} Plätze</span>
+										<span class="text-faint tabular-nums">{s.seats} Plätze</span>
 										{#each s.kinds ?? [] as k}
 											<span class="badge badge-xs {k === 'SEB' ? 'badge-info' : 'badge-error'}">
 												{k}
@@ -1101,7 +1099,7 @@
 
 			{#if proposal.newlyPlaced.length}
 				<div class="flex flex-wrap items-center gap-2 border-t border-info/20 pt-1.5 text-xs">
-					<span class="text-base-content/60">damit zusätzlich einplanbar:</span>
+					<span class="text-muted">damit zusätzlich einplanbar:</span>
 					{#each proposal.newlyPlaced as n}
 						<span
 							class="flex items-center gap-1 rounded border border-base-300 bg-base-100 px-2 py-0.5"
@@ -1110,7 +1108,7 @@
 								{n.examKind}
 							</span>
 							<span class="font-medium">{n.module}</span>
-							<span class="text-base-content/50 tabular-nums">
+							<span class="text-faint tabular-nums">
 								{n.expectedStudents} · {dayLabel(dateKeyOfIso(n.starttime) ?? '')}
 								{hhmm(minutesOfIso(n.starttime) ?? 0)}
 							</span>
@@ -1128,7 +1126,7 @@
 				<span class="font-medium">⏳ Gleicher-Slot-Gruppen noch nicht vollständig verbunden</span>
 				<span class="badge badge-warning badge-sm tabular-nums">{incompleteGroups.length}</span>
 			</div>
-			<div class="text-xs text-base-content/60">
+			<div class="text-xs text-muted">
 				Der „gleicher Slot"-Constraint wird automatisch übernommen, sobald <strong>alle</strong>
 				Mitglieder einer Gruppe mit einer ZPA-Prüfung verbunden sind — kein manuelles Übernehmen nötig.
 			</div>
@@ -1142,8 +1140,8 @@
 							<span class="badge badge-xs {m.examKind === 'SEB' ? 'badge-info' : 'badge-error'}">
 								{m.examKind}
 							</span>
-							<span class={m.connected ? '' : 'text-base-content/60'}>{m.module}</span>
-							{#if m.ancode}<span class="font-mono text-base-content/50 tabular-nums">
+							<span class={m.connected ? '' : 'text-muted'}>{m.module}</span>
+							{#if m.ancode}<span class="font-mono text-faint tabular-nums">
 									{m.ancode}
 								</span>{/if}
 						</span>
@@ -1172,7 +1170,7 @@
 								{e.examKind}
 							</span>
 							<span class="font-medium">{e.module}</span>
-							<span class="text-base-content/50">
+							<span class="text-faint">
 								· {examerDisplay(e)} · {e.expectedStudents}{#if e.programs?.length}
 									· {e.programs.join(', ')}{/if}
 							</span>
@@ -1184,7 +1182,7 @@
 
 		{#await data.calendar}
 			<div
-				class="flex items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-6 text-sm text-base-content/60"
+				class="flex items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-6 text-sm text-muted"
 			>
 				<span class="loading loading-spinner loading-sm"></span>
 				Kalender wird geladen (Übersicht &amp; Anny-Buchungen) …
@@ -1208,11 +1206,11 @@
 	</div>
 
 	{#if data.exams.length === 0}
-		<div class="text-sm text-base-content/50">Noch keine SEB/EXaHM-Vorplanungen angelegt.</div>
+		<div class="text-sm text-faint">Noch keine SEB/EXaHM-Vorplanungen angelegt.</div>
 	{:else}
 		<!-- Filter nach Studiengang -->
 		<div class="flex flex-wrap items-center gap-1">
-			<span class="mr-1 text-sm text-base-content/50">Studiengang:</span>
+			<span class="mr-1 text-sm text-faint">Studiengang:</span>
 			{#each programCounts as [prog, count]}
 				<button
 					class="badge gap-1 tabular-nums {selectedPrograms.includes(prog)
@@ -1272,7 +1270,7 @@
 							</td>
 							<td>
 								<div class="font-medium">{e.module}</div>
-								{#if e.notes}<div class="text-xs text-base-content/50">{e.notes}</div>{/if}
+								{#if e.notes}<div class="text-xs text-faint">{e.notes}</div>{/if}
 								{#if conBadges(e).length}
 									<div class="mt-1 flex flex-wrap gap-1">
 										{#each conBadges(e) as b}
@@ -1287,12 +1285,12 @@
 									{#each e.programs as p}
 										<span class="badge badge-ghost badge-xs">{p}</span>
 									{:else}
-										<span class="text-base-content/40">—</span>
+										<span class="text-faint">—</span>
 									{/each}
 								</div>
 							</td>
 							<td class="tabular-nums">{e.expectedStudents}</td>
-							<td class="tabular-nums text-base-content/70">{e.duration ?? '—'}</td>
+							<td class="tabular-nums text-muted">{e.duration ?? '—'}</td>
 							<td>
 								<div class="flex items-center gap-1">
 									{#if e.isFixed}
@@ -1319,19 +1317,19 @@
 									<select
 										class="select select-bordered select-xs {slotValue(e)
 											? ''
-											: 'select-warning text-warning'}"
+											: 'select-warning text-warning-ink'}"
 										value={slotValue(e)}
 										disabled={busy.has(e.id) || e.isFixed || page.data?.readOnly}
 										onchange={(ev) => setSlot(e, ev.currentTarget.value)}
 									>
-										<option value="" class="text-warning">— nicht zugeordnet</option>
+										<option value="" class="text-warning-ink">— nicht zugeordnet</option>
 										{#each data.slots as s}
 											<option value={s.starttime}>{slotLabel(s)}</option>
 										{/each}
 									</select>
 									{#if slotValue(e) && !e.isFixed}
 										<WriteButton
-											class="btn btn-ghost btn-xs text-error"
+											class="btn btn-ghost btn-xs text-error-ink"
 											title="Slot-Zuordnung aufheben"
 											disabled={busy.has(e.id)}
 											onclick={() => setSlot(e, '')}
@@ -1361,7 +1359,7 @@
 									Constraints
 								</button>
 								<button class="btn btn-ghost btn-xs" onclick={() => openEdit(e)}>Bearbeiten</button>
-								<WriteButton class="btn btn-ghost btn-xs text-error" onclick={() => del(e)}>
+								<WriteButton class="btn btn-ghost btn-xs text-error-ink" onclick={() => del(e)}>
 									Löschen
 								</WriteButton>
 							</td>
@@ -1382,7 +1380,7 @@
 			</h2>
 			<div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
 				<div class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Art</span>
+					<span class="text-xs font-medium text-muted">Art</span>
 					<div class="flex gap-4">
 						<label class="flex cursor-pointer items-center gap-2 text-sm">
 							<input
@@ -1408,13 +1406,11 @@
 				</div>
 				<div class="flex flex-col gap-1 sm:col-span-2">
 					<div class="flex items-baseline gap-2">
-						<span class="text-xs font-medium text-base-content/60">
-							Prüfender (Nachname, Vorname)
-						</span>
+						<span class="text-xs font-medium text-muted"> Prüfender (Nachname, Vorname) </span>
 						{#if selectedExamerLabel}
 							<span class="text-xs text-primary">✓ {selectedExamerLabel}</span>
 						{:else}
-							<span class="text-xs text-error">— noch keine/r gewählt</span>
+							<span class="text-xs text-error-ink">— noch keine/r gewählt</span>
 						{/if}
 					</div>
 					<input
@@ -1440,17 +1436,17 @@
 								<span>{o.label}</span>
 							</button>
 						{:else}
-							<div class="px-3 py-2 text-sm text-base-content/40">keine Treffer</div>
+							<div class="px-3 py-2 text-sm text-faint">keine Treffer</div>
 						{/each}
 					</div>
 				</div>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Modul</span>
+					<span class="text-xs font-medium text-muted">Modul</span>
 					<input type="text" class="input input-bordered input-sm" bind:value={editing.module} />
 				</label>
 				<div class="flex gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">erwartete Studis</span>
+						<span class="text-xs font-medium text-muted">erwartete Studis</span>
 						<input
 							type="number"
 							class="input input-bordered input-sm w-28"
@@ -1458,7 +1454,7 @@
 						/>
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Dauer (Min.)</span>
+						<span class="text-xs font-medium text-muted">Dauer (Min.)</span>
 						<input
 							type="number"
 							min="1"
@@ -1472,14 +1468,14 @@
 			</div>
 
 			<div class="mt-3 flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Studiengänge</span>
+				<span class="text-xs font-medium text-muted">Studiengänge</span>
 				<div
 					class="flex max-h-56 flex-col divide-y divide-base-200 overflow-y-auto rounded-lg border border-base-300"
 				>
 					{#each programGroups as g}
 						<div class="flex items-start gap-2 p-2">
 							<span
-								class="w-16 shrink-0 pt-0.5 text-[10px] font-medium tracking-wide text-base-content/50 uppercase"
+								class="w-16 shrink-0 pt-0.5 text-[10px] font-medium tracking-wide text-faint uppercase"
 							>
 								{g.label}
 							</span>
@@ -1502,7 +1498,7 @@
 			</div>
 
 			<label class="mt-3 flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">Notizen (optional)</span>
+				<span class="text-xs font-medium text-muted">Notizen (optional)</span>
 				<input type="text" class="input input-bordered input-sm" bind:value={editing.notes} />
 			</label>
 
@@ -1527,13 +1523,13 @@
 	<div class="modal modal-open">
 		<div class="modal-box max-w-2xl">
 			<h2 class="text-lg font-semibold">Ancode zuordnen</h2>
-			<p class="mt-1 text-sm text-base-content/60">
+			<p class="mt-1 text-sm text-muted">
 				{suggestFor.examKind} · {suggestFor.module} · {examerDisplay(suggestFor)}
 			</p>
 
 			{#if suggestGroup}
 				<div class="mt-2 rounded-lg border border-base-300 bg-base-200/40 p-2 text-sm">
-					<div class="mb-1 flex items-center gap-2 text-xs font-medium text-base-content/60">
+					<div class="mb-1 flex items-center gap-2 text-xs font-medium text-muted">
 						=Slot-Partner
 						{#if suggestGroup.complete}
 							<span class="badge badge-success badge-xs">vollständig — Constraint aktiv</span>
@@ -1551,10 +1547,10 @@
 									{m.examKind}
 								</span>
 								<span>{m.module}</span>
-								{#if m.ancode}<span class="font-mono text-base-content/50 tabular-nums">
+								{#if m.ancode}<span class="font-mono text-faint tabular-nums">
 										{m.ancode}
 									</span>{/if}
-								<span class="text-xs {m.connected ? 'text-success' : 'text-base-content/40'}">
+								<span class="text-xs {m.connected ? 'text-success-ink' : 'text-faint'}">
 									{m.connected
 										? 'Constraint aktiv'
 										: 'wird automatisch übernommen, sobald verbunden'}
@@ -1566,7 +1562,7 @@
 			{/if}
 
 			{#if suggestLoading}
-				<div class="mt-4 flex items-center gap-2 text-sm text-base-content/60">
+				<div class="mt-4 flex items-center gap-2 text-sm text-muted">
 					<span class="loading loading-spinner loading-sm"></span> lädt Vorschläge …
 				</div>
 			{:else}
@@ -1592,7 +1588,7 @@
 										<td class="tabular-nums font-medium">{s.ancode}</td>
 										<td>{s.module}</td>
 										<td class="text-sm">{s.mainExamer}</td>
-										<td class="text-sm text-base-content/70">{s.examType}</td>
+										<td class="text-sm text-muted">{s.examType}</td>
 										<td class="text-right">
 											<WriteButton
 												class="btn btn-primary btn-xs"
@@ -1608,7 +1604,7 @@
 						</table>
 					</div>
 				{:else}
-					<div class="mt-3 text-sm text-base-content/50">
+					<div class="mt-3 text-sm text-faint">
 						Keine Vorschläge — die ZPA-Prüfungsliste ist evtl. noch nicht importiert oder es gibt
 						keinen passenden Treffer. Du kannst den Ancode unten manuell eintragen.
 					</div>
@@ -1616,7 +1612,7 @@
 
 				<div class="mt-4 flex items-end gap-2 border-t border-base-300 pt-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Ancode manuell</span>
+						<span class="text-xs font-medium text-muted">Ancode manuell</span>
 						<input
 							type="number"
 							class="input input-bordered input-sm w-32"
@@ -1648,17 +1644,17 @@
 	<div class="modal modal-open">
 		<div class="modal-box max-w-2xl">
 			<h2 class="text-lg font-semibold">Constraints — {conEditing.module}</h2>
-			<p class="mt-1 text-sm text-base-content/60">
+			<p class="mt-1 text-sm text-muted">
 				{conEditing.examKind} · {examerDisplay(conEditing)}
 			</p>
-			<div class="mt-1 text-xs text-base-content/50">
+			<div class="mt-1 text-xs text-faint">
 				Constraints werden beim Verknüpfen mit der ZPA-Prüfung automatisch übernommen.
 			</div>
 
 			<!-- Raum-Einschränkung (für Pre-Exams nur allowedRooms + Vor-/Nachlauf relevant) -->
 			<div class="mt-3 flex flex-col gap-2 rounded-lg border border-base-300 p-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">
+					<span class="text-xs font-medium text-muted">
 						erlaubte Räume (Komma-getrennt, leer = keine Einschränkung)
 					</span>
 					<input
@@ -1671,7 +1667,7 @@
 				<!-- Vor-/Nachlauf für die Raumbelegung; leer = Standard 30 Min (EXaHM/SEB-Vorplanung). -->
 				<div class="flex flex-wrap items-end gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Vorlauf (Min.)</span>
+						<span class="text-xs font-medium text-muted">Vorlauf (Min.)</span>
 						<input
 							type="number"
 							class="input input-bordered input-sm w-28"
@@ -1681,7 +1677,7 @@
 						/>
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Nachlauf (Min.)</span>
+						<span class="text-xs font-medium text-muted">Nachlauf (Min.)</span>
 						<input
 							type="number"
 							class="input input-bordered input-sm w-28"
@@ -1690,13 +1686,13 @@
 							title="Gesamter Nachlauf nach der Prüfung (ersetzt Standard 30 Min); leer = 30"
 						/>
 					</label>
-					<span class="pb-2 text-xs text-base-content/40">leer = Standard 30 Min.</span>
+					<span class="pb-2 text-xs text-faint">leer = Standard 30 Min.</span>
 				</div>
 			</div>
 
 			<!-- sameSlot: andere Preplan-Prüfungen -->
 			<div class="mt-3 flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">
+				<span class="text-xs font-medium text-muted">
 					gleicher Slot wie (andere Vorplanungs-Prüfungen)
 				</span>
 				<div
@@ -1714,19 +1710,19 @@
 								{o.examKind}
 							</span>
 							<span>{o.module}</span>
-							<span class="text-base-content/40">· {examerDisplay(o)}</span>
+							<span class="text-faint">· {examerDisplay(o)}</span>
 						</label>
 					{:else}
-						<span class="text-sm text-base-content/40">— keine weiteren Prüfungen</span>
+						<span class="text-sm text-faint">— keine weiteren Prüfungen</span>
 					{/each}
 				</div>
 			</div>
 
 			<!-- notSameSlot: Konfliktpartner („nicht gleichzeitig") -->
 			<div class="mt-3 flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">
+				<span class="text-xs font-medium text-muted">
 					nicht gleichzeitig wie (Konfliktpartner)
-					<span class="text-base-content/40">— wird sofort gespeichert</span>
+					<span class="text-faint">— wird sofort gespeichert</span>
 				</span>
 				<div
 					class="flex max-h-40 flex-col gap-1 overflow-y-auto rounded-lg border border-base-300 p-2"
@@ -1743,22 +1739,20 @@
 								{o.examKind}
 							</span>
 							<span>{o.module}</span>
-							<span class="text-base-content/40">· {examerDisplay(o)}</span>
-							<span class="text-base-content/40">· {(o.programs ?? []).join(', ')}</span>
+							<span class="text-faint">· {examerDisplay(o)}</span>
+							<span class="text-faint">· {(o.programs ?? []).join(', ')}</span>
 						</label>
 					{:else}
-						<span class="text-sm text-base-content/40">
-							— keine Prüfungen mit gemeinsamem Studiengang
-						</span>
+						<span class="text-sm text-faint"> — keine Prüfungen mit gemeinsamem Studiengang </span>
 					{/each}
 				</div>
 			</div>
 
 			<!-- canShareSlot: „darf zusammen mit" -->
 			<div class="mt-3 flex flex-col gap-1">
-				<span class="text-xs font-medium text-base-content/60">
+				<span class="text-xs font-medium text-muted">
 					darf zusammen mit (gemeinsamer Slot erlaubt)
-					<span class="text-base-content/40">— wird sofort gespeichert</span>
+					<span class="text-faint">— wird sofort gespeichert</span>
 				</span>
 				<div
 					class="flex max-h-40 flex-col gap-1 overflow-y-auto rounded-lg border border-base-300 p-2"
@@ -1775,10 +1769,10 @@
 								{o.examKind}
 							</span>
 							<span>{o.module}</span>
-							<span class="text-base-content/40">· {examerDisplay(o)}</span>
+							<span class="text-faint">· {examerDisplay(o)}</span>
 						</label>
 					{:else}
-						<span class="text-sm text-base-content/40">— keine weiteren Prüfungen</span>
+						<span class="text-sm text-faint">— keine weiteren Prüfungen</span>
 					{/each}
 				</div>
 			</div>

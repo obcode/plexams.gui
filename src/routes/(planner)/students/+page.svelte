@@ -52,7 +52,7 @@
 			<span class="badge badge-primary badge-lg tabular-nums">{students.length}</span>
 		{/if}
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Suche nach Studierenden, die in diesem Semester zu Prüfungen angemeldet sind, um ihre
 		Anmeldungen,
 		<Term id="konflikt">Konflikte</Term> und Nachteilsausgleiche einzusehen. Die Angaben stammen aus den
@@ -70,9 +70,7 @@
 		<button class="btn btn-primary btn-sm" disabled={loading || !q.trim()} onclick={search}>
 			{loading ? 'sucht …' : 'Suchen'}
 		</button>
-		<span class="text-xs text-base-content/40">
-			reine Ziffern = Matrikelnummer, sonst Name (Regex)
-		</span>
+		<span class="text-xs text-faint"> reine Ziffern = Matrikelnummer, sonst Name (Regex) </span>
 	</div>
 
 	{#if error}
@@ -80,7 +78,7 @@
 	{/if}
 
 	{#if searched && students.length === 0 && !error}
-		<div class="p-6 text-center text-sm text-base-content/50">Keine Treffer.</div>
+		<div class="p-6 text-center text-sm text-faint">Keine Treffer.</div>
 	{/if}
 
 	<div class="flex flex-col gap-1.5">
@@ -95,10 +93,10 @@
 								NTA
 							</span>{/if}
 					</div>
-					<div class="text-sm text-base-content/70">
+					<div class="text-sm text-muted">
 						{s.program}{s.group ? ` · ${s.group}` : ''}
 						{#if s.zpaStudent?.email}
-							· <span class="text-base-content/50">{s.zpaStudent.email}</span>
+							· <span class="text-faint">{s.zpaStudent.email}</span>
 						{/if}
 					</div>
 					{#if s.nta}
@@ -109,7 +107,7 @@
 							{#if s.nta.needsRoomAlone}<span class="badge badge-warning badge-sm">
 									Einzelraum
 								</span>{/if}
-							{#if s.nta.compensation}<span class="text-base-content/60">
+							{#if s.nta.compensation}<span class="text-muted">
 									{s.nta.compensation}
 								</span>{/if}
 						</div>
@@ -118,7 +116,7 @@
 
 				<!-- Anmeldungen -->
 				<div class="min-w-0 flex-1">
-					<div class="mb-1 text-xs font-medium text-base-content/50">
+					<div class="mb-1 text-xs font-medium text-faint">
 						Anmeldungen ({(s.regsWithProgram ?? s.zpaAncodes ?? []).length})
 					</div>
 					{#if (s.regsWithProgram ?? []).length}
@@ -139,9 +137,9 @@
 									{/if}
 									{#if info}
 										<span>{info.module}</span>
-										<span class="text-base-content/50">· {info.mainExamer}</span>
+										<span class="text-faint">· {info.mainExamer}</span>
 									{:else}
-										<span class="text-base-content/30">— Modul unbekannt</span>
+										<span class="text-faint">— Modul unbekannt</span>
 									{/if}
 								</div>
 							{/each}
@@ -151,7 +149,7 @@
 							{#each s.zpaAncodes ?? [] as a}
 								<span class="badge badge-ghost badge-sm tabular-nums">{a}</span>
 							{:else}
-								<span class="text-base-content/40">—</span>
+								<span class="text-faint">—</span>
 							{/each}
 						</div>
 					{/if}

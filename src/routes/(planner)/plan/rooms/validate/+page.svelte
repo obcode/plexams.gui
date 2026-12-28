@@ -92,7 +92,7 @@
 			<div class="alert alert-error py-2 text-sm"><span>{loadErr}</span></div>
 		{/if}
 		{#if waivers.length === 0}
-			<div class="text-sm text-base-content/50">keine akzeptierten Verzichte</div>
+			<div class="text-sm text-faint">keine akzeptierten Verzichte</div>
 		{:else}
 			<div class="flex flex-col gap-1">
 				{#each waivers as w}
@@ -101,7 +101,7 @@
 					>
 						<span class="badge badge-outline badge-xs">Prüfung {w.ancode}</span>
 						<span class="badge badge-outline badge-xs">MtkNr {w.mtknr}</span>
-						<span class="min-w-0 flex-1 break-words text-base-content/70">{w.reason}</span>
+						<span class="min-w-0 flex-1 break-words text-muted">{w.reason}</span>
 						<WriteButton
 							class="btn btn-ghost btn-xs"
 							disabled={removeBusy === `${w.mtknr}-${w.ancode}`}
@@ -113,7 +113,7 @@
 				{/each}
 			</div>
 		{/if}
-		<div class="mt-2 text-xs text-base-content/50">
+		<div class="mt-2 text-xs text-faint">
 			Hat jemand mit Anspruch auf einen eigenen Raum darauf verzichtet, kannst du das beim
 			zugehörigen Fehler oben mit „Verzicht akzeptieren" und einer Begründung festhalten. Aus dem
 			Fehler wird dann eine Info, und die Begründung steht in der E-Mail an die betroffene Person.

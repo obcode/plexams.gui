@@ -57,7 +57,7 @@
 					onchange={(e) => (chosenDay = e.currentTarget.value)}
 				/>
 				{#if isDefault}
-					<span class="text-xs text-base-content/50">Standard: eine Woche ab heute</span>
+					<span class="text-xs text-faint">Standard: eine Woche ab heute</span>
 				{:else}
 					<button class="btn btn-ghost btn-xs" onclick={() => (chosenDay = null)}>
 						zurück auf {formatDateInput(defaultDay) || 'Standard'}

@@ -316,7 +316,7 @@
 		<!-- Prüfung -->
 		<div class="text-sm font-medium">
 			{exam.ancode}. {exam.module}
-			<span class="font-normal text-base-content/50">· {exam.mainExamer}</span>
+			<span class="font-normal text-faint">· {exam.mainExamer}</span>
 		</div>
 
 		<!-- Kennzahlen -->
@@ -371,7 +371,7 @@
 							<span class="flex flex-wrap items-center gap-1">
 								<span class="font-medium">{room.room.name}</span>
 								{#if room.room.name != 'ONLINE'}
-									<span class="text-base-content/60">
+									<span class="text-muted">
 										({room.studentsInRoom.length}/{room.room.seats})
 									</span>
 									{#if room.bufferSeats > 0}
@@ -410,7 +410,7 @@
 				{/each}
 			</div>
 		{:else}
-			<div class="text-sm text-error">kein Raum!</div>
+			<div class="text-sm text-error-ink">kein Raum!</div>
 		{/if}
 
 		<!-- Raum vorplanen (von Hand zuordnen; belegte Räume als Reserve mitnutzbar) -->
@@ -436,7 +436,7 @@
 									</select>
 								{:else}
 									<label class="flex items-center gap-1" title="leer = Raum normal füllen">
-										<span class="text-xs text-base-content/60">Plätze</span>
+										<span class="text-xs text-muted">Plätze</span>
 										<input
 											type="text"
 											inputmode="numeric"
@@ -456,9 +456,9 @@
 							</button>
 						</div>
 						{#if loadingRooms}
-							<div class="text-xs text-base-content/50">lädt…</div>
+							<div class="text-xs text-faint">lädt…</div>
 						{:else if pickerCandidates.length === 0}
-							<div class="text-xs text-base-content/50">keine passenden Räume im Slot</div>
+							<div class="text-xs text-faint">keine passenden Räume im Slot</div>
 						{:else}
 							<div class="flex max-h-56 flex-col gap-1 overflow-y-auto">
 								{#each pickerCandidates as c}
@@ -471,7 +471,7 @@
 									>
 										<div class="flex w-full flex-wrap items-center gap-1">
 											<span class="font-medium">{c.roomName}</span>
-											<span class={c.full ? 'text-error' : 'text-base-content/60'}>
+											<span class={c.full ? 'text-error-ink' : 'text-muted'}>
 												{c.freeSeats} von {c.seats} frei
 											</span>
 											{#if c.exahm}<span class="badge badge-info badge-xs">EXaHM</span>{/if}
@@ -479,13 +479,13 @@
 											{#if c.lab}<span class="badge badge-warning badge-xs">Labor</span>{/if}
 											{#if c.handicap}<span class="badge badge-neutral badge-xs">NTA</span>{/if}
 											{#if c.dimReason}
-												<span class="ml-auto text-warning">⚠ {c.dimReason}</span>
+												<span class="ml-auto text-warning-ink">⚠ {c.dimReason}</span>
 											{:else if c.full}
-												<span class="ml-auto text-error">kein Platz frei</span>
+												<span class="ml-auto text-error-ink">kein Platz frei</span>
 											{/if}
 										</div>
 										{#if c.usedBy && c.usedBy.length}
-											<div class="text-base-content/50">
+											<div class="text-faint">
 												belegt von: {#each c.usedBy as u, i}{u.ancode}. {u.module} ({u.examer}), {u.studentCount}
 													Stud.{i < c.usedBy.length - 1 ? '; ' : ''}{/each}
 											</div>
@@ -494,20 +494,17 @@
 								{/each}
 							</div>
 						{/if}
-						<div class="text-[10px] text-base-content/40">
+						<div class="text-[10px] text-faint">
 							Nach dem Vorplanen ggf. „Räume für Prüfungen zuordnen", damit es wirksam wird.
 						</div>
 					</div>
 				{:else}
-					<button
-						class="btn btn-ghost btn-xs self-start text-xs text-base-content/60"
-						onclick={openPicker}
-					>
+					<button class="btn btn-ghost btn-xs self-start text-xs text-muted" onclick={openPicker}>
 						➕ Raum vorplanen
 					</button>
 				{/if}
 				{#if pickError}
-					<div class="text-xs text-error">{pickError}</div>
+					<div class="text-xs text-error-ink">{pickError}</div>
 				{/if}
 			</div>
 		{/if}
@@ -519,12 +516,12 @@
 					<div class="rounded border border-base-300 px-2 py-1 text-xs">
 						<div class="flex items-center gap-1">
 							<span class="font-medium">{nta.name}</span>
-							<span class="font-mono text-base-content/50">{nta.mtknr}</span>
+							<span class="font-mono text-faint">{nta.mtknr}</span>
 							{#if nta.needsRoomAlone}<span class="badge badge-error badge-sm">
 									eigener Raum
 								</span>{/if}
 						</div>
-						<div class="text-base-content/60">{nta.compensation}</div>
+						<div class="text-muted">{nta.compensation}</div>
 						<div class="mt-1 flex items-center gap-2">
 							<span class="tabular-nums">+{nta.deltaDurationPercent}%</span>
 							<progress

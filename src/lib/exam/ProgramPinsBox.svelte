@@ -44,11 +44,11 @@
 </script>
 
 {#if pinsError}
-	<p class="text-sm text-warning">{pinsError}</p>
+	<p class="text-sm text-warning-ink">{pinsError}</p>
 {:else if pins.length}
 	<div class="flex flex-col gap-2 rounded-lg border border-base-300 bg-base-100 p-4">
 		<h2 class="font-semibold">Studiengänge festhalten</h2>
-		<p class="text-xs text-base-content/60">
+		<p class="text-xs text-muted">
 			Sind die Termine eines gemeinsamen Studiengangs mit den anderen Fakultäten abgestimmt, halte
 			ihn hier fest. Dann lässt „Terminplan generieren“, auch mit „bestehenden Plan nur verbessern“,
 			alle <strong>unsere</strong> Prüfungen an ihrem Termin, die Studierende dieses Studiengangs schreiben,
@@ -71,7 +71,7 @@
 							<span class="badge badge-ghost badge-sm">{pin.jointFaculty}</span>
 						{/if}
 					</label>
-					<span class="text-sm text-base-content/70">
+					<span class="text-sm text-muted">
 						{#if pin.ancodes.length === 0}
 							keine unserer Prüfungen
 						{:else}
@@ -88,7 +88,7 @@
 					{/if}
 					{#if pin.ancodes.length}
 						<details class="w-full sm:w-auto">
-							<summary class="cursor-pointer text-xs text-base-content/50">welche?</summary>
+							<summary class="cursor-pointer text-xs text-faint">welche?</summary>
 							<div class="mt-1 flex flex-wrap gap-1">
 								{#each pin.ancodes as a}
 									<a
@@ -104,6 +104,6 @@
 				</li>
 			{/each}
 		</ul>
-		{#if error}<p class="text-sm text-error">{error}</p>{/if}
+		{#if error}<p class="text-sm text-error-ink">{error}</p>{/if}
 	</div>
 {/if}

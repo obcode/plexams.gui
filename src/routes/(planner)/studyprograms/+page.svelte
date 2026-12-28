@@ -223,14 +223,14 @@
 		{#if missingName > 0}
 			<span class="badge badge-warning badge-lg tabular-nums">{missingName} ohne Name</span>
 		{/if}
-		<span class="text-sm text-base-content/50">global, semesterübergreifend</span>
+		<span class="text-sm text-faint">global, semesterübergreifend</span>
 		<div class="flex-1"></div>
 		<WriteButton class="btn btn-outline btn-sm" disabled={seeding} onclick={seed}>
 			{seeding ? 'füllt …' : 'fehlende aus Config anlegen'}
 		</WriteButton>
 		<button class="btn btn-primary btn-sm" onclick={openAdd}>+ Studiengang</button>
 	</div>
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Die Studiengänge, deren Prüfungen und Anmeldungen Plexams kennt, mit ihrem Kürzel. Über das
 		Kürzel ordnet Plexams die <Term id="sammelliste">Sammellisten</Term> aus Primuss und die Nachteilsausgleiche
 		zu. Kommt ein neuer Studiengang hinzu, lege ihn hier mit Kürzel und Namen an; Studiengänge „ohne Name"
@@ -245,7 +245,7 @@
 	{/if}
 
 	{#if data.programs.length === 0}
-		<div class="text-sm text-base-content/50">
+		<div class="text-sm text-faint">
 			Noch keine Studiengänge — „fehlende aus Config anlegen" füllt sie aus der Config.
 		</div>
 	{:else}
@@ -284,7 +284,7 @@
 										{#if (p.name ?? '').trim()}
 											{p.name}
 										{:else}
-											<span class="text-warning">— Name fehlt</span>
+											<span class="text-warning-ink">— Name fehlt</span>
 										{/if}
 										{#if p.retired}
 											<span
@@ -311,7 +311,7 @@
 											</span>
 										{/if}
 									</td>
-									<td class="text-sm text-base-content/70">{p.degree || '—'}</td>
+									<td class="text-sm text-muted">{p.degree || '—'}</td>
 									<td>
 										<input
 											type="checkbox"
@@ -325,7 +325,7 @@
 										<button class="btn btn-ghost btn-xs" onclick={() => openEdit(p)}>
 											Bearbeiten
 										</button>
-										<WriteButton class="btn btn-ghost btn-xs text-error" onclick={() => del(p)}>
+										<WriteButton class="btn btn-ghost btn-xs text-error-ink" onclick={() => del(p)}>
 											Löschen
 										</WriteButton>
 									</td>
@@ -348,7 +348,7 @@
 			</h2>
 			<div class="mt-3 flex flex-col gap-3">
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Kürzel</span>
+					<span class="text-xs font-medium text-muted">Kürzel</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm w-32 font-mono"
@@ -357,15 +357,15 @@
 						placeholder={editing.category === 'fk07' ? 'z. B. IF' : ''}
 					/>
 					{#if shortnameHint}
-						<span class="text-xs text-warning">{shortnameHint}</span>
+						<span class="text-xs text-warning-ink">{shortnameHint}</span>
 					{/if}
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Name</span>
+					<span class="text-xs font-medium text-muted">Name</span>
 					<input type="text" class="input input-bordered input-sm" bind:value={editing.name} />
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Abschluss (optional)</span>
+					<span class="text-xs font-medium text-muted">Abschluss (optional)</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm w-40"
@@ -374,14 +374,14 @@
 					/>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">ZPA-Code (optional)</span>
+					<span class="text-xs font-medium text-muted">ZPA-Code (optional)</span>
 					<input
 						type="text"
 						class="input input-bordered input-sm w-40 font-mono"
 						bind:value={editing.zpaCode}
 						placeholder="leer = wie Kürzel"
 					/>
-					<span class="text-xs text-base-content/40">
+					<span class="text-xs text-faint">
 						Das Kürzel ist zweistellig (z. B. <span class="font-mono">IF</span>,
 						<span class="font-mono">DC</span>) und trägt den Abschluss nur, wo sich zwei
 						Studiengänge die Buchstaben teilen — so wie ZPA die Gruppen benennt:
@@ -392,7 +392,7 @@
 					</span>
 				</label>
 				<label class="flex flex-col gap-1">
-					<span class="text-xs font-medium text-base-content/60">Kategorie</span>
+					<span class="text-xs font-medium text-muted">Kategorie</span>
 					<select class="select select-bordered select-sm w-40" bind:value={editing.category}>
 						<option value="fk07">FK07</option>
 						<option value="joint">Gemeinsamer Studiengang</option>
@@ -401,14 +401,14 @@
 				</label>
 				{#if editing.category === 'joint'}
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Studienfakultät</span>
+						<span class="text-xs font-medium text-muted">Studienfakultät</span>
 						<input
 							type="text"
 							class="input input-bordered input-sm w-40"
 							bind:value={editing.jointFaculty}
 							placeholder="z. B. MUC.DAI"
 						/>
-						<span class="text-xs text-base-content/40">
+						<span class="text-xs text-faint">
 							gemeinsame Studienfakultät (z. B. MUC.DAI, MUC.HEALTH)
 						</span>
 					</label>
@@ -419,25 +419,21 @@
 				</label>
 				{#if editing.category !== 'fk07'}
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">
-							Basis-Ancode (externe Prüfungen)
-						</span>
+						<span class="text-xs font-medium text-muted"> Basis-Ancode (externe Prüfungen) </span>
 						<input
 							type="number"
 							class="input input-bordered input-sm w-40"
 							bind:value={editing.externalExamsBase}
 							placeholder="z. B. 9000"
 						/>
-						<span class="text-xs text-base-content/40">
-							lokaler ZPA-Ancode = Basis + Primuss-Ancode
-						</span>
+						<span class="text-xs text-faint"> lokaler ZPA-Ancode = Basis + Primuss-Ancode </span>
 					</label>
 				{/if}
 				{#if editing.category === 'fk07'}
 					<label class="flex cursor-pointer items-center gap-2">
 						<input type="checkbox" class="checkbox checkbox-sm" bind:checked={editing.retired} />
 						<span>
-							ausgelaufenes Programm <span class="text-base-content/50">(altes oldprogram)</span>
+							ausgelaufenes Programm <span class="text-faint">(altes oldprogram)</span>
 						</span>
 					</label>
 				{/if}

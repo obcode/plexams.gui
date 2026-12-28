@@ -241,7 +241,7 @@ Aktionen (z. B. die Rückmeldefrist)
 		<div class="min-w-0">
 			<div class="font-medium">{title}</div>
 			{#if description}
-				<div class="text-xs text-base-content/50">{description}</div>
+				<div class="text-xs text-faint">{description}</div>
 			{/if}
 		</div>
 		<div class="flex items-center gap-2">
@@ -279,16 +279,16 @@ Aktionen (z. B. die Rückmeldefrist)
 		<div class="mx-1 h-6 w-px bg-base-300"></div>
 
 		{#if hideRealSend}
-			<span class="text-xs text-base-content/60">{hideRealSendHint}</span>
+			<span class="text-xs text-muted">{hideRealSendHint}</span>
 		{:else if alreadySent}
-			<span class="text-xs text-base-content/60">
+			<span class="text-xs text-muted">
 				bereits gesendet — zum erneuten Senden das Häkchen auf der <a class="link" href="/">
 					Startseite
 				</a> zurücksetzen
 			</span>
 		{:else if confirming}
 			<div class="flex items-center gap-2 rounded-lg bg-error/10 px-2 py-1" transition:slide>
-				<span class="text-xs font-medium text-error">{confirmText}</span>
+				<span class="text-xs font-medium text-error-ink">{confirmText}</span>
 				<button class="btn btn-error btn-xs" disabled={running} onclick={() => start(true)}>
 					Ja, senden
 				</button>
@@ -326,7 +326,7 @@ Aktionen (z. B. die Rückmeldefrist)
 	{#if lines.length || current}
 		<div>
 			<button
-				class="btn btn-ghost btn-xs gap-1 px-1 text-base-content/60"
+				class="btn btn-ghost btn-xs gap-1 px-1 text-muted"
 				onclick={() => (showTerminal = !showTerminal)}
 			>
 				{showTerminal ? '▾' : '▸'} Terminal-Ausgabe ({lines.length})

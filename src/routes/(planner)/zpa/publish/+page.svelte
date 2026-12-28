@@ -111,7 +111,7 @@
 		<div class="flex flex-col gap-3">
 			<div class="flex flex-wrap items-baseline gap-2">
 				<h2 class="text-xl font-semibold">Datenabgleich</h2>
-				<span class="text-sm text-base-content/60">
+				<span class="text-sm text-muted">
 					alles auf einmal laden, wie es Plexams jede Nacht selbst tut
 				</span>
 			</div>
@@ -132,7 +132,7 @@
 	<div class="flex flex-col gap-3">
 		<div class="flex flex-wrap items-baseline gap-2">
 			<h2 class="text-xl font-semibold">ZPA-Validierung</h2>
-			<span class="text-sm text-base-content/60">
+			<span class="text-sm text-muted">
 				vergleicht Termine, Räume und Aufsichten im ZPA mit dem Plan in Plexams; startet nur auf
 				Klick und hat eine eigene Ampel oben in der Leiste
 			</span>
@@ -144,7 +144,7 @@
 		<!-- Downloads -->
 		<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 			<div class="flex items-center gap-2">
-				<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-info/15 text-info">
+				<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-info/15 text-info-ink">
 					<svg
 						class="h-4 w-4"
 						fill="none"
@@ -174,7 +174,7 @@
 		<div class="flex flex-col gap-3 rounded-lg border border-base-300 bg-base-100 p-4">
 			<div class="flex items-center gap-2">
 				<span
-					class="flex h-8 w-8 items-center justify-center rounded-lg bg-success/15 text-success"
+					class="flex h-8 w-8 items-center justify-center rounded-lg bg-success/15 text-success-ink"
 				>
 					<svg
 						class="h-4 w-4"
@@ -208,13 +208,11 @@
 	<div class="flex flex-col gap-3">
 		<div class="flex flex-wrap items-baseline gap-2">
 			<h2 class="text-xl font-semibold">Verlauf</h2>
-			<span class="text-sm text-base-content/60">
-				wann zuletzt was geladen oder übertragen wurde
-			</span>
+			<span class="text-sm text-muted"> wann zuletzt was geladen oder übertragen wurde </span>
 			<button class="btn btn-ghost btn-xs" onclick={refreshLog}>↻ neu laden</button>
 		</div>
 		{#await data.syncLog}
-			<div class="flex items-center gap-2 text-sm text-base-content/50">
+			<div class="flex items-center gap-2 text-sm text-faint">
 				<span class="loading loading-spinner loading-sm"></span> lädt …
 			</div>
 		{:then entries}

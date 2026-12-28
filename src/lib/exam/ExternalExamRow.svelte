@@ -98,7 +98,7 @@
 	<td class="align-top font-mono tabular-nums">
 		{exam.ancode ?? '—'}
 		{#if exam.primussAncode != null}
-			<div class="text-xs text-base-content/50">P {exam.primussAncode}</div>
+			<div class="text-xs text-faint">P {exam.primussAncode}</div>
 		{/if}
 	</td>
 	<td class="align-top">
@@ -121,7 +121,7 @@
 			{/if}
 		</div>
 	</td>
-	<td class="align-top text-sm text-base-content/70">{exam.examType}</td>
+	<td class="align-top text-sm text-muted">{exam.examType}</td>
 	<td class="align-top">
 		<div class="flex flex-wrap items-center gap-2">
 			{#if hasTime}
@@ -146,6 +146,6 @@
 				</span>
 			{/if}
 		</div>
-		{#if error}<div class="mt-1 text-xs text-error">{error}</div>{/if}
+		{#if error}<div class="mt-1 text-xs text-error-ink">{error}</div>{/if}
 	</td>
 </tr>

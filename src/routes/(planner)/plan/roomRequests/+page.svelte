@@ -403,7 +403,7 @@
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Raum-Anfragen (Gebäudemanagement)</h1>
 		<span class="badge badge-primary badge-lg tabular-nums">{data.roomRequests.length}</span>
-		<span class="text-sm text-base-content/60">
+		<span class="text-sm text-muted">
 			{approvedCount} genehmigt · {pendingCount} offen
 		</span>
 		<div class="flex-1"></div>
@@ -420,23 +420,20 @@
 		</div>
 	</div>
 
-	<p class="max-w-3xl text-sm text-base-content/70">
+	<p class="max-w-3xl text-sm text-muted">
 		Große Räume wie der Rote Würfel gehören nicht der Fakultät; sie müssen für die Prüfungszeiten
 		beim Gebäudemanagement angefragt werden. Dran ist das, sobald der Terminplan steht. Der
 		Probelauf zeigt, welche dieser Räume für welche Prüfungen nötig wären; „Übernehmen“ legt daraus
 		die Anfragen an, „E-Mail senden“ schickt sie ans Gebäudemanagement. Kommt die Zusage, trägst du
 		sie unter „Bestehende Anfragen“ ein. Ändert sich danach etwas, schickt eine Änderungsmail nur
 		die Unterschiede. Danach geht es weiter mit „Räume generieren“.
-		<a
-			class="link link-hover whitespace-nowrap text-base-content/50"
-			href="/hilfe#schritt-roomRequestsSent"
-		>
+		<a class="link link-hover whitespace-nowrap text-faint" href="/hilfe#schritt-roomRequestsSent">
 			Mehr dazu in der Hilfe →
 		</a>
 	</p>
 
 	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			📄 Als CSV exportieren / importieren
 		</summary>
 		<div class="mt-2">
@@ -453,7 +450,7 @@
 
 	<!-- ===================== Probelauf ===================== -->
 	{#if section === 'preview'}
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			Der Probelauf speichert nichts: Er zeigt, welche Räume des Gebäudemanagements für welche
 			Prüfungen angefragt würden. „Übernehmen“ legt daraus die Anfragen an und ersetzt dabei alle
 			bestehenden; eingetragene Genehmigungen gehen verloren (davor wird gefragt). Angefragt wird ab
@@ -466,7 +463,7 @@
 				↻ Vorschau {preview ? 'neu laden' : 'laden'}
 			</button>
 			{#if preview}
-				<span class="text-sm text-base-content/60">
+				<span class="text-sm text-muted">
 					{preview.length} Anfragen (Raum und Termin)
 				</span>
 				<div class="flex-1"></div>
@@ -493,7 +490,7 @@
 
 		{#if preview}
 			{#if !preview.length}
-				<div class="text-base-content/50">Keine Anfragen im Probelauf.</div>
+				<div class="text-faint">Keine Anfragen im Probelauf.</div>
 			{:else}
 				<div class="overflow-x-auto rounded-lg border border-base-300">
 					<table class="table table-zebra table-sm">
@@ -536,7 +533,7 @@
 									</td>
 									<td
 										class="text-right tabular-nums {p.students > p.seats
-											? 'font-semibold text-error'
+											? 'font-semibold text-error-ink'
 											: ''}"
 									>
 										{p.students} / {p.seats}
@@ -545,7 +542,7 @@
 										{#if p.exam}
 											<span class="font-medium tabular-nums">{p.exam.ancode}</span>
 											{p.exam.zpaExam.module}
-											<span class="text-base-content/50">· {p.exam.zpaExam.mainExamer}</span>
+											<span class="text-faint">· {p.exam.zpaExam.mainExamer}</span>
 											{#if p.exam.ntas && p.exam.ntas.length}
 												<span class="badge badge-warning badge-sm ml-1">
 													{p.exam.ntas.length} NTA
@@ -558,15 +555,13 @@
 									<tr>
 										<td></td>
 										<td colspan="5" class="bg-base-200/40">
-											<div class="py-1 text-xs text-base-content/60">
-												Weitere Prüfungen zur selben Zeit:
-											</div>
+											<div class="py-1 text-xs text-muted">Weitere Prüfungen zur selben Zeit:</div>
 											<div class="flex flex-col gap-1 pb-2">
 												{#each p.simultaneousExams as se}
 													<div class="text-sm">
 														<span class="font-medium tabular-nums">{se.ancode}</span>
 														{se.zpaExam.module}
-														<span class="text-base-content/50">
+														<span class="text-faint">
 															· {se.zpaExam.mainExamer} · {se.studentRegsCount} Anm.
 														</span>
 													</div>
@@ -581,7 +576,7 @@
 				</div>
 			{/if}
 		{:else if !previewLoading}
-			<div class="text-base-content/50">Noch keine Vorschau geladen.</div>
+			<div class="text-faint">Noch keine Vorschau geladen.</div>
 		{/if}
 
 		<!-- ===================== Bestehende Anfragen ===================== -->
@@ -607,7 +602,7 @@
 			<div class="flex-1"></div>
 			<button class="btn btn-primary btn-sm gap-2" onclick={openAdd}>+ Anfrage hinzufügen</button>
 		</div>
-		<p class="text-xs text-base-content/50">
+		<p class="text-xs text-faint">
 			Eine inaktive Anfrage (z. B. nach einer Absage) verwendet „Räume generieren“ nicht mehr; die
 			Räume dann neu generieren.
 		</p>
@@ -615,7 +610,7 @@
 		<details class="rounded-lg border border-base-300 bg-base-100 p-3">
 			<summary class="cursor-pointer text-sm font-medium">Zeiten neu berechnen</summary>
 			<div class="mt-2 flex flex-col gap-3">
-				<p class="max-w-3xl text-xs text-base-content/60">
+				<p class="max-w-3xl text-xs text-muted">
 					Wendet die aktuelle Zeitregel auf die schon angelegten Anfragen an: ab 15 Minuten vor
 					Prüfungsbeginn bis 15 Minuten vor dem nächsten Slot, länger, wenn die Prüfung oder ein NTA
 					im Raum länger schreibt. NTAs mit eigenem Raum zählen nicht. Räume, Termine und
@@ -628,7 +623,7 @@
 						↻ Vorschau {timeChanges ? 'neu laden' : 'laden'}
 					</button>
 					{#if timeChanges && timeChanges.length}
-						<span class="text-sm text-base-content/60">
+						<span class="text-sm text-muted">
 							{timeChanges.length} Anfragen würden verlängert{tcApprovedCount
 								? `, ${tcApprovedCount} davon sind genehmigt`
 								: ''}
@@ -651,7 +646,7 @@
 					<div class="alert alert-success py-2 text-sm"><span>{tcMsg}</span></div>
 				{/if}
 				{#if timeChanges && !timeChanges.length}
-					<div class="text-sm text-base-content/50">Alle Zeiten sind schon aktuell.</div>
+					<div class="text-sm text-faint">Alle Zeiten sind schon aktuell.</div>
 				{:else if timeChanges}
 					<div class="max-h-96 overflow-auto rounded-lg border border-base-300">
 						<table class="table table-zebra table-sm">
@@ -670,13 +665,13 @@
 									<tr>
 										<td class="font-medium">{c.room}</td>
 										<td class="whitespace-nowrap">{fmtDate(c.from)}</td>
-										<td class="whitespace-nowrap tabular-nums text-base-content/60">
+										<td class="whitespace-nowrap tabular-nums text-muted">
 											{fmtTime(c.from)}–{fmtTime(c.until)}
 										</td>
 										<td class="whitespace-nowrap tabular-nums font-medium">
 											{fmtTime(c.newFrom)}–{fmtTime(c.newUntil)}
 										</td>
-										<td class="tabular-nums text-base-content/60">{c.ancode ?? '–'}</td>
+										<td class="tabular-nums text-muted">{c.ancode ?? '–'}</td>
 										<td class="whitespace-nowrap">
 											{#if c.approved}
 												<span class="badge badge-ghost badge-sm">genehmigt → offen</span>
@@ -704,7 +699,7 @@
 		{/if}
 
 		{#if !filtered.length}
-			<div class="text-base-content/50">Keine Anforderungen.</div>
+			<div class="text-faint">Keine Anforderungen.</div>
 		{:else if view === 'time'}
 			<div class="overflow-x-auto rounded-lg border border-base-300">
 				<table class="table table-zebra table-sm">
@@ -724,7 +719,7 @@
 								<td>{fmtDate(r.from)}</td>
 								<td class="tabular-nums">{fmtTime(r.from)}–{fmtTime(r.until)}</td>
 								<td class="font-medium">{r.room}</td>
-								<td class="text-base-content/60">
+								<td class="text-muted">
 									{mkDateShort(r.starttime)} · {starttimeHHMM(r.starttime)}
 								</td>
 								<td><RoomRequestPlanned planned={r.planned} /></td>
@@ -760,7 +755,7 @@
 											<td class="whitespace-nowrap tabular-nums">
 												{fmtTime(r.from)}–{fmtTime(r.until)}
 											</td>
-											<td class="whitespace-nowrap text-base-content/60">
+											<td class="whitespace-nowrap text-muted">
 												{mkDateShort(r.starttime)} · {starttimeHHMM(r.starttime)}
 											</td>
 											<td><RoomRequestPlanned planned={r.planned} /></td>
@@ -791,7 +786,7 @@
 								{mkDateShort(group.reqs[0].starttime)} · {starttimeHHMM(group.reqs[0].starttime)}
 							</span>
 							<span class="badge badge-ghost badge-sm tabular-nums">{group.reqs.length}</span>
-							<span class="text-xs text-base-content/50">{fmtDate(group.reqs[0].from)}</span>
+							<span class="text-xs text-faint">{fmtDate(group.reqs[0].from)}</span>
 						</div>
 						<div class="overflow-x-auto">
 							<table class="table table-sm">
@@ -833,7 +828,7 @@
 			onsent={() => refreshAll()}
 		/>
 		<a
-			class="link link-hover w-fit text-sm text-base-content/60"
+			class="link link-hover w-fit text-sm text-muted"
 			href="/email/templates?vorlage=roomRequestEmail.md.tmpl"
 		>
 			📝 Text der Anfrage bearbeiten (E-Mail-Vorlage) →
@@ -859,7 +854,7 @@
 				</p>
 			</EmailSender>
 			<a
-				class="link link-hover w-fit text-sm text-base-content/60"
+				class="link link-hover w-fit text-sm text-muted"
 				href="/email/templates?vorlage=roomRequestChangesEmail.md.tmpl"
 			>
 				📝 Text der Änderungsmail bearbeiten (E-Mail-Vorlage) →
@@ -878,7 +873,7 @@
 			<div class="flex flex-col gap-3">
 				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Raum</span>
+						<span class="text-xs font-medium text-muted">Raum</span>
 						{#if modalMode === 'edit'}
 							<input type="text" class="input input-disabled input-sm" value={mRoom} readonly />
 						{:else}
@@ -890,7 +885,7 @@
 						{/if}
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">Datum</span>
+						<span class="text-xs font-medium text-muted">Datum</span>
 						{#if modalMode === 'edit'}
 							<input
 								type="text"
@@ -909,15 +904,15 @@
 				</div>
 				<div class="grid grid-cols-2 gap-3">
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">von</span>
+						<span class="text-xs font-medium text-muted">von</span>
 						<input type="time" class="input input-bordered input-sm" bind:value={mFromTime} />
 					</label>
 					<label class="flex flex-col gap-1">
-						<span class="text-xs font-medium text-base-content/60">bis</span>
+						<span class="text-xs font-medium text-muted">bis</span>
 						<input type="time" class="input input-bordered input-sm" bind:value={mUntilTime} />
 					</label>
 				</div>
-				<p class="text-xs text-base-content/50">
+				<p class="text-xs text-faint">
 					Die Zeiten enthalten den Vor- und Nachlauf (ab 15 Min vor Beginn bis 15 Min vor dem
 					nächsten Slot). Eine längere Zeit macht eine genehmigte Anfrage wieder offen.
 				</p>

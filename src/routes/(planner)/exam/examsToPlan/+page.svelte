@@ -499,7 +499,7 @@
 	</PageIntro>
 
 	<details class="w-full sm:w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			🔄 Prüfungsliste neu aus dem ZPA laden
 		</summary>
 		<div class="mt-2 sm:w-[28rem]">
@@ -515,7 +515,7 @@
 	</details>
 
 	<details class="w-fit">
-		<summary class="cursor-pointer text-sm text-base-content/60">
+		<summary class="cursor-pointer text-sm text-muted">
 			📄 Als CSV sichern oder aus CSV einlesen (Vorgaben, Auswahl, Dauer)
 		</summary>
 		<div class="mt-2 flex flex-col gap-3">
@@ -594,7 +594,7 @@
 		</div>
 		<div class="flex-1"></div>
 		<label class="flex items-center gap-1 text-sm">
-			<span class="text-base-content/50">Art</span>
+			<span class="text-faint">Art</span>
 			<select class="select select-bordered select-sm" bind:value={examType}>
 				<option value="">alle</option>
 				{#each examTypes as t}
@@ -603,7 +603,7 @@
 			</select>
 		</label>
 		<label class="flex items-center gap-1 text-sm">
-			<span class="text-base-content/50">Constraints</span>
+			<span class="text-faint">Constraints</span>
 			<select class="select select-bordered select-sm" bind:value={cFilter}>
 				<option value="alle">alle</option>
 				<option value="mit">mit Constraints</option>
@@ -663,7 +663,7 @@
 							disabled={busy.has(e.ancode)}
 							onchange={(ev) => setStatus(e, ev.currentTarget.checked ? 'toPlan' : 'notToPlan')}
 						/>
-						<span class="text-xs text-base-content/60">
+						<span class="text-xs text-muted">
 							{e.status === 'toPlan' ? 'zu planen' : 'nicht planen'}
 						</span>
 					{/if}
@@ -692,7 +692,7 @@
 							</span>
 						{/if}
 					</div>
-					<div class="flex flex-wrap items-center gap-x-1 text-sm text-base-content/70">
+					<div class="flex flex-wrap items-center gap-x-1 text-sm text-muted">
 						<span>{e.mainExamer}</span>
 						{#if isNonFK07(e)}<span
 								class="badge badge-neutral badge-xs"
@@ -700,9 +700,9 @@
 							>
 								{e.examerFk}
 							</span>{/if}
-						<span class="text-base-content/50">· {e.examTypeFull} ·</span>
+						<span class="text-faint">· {e.examTypeFull} ·</span>
 						{#if e.duration > 0}
-							<span class="tabular-nums text-base-content/50">{e.duration} min</span>
+							<span class="tabular-nums text-faint">{e.duration} min</span>
 						{:else if e.durationOverride > 0}
 							<span
 								class="badge badge-success badge-sm tabular-nums"
@@ -759,7 +759,7 @@
 								disabled={busy.has(e.ancode)}
 								onchange={() => toggleNotMe(e)}
 							/>
-							<span class="text-base-content/60">nicht von mir</span>
+							<span class="text-muted">nicht von mir</span>
 						</label>
 						{#if c?.notPlannedByMe}
 							<span class="badge badge-neutral badge-sm">geplant von anderen</span>
@@ -890,16 +890,14 @@
 								>
 									Nachlauf {c.roomConstraints.postExamMinutes} Min
 								</span>{/if}
-							{#if !hasConstraints(c)}<span class="text-base-content/30">keine</span>{/if}
+							{#if !hasConstraints(c)}<span class="text-faint">keine</span>{/if}
 							<button class="btn btn-ghost btn-xs ml-auto" onclick={() => openEdit(e)}>✎</button>
 						{/if}
 					</div>
 				{/if}
 			</div>
 		{:else}
-			<div class="p-6 text-center text-sm text-base-content/50">
-				Keine Prüfungen entsprechen dem Filter.
-			</div>
+			<div class="p-6 text-center text-sm text-faint">Keine Prüfungen entsprechen dem Filter.</div>
 		{/each}
 	</div>
 </div>
