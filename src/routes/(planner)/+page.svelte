@@ -79,7 +79,7 @@
 <div class="mx-2 mt-4 flex flex-col gap-4">
 	<div class="flex flex-wrap items-center gap-3">
 		<h1 class="text-2xl font-semibold">Prüfungsplanung {data.semester}</h1>
-		<span class="badge badge-primary badge-lg tabular-nums">{doneCount}/{totalCount}</span>
+		<span class="text-muted tabular-nums">{doneCount} von {totalCount} Schritten erledigt</span>
 	</div>
 
 	{#if data.portal?.inbox?.length > 0 || data.portal?.unseen > 0}
@@ -99,7 +99,7 @@
 	{#if planningState.blockedAreas.length}
 		<div class="flex flex-col gap-1">
 			{#each planningState.blockedAreas as area}
-				<div class="alert alert-warning py-2 text-sm">
+				<div class="rounded-lg border border-warning bg-warning/15 px-4 py-2 text-sm">
 					<span>🔒 {AREA_LABEL[area] ?? `${area} gesperrt`}</span>
 				</div>
 			{/each}
@@ -115,14 +115,14 @@
 			<h2 class="font-semibold">Offene Todos</h2>
 			<span class="badge badge-primary badge-sm tabular-nums">{openTodos.length}</span>
 			<div class="flex-1"></div>
-			<a class="link link-hover text-sm text-base-content/60" href="/todos">alle Todos →</a>
+			<a class="link link-hover text-sm text-muted" href="/todos">alle Todos →</a>
 			<WriteButton class="btn btn-outline btn-xs" onclick={() => (newTodoLinks = [])}>
 				+ Todo
 			</WriteButton>
 		</div>
 		<TodoList todos={openTodos.slice(0, TODOS_SHOWN)} empty="Nichts offen. 🎉" />
 		{#if openTodos.length > TODOS_SHOWN}
-			<a class="link link-hover text-sm text-base-content/60" href="/todos">
+			<a class="link link-hover text-sm text-muted" href="/todos">
 				… und {openTodos.length - TODOS_SHOWN} weitere
 			</a>
 		{/if}
@@ -150,7 +150,7 @@
 								</a>
 							{/if}
 							<WriteButton
-								class="btn btn-ghost btn-xs px-1 text-base-content/50"
+								class="btn btn-ghost btn-xs px-1 text-faint"
 								title="Todo zu dieser Phase anlegen"
 								onclick={() =>
 									(newTodoLinks = [{ kind: 'PHASE', key: phase.key, label: phase.title }])}
@@ -175,16 +175,16 @@
 						title="{done}/{total} erledigt"
 					>
 						{#if complete}
-							<span class="text-base">✓</span>
+							<span class="text-base text-success-ink">✓</span>
 						{:else}
-							<span class="tabular-nums text-base-content/70">{done}/{total}</span>
+							<span class="tabular-nums text-muted">{done}/{total}</span>
 						{/if}
 					</div>
 				</div>
 				<div class="flex flex-col gap-1">
 					{#each phase.conditions as cond}
 						{@const href = conditionLink(cond.key)}
-						{@const textClass = `flex-1 text-sm ${cond.done ? 'text-base-content' : 'text-base-content/70'}`}
+						{@const textClass = `flex-1 text-sm ${cond.done ? 'text-faint' : 'font-medium text-base-content'}`}
 						<div
 							class="flex items-start gap-2 rounded p-1 {href || !cond.auto
 								? 'hover:bg-base-200'
@@ -223,7 +223,7 @@
 							{/if}
 							{#if cond.gate}
 								<span
-									class="text-base-content/40"
+									class="text-faint"
 									title="Sperre: Solange dieses Häkchen gesetzt ist, lässt sich dieser Bereich nicht neu generieren. Änderungen von Hand bleiben möglich."
 								>
 									🔒
@@ -231,7 +231,7 @@
 							{/if}
 							{#if stepHelp(cond.key)}
 								<a
-									class="text-base-content/40 hover:text-base-content"
+									class="text-faint hover:text-base-content"
 									href="/hilfe#schritt-{cond.key}"
 									title="{stepHelp(cond.key)?.what} — {stepHelp(cond.key)?.why}"
 									aria-label="Erklärung zu „{cond.title}“"
@@ -246,7 +246,7 @@
 		{/each}
 	</div>
 
-	<p class="max-w-3xl text-xs text-base-content/50">
+	<p class="max-w-3xl text-xs text-faint">
 		Arbeite die Phasen von links nach rechts und die Schritte von oben nach unten ab. Ein Klick auf
 		einen Schritt führt zu der Seite, auf der er erledigt wird; ⓘ erklärt, was zu tun ist und warum.
 		Ausgegraute Häkchen setzt Plexams selbst, sobald der Schritt gelaufen ist; alle anderen setzt
