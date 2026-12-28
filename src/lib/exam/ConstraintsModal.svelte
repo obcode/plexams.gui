@@ -411,6 +411,7 @@
 				</div>
 				<span class="text-xs text-faint">
 					Diese Personen machen auf jeden Fall Aufsicht, jede in einem eigenen Raum dieser Prüfung.
+					Hat die Prüfung nur einen Raum, ersetzen sie dort die Eigenaufsicht der prüfenden Person.
 					Der Generator legt die Prüfung nur auf Zeiten, zu denen alle können; das schränkt die
 					Terminwahl ein. Verschiebst du die Prüfung oder ändern sich ihre Räume, danach „Aufsichten
 					einteilen“ neu laufen lassen.

@@ -174,7 +174,7 @@ export const GLOSSARY = [
 		id: 'aufsicht',
 		term: 'Aufsicht',
 		short: 'Die Person, die während einer Prüfung in einem Raum Aufsicht führt.',
-		long: 'Für jeden Raum und jede Prüfungszeit wird eine Aufsicht eingeteilt, dazu je Zeit eine Reserveaufsicht. Wer seine eigene Prüfung in nur einem Raum schreiben lässt, führt dort selbst Aufsicht.'
+		long: 'Für jeden Raum und jede Prüfungszeit wird eine Aufsicht eingeteilt, dazu je Zeit eine Reserveaufsicht. Wer seine eigene Prüfung in nur einem Raum schreiben lässt, führt dort selbst Aufsicht, außer an Sperrtagen, außerhalb der eigenen Zeitfenster oder wenn für den Raum schon eine feste oder vorgeplante Aufsicht vorgesehen ist.'
 	},
 	{
 		id: 'special-interests',
