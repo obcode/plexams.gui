@@ -713,6 +713,14 @@
 																	🔒 fixiert ✕
 																</WriteButton>
 															{:else}
+																{#if r.required}
+																	<span
+																		class="badge badge-accent badge-outline badge-sm"
+																		title="feste Aufsicht einer Prüfung in diesem Raum; ändern unter „Prüfungen auswählen & Vorgaben“"
+																	>
+																		👁 Vorgabe
+																	</span>
+																{/if}
 																{#if r.invigilator}
 																	<WriteButton
 																		class="badge badge-ghost badge-sm"
@@ -758,7 +766,10 @@
 																			s.time.number,
 																			r.name,
 																			(v) => (r.prePlanned = v),
-																			(t) => (r.invigilator = t)
+																			(t) => {
+																				r.invigilator = t;
+																				r.required = false;
+																			}
 																		)}
 																>
 																	✓

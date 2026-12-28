@@ -72,6 +72,7 @@ export const load: PageServerLoad = async ({ url }) => {
 					maxDuration
 					studentCount
 					prePlanned
+					required
 					roomAndExams {
 						room {
 							duration

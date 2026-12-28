@@ -12,6 +12,8 @@
 	 * @property {{start:string}[]} [starttimes] standard start times, for "Termin fixieren"
 	 * @property {string[]} [rooms]
 	 * @property {any[]} [allExams]
+	 * @property {{id:number, shortname:string}[]} [invigilators] who invigilates this semester
+	 * @property {Record<number, {fullname:string, shortname:string}>} [teacherNames]
 	 * @property {(constraints: any) => void} [onsaved]
 	 * @property {(ancode: number, planEntry: any) => void} [onfixed] a time was fixed or released
 	 * @property {() => void} [onclose]
@@ -24,6 +26,8 @@
 		starttimes = [],
 		rooms = [],
 		allExams = [],
+		invigilators = [],
+		teacherNames = {},
 		onsaved,
 		onfixed,
 		onclose
@@ -104,6 +108,8 @@
 		planWithoutRegs: !!c.planWithoutRegs,
 		// nicht auf die reservierten Zeiten gemeinsamer Studiengänge beschränken
 		ignoreJointSlots: !!c.ignoreJointSlots,
+		/** @type {number[]} Personen, die hier auf jeden Fall Aufsicht machen */
+		requiredInvigilators: [...(c.requiredInvigilators ?? [])],
 		/** @type {number | string} Ancode, von dem Termin und Raum übernommen werden ('' = keiner) */
 		sameTimeAndRoomAs: c.sameTimeAndRoomAs ?? ''
 	});
@@ -112,6 +118,20 @@
 	let error = $state('');
 	/** @type {number | string} */
 	let addSlotAncode = $state('');
+
+	/** @type {number | string} */
+	let addInvigilatorId = $state('');
+	function addInvigilator() {
+		const id = Number(addInvigilatorId);
+		if (id && !form.requiredInvigilators.includes(id))
+			form.requiredInvigilators = [...form.requiredInvigilators, id];
+		addInvigilatorId = '';
+	}
+	/** @param {number} id */
+	const rmInvigilator = (id) =>
+		(form.requiredInvigilators = form.requiredInvigilators.filter((x) => x !== id));
+	/** @param {number} id */
+	const personName = (id) => teacherNames[id]?.fullname ?? `Nr. ${id}`;
 
 	/** @param {string} d */
 	function toggleDay(d) {
@@ -168,6 +188,7 @@
 					sameSlot: form.sameSlot,
 					planWithoutRegs: form.planWithoutRegs,
 					ignoreJointSlots: form.ignoreJointSlots,
+					requiredInvigilators: form.requiredInvigilators,
 					sameTimeAndRoomAs: Number(form.sameTimeAndRoomAs) || null,
 					maxStudents: Number(form.maxStudents) || null,
 					additionalSeats: Number(form.additionalSeats) || null,
@@ -203,6 +224,7 @@
 				sameSlot: form.notPlannedByMe ? [] : form.sameSlot,
 				planWithoutRegs: form.notPlannedByMe ? false : form.planWithoutRegs,
 				ignoreJointSlots: form.notPlannedByMe ? false : form.ignoreJointSlots,
+				requiredInvigilators: form.notPlannedByMe ? [] : form.requiredInvigilators,
 				sameTimeAndRoomAs: form.notPlannedByMe ? null : Number(form.sameTimeAndRoomAs) || null,
 				roomConstraints: form.notPlannedByMe
 					? null
@@ -348,6 +370,52 @@
 					dieser Vorgabe darf sie auf jeden Termin. Die Konflikte dieser Studierenden mit ihren
 					anderen Prüfungen zählen weiterhin. Gedacht für Prüfungen, in denen nur wenige solche
 					Studierende sitzen.
+				</span>
+			</div>
+
+			<!-- Feste Aufsichten: gehören zur Prüfung und wandern mit Termin und Raum mit -->
+			<div class="flex flex-col gap-1 rounded-lg border border-base-300 p-2">
+				<span class="text-xs font-medium text-base-content/60">Feste Aufsichten</span>
+				<div class="flex flex-wrap items-center gap-1">
+					{#each form.requiredInvigilators as id}
+						<span class="badge badge-ghost gap-1">
+							{personName(id)}
+							<button
+								class="text-error"
+								aria-label={`${personName(id)} entfernen`}
+								onclick={() => rmInvigilator(id)}
+							>
+								✕
+							</button>
+						</span>
+					{/each}
+				</div>
+				<div class="flex flex-wrap items-center gap-2">
+					<select
+						class="select select-bordered select-sm w-full sm:w-72"
+						aria-label="Feste Aufsicht wählen"
+						bind:value={addInvigilatorId}
+					>
+						<option value="">Person wählen …</option>
+						{#each invigilators as i}
+							{#if i.id !== exam.mainExamerID && !form.requiredInvigilators.includes(i.id)}
+								<option value={i.id}>{i.shortname}</option>
+							{/if}
+						{/each}
+					</select>
+					<button
+						class="btn btn-ghost btn-sm"
+						disabled={!addInvigilatorId}
+						onclick={addInvigilator}
+					>
+						+ hinzufügen
+					</button>
+				</div>
+				<span class="text-xs text-base-content/50">
+					Diese Personen machen auf jeden Fall Aufsicht, jede in einem eigenen Raum dieser Prüfung.
+					Der Generator legt die Prüfung nur auf Zeiten, zu denen alle können; das schränkt die
+					Terminwahl ein. Verschiebst du die Prüfung oder ändern sich ihre Räume, danach „Aufsichten
+					einteilen“ neu laufen lassen.
 				</span>
 			</div>
 

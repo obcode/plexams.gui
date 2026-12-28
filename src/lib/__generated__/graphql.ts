@@ -395,6 +395,13 @@ export type Constraints = {
   /** plan this exam even though it has no registrations (the schedule generator skips such exams otherwise). */
   planWithoutRegs: Scalars['Boolean']['output'];
   possibleDays?: Maybe<Array<Scalars['Time']['output']>>;
+  /**
+   * Teacher ids of the people who have to invigilate this exam, each in a room of their own
+   * (any of the exam's rooms). The schedule generator avoids times at which they cannot, the
+   * invigilation generator assigns them. Belongs to the exam, so it survives a change of its
+   * time or rooms, unlike a pre-planned invigilation.
+   */
+  requiredInvigilators?: Maybe<Array<Scalars['Int']['output']>>;
   roomConstraints?: Maybe<RoomConstraints>;
   sameSlot?: Maybe<Array<Scalars['Int']['output']>>;
   /**
@@ -432,6 +439,8 @@ export type ConstraintsInput = {
   postExamMinutes?: InputMaybe<Scalars['Int']['input']>;
   /** Lead time (Vorlauf) in minutes before the exam; total that replaces the default 15. */
   preExamMinutes?: InputMaybe<Scalars['Int']['input']>;
+  /** teacher ids of the people who have to invigilate this exam (any of its rooms). */
+  requiredInvigilators?: InputMaybe<Array<Scalars['Int']['input']>>;
   sameSlot?: InputMaybe<Array<Scalars['Int']['input']>>;
   /** ancode of the exam whose time and rooms this exam takes over. */
   sameTimeAndRoomAs?: InputMaybe<Scalars['Int']['input']>;
@@ -4765,6 +4774,8 @@ export type RoomWithInvigilator = {
   name: Scalars['String']['output'];
   /** true if the invigilation for this room in this slot is pre-planned (fixed). */
   prePlanned: Scalars['Boolean']['output'];
+  /** true if an exam in this room requires the assigned invigilator (Constraints.requiredInvigilators). */
+  required: Scalars['Boolean']['output'];
   roomAndExams: Array<RoomAndExam>;
   studentCount: Scalars['Int']['output'];
 };

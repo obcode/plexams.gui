@@ -131,7 +131,7 @@ export const GLOSSARY = [
 		term: 'Fixieren',
 		short:
 			'Einen Termin, Raum oder eine Aufsicht festlegen, sodass ein späterer Generierungslauf sie nicht mehr ändert.',
-		long: 'Was fixiert ist, bleibt bei einem späteren Generierungslauf unverändert. So bewahrst du Entscheidungen, die du von Hand getroffen hast, und lässt den Rest neu verteilen.'
+		long: 'Was fixiert ist, bleibt bei einem späteren Generierungslauf unverändert. So bewahrst du Entscheidungen, die du von Hand getroffen hast, und lässt den Rest neu verteilen. Eine feste Aufsicht trägst du dagegen bei den Vorgaben der Prüfung ein; sie gehört zur Prüfung und gilt auch nach einer Verschiebung.'
 	},
 	{
 		id: 'veroeffentlicht',

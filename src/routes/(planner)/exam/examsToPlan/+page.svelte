@@ -111,6 +111,7 @@
 			(c.sameSlot ?? []).length ||
 			c.planWithoutRegs ||
 			c.ignoreJointSlots ||
+			(c.requiredInvigilators ?? []).length ||
 			c.sameTimeAndRoomAs ||
 			roomSet(c.roomConstraints));
 	// andere Constraints außer notPlannedByMe (das schließt alle anderen aus)
@@ -124,6 +125,7 @@
 			(c.sameSlot ?? []).length ||
 			c.planWithoutRegs ||
 			c.ignoreJointSlots ||
+			(c.requiredInvigilators ?? []).length ||
 			c.sameTimeAndRoomAs ||
 			roomSet(c.roomConstraints));
 	const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -859,6 +861,14 @@
 								>
 									ohne reserv. Zeiten
 								</span>{/if}
+							{#each c?.requiredInvigilators ?? [] as id}
+								<span
+									class="badge badge-accent badge-outline badge-sm"
+									title={`feste Aufsicht: ${data.teacherNames[id]?.fullname ?? id}`}
+								>
+									👁 {data.teacherNames[id]?.shortname ?? id}
+								</span>
+							{/each}
 							{#if c?.roomConstraints?.maxStudents}<span class="badge badge-ghost badge-sm">
 									max {c.roomConstraints.maxStudents}
 								</span>{/if}
@@ -900,6 +910,8 @@
 		days={data.days}
 		starttimes={data.starttimes}
 		rooms={data.rooms}
+		invigilators={data.invigilators}
+		teacherNames={data.teacherNames}
 		allExams={items}
 		onsaved={onSaved}
 		onfixed={onFixed}

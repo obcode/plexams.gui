@@ -25,6 +25,7 @@ export const load: PageServerLoad = async () => {
 					sameSlot
 					planWithoutRegs
 					ignoreJointSlots
+					requiredInvigilators
 					sameTimeAndRoomAs
 					roomConstraints {
 						allowedRooms
@@ -74,6 +75,13 @@ export const load: PageServerLoad = async () => {
 			teachers(fromZPA: false) {
 				id
 				fk
+				fullname
+				shortname
+			}
+			invigilatorsWithReq {
+				teacher {
+					id
+				}
 			}
 			plannedExams {
 				ancode
@@ -98,6 +106,20 @@ export const load: PageServerLoad = async () => {
 	// Prüfer-ID → Fakultät (z. B. „FK07"), für den „nicht-FK07"-Filter.
 	const fkById: Record<number, string> = {};
 	for (const t of data.teachers ?? []) fkById[t.id] = t.fk ?? '';
+
+	// Everyone by id (names of required invigilators), and who may be chosen as one: only
+	// people who invigilate this semester, the backend refuses the others.
+	const teacherNames: Record<number, { fullname: string; shortname: string }> = {};
+	for (const t of data.teachers ?? [])
+		teacherNames[t.id] = { fullname: t.fullname, shortname: t.shortname };
+	const invigilators: { id: number; shortname: string }[] = (data.invigilatorsWithReq ?? [])
+		.map((i: any) => ({
+			id: i.teacher.id,
+			shortname: teacherNames[i.teacher.id]?.shortname ?? `Nr. ${i.teacher.id}`
+		}))
+		.sort((a: { shortname: string }, b: { shortname: string }) =>
+			a.shortname.localeCompare(b.shortname, 'de')
+		);
 
 	// Ancode → manuell gesetzte Dauer (nur bei ZPA-Dauer 0 relevant)
 	const durOverride: Record<number, number> = {};
@@ -177,6 +199,8 @@ export const load: PageServerLoad = async () => {
 			...s,
 			number: i + 1
 		})),
-		rooms: (data.rooms ?? []).map((r: any) => r.name)
+		rooms: (data.rooms ?? []).map((r: any) => r.name),
+		teacherNames,
+		invigilators
 	};
 };
