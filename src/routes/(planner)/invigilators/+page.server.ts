@@ -10,6 +10,7 @@ type PermanentNonInvigilator = {
 	validUntil: string | null;
 };
 type InvigilatorCandidate = { id: number; shortname: string; fullname: string };
+type Teacher = InvigilatorCandidate & { fk: string };
 type Semester = { id: string };
 
 // A "real" semester like 2026-SS / 2025-WS, so the validity dropdowns only offer
@@ -25,6 +26,7 @@ export const load: PageServerLoad = async () => {
 	const data = await backendRequest<{
 		permanentNonInvigilators: PermanentNonInvigilator[];
 		invigilatorCandidates: InvigilatorCandidate[];
+		teachers: Teacher[];
 		allSemesterNames: Semester[];
 	}>(gql`
 		query {
@@ -40,6 +42,12 @@ export const load: PageServerLoad = async () => {
 				shortname
 				fullname
 			}
+			teachers(fromZPA: false) {
+				id
+				shortname
+				fullname
+				fk
+			}
 			allSemesterNames {
 				id
 			}
@@ -49,6 +57,12 @@ export const load: PageServerLoad = async () => {
 	const candidates = (data.invigilatorCandidates ?? [])
 		.slice()
 		.sort((a, b) => a.shortname.localeCompare(b.shortname));
+	// Everyone else, too: the ZPA may move a person out of FK07 (and thus out of the pool)
+	// for a while, and the exemption has to hold when it moves them back.
+	const candidateIds = new Set(candidates.map((t) => t.id));
+	const others = (data.teachers ?? [])
+		.filter((t) => !candidateIds.has(t.id))
+		.sort((a, b) => a.shortname.localeCompare(b.shortname));
 	const permanent = (data.permanentNonInvigilators ?? [])
 		.slice()
 		.sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''));
@@ -57,5 +71,5 @@ export const load: PageServerLoad = async () => {
 		.filter((id) => SEM_RE.test(id))
 		.sort((a, b) => semKey(b) - semKey(a)); // neuestes zuerst
 
-	return { permanent, candidates, semesters };
+	return { permanent, candidates, others, semesters };
 };

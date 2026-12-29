@@ -8,6 +8,7 @@
 
 	let permIds = $derived(new Set(data.permanent.map((/** @type {any} */ p) => p.teacherID)));
 	let addable = $derived(data.candidates.filter((/** @type {any} */ t) => !permIds.has(t.id)));
+	let addableOthers = $derived(data.others.filter((/** @type {any} */ t) => !permIds.has(t.id)));
 
 	let teacherID = $state(0);
 	let reason = $state('');
@@ -32,8 +33,8 @@
 		const id = Number(teacherID);
 		const r = reason.trim();
 		if (!id || !r) return;
-		// Namen des gewählten Kandidaten mitschicken (Backend ergänzt ihn, falls leer)
-		const t = data.candidates.find((/** @type {any} */ x) => x.id === id);
+		// Namen der gewählten Person mitschicken (Backend ergänzt ihn, falls leer)
+		const t = [...data.candidates, ...data.others].find((/** @type {any} */ x) => x.id === id);
 		const name = t ? t.fullname || t.shortname : '';
 		busy = true;
 		error = '';
@@ -126,6 +127,9 @@
 		semesterspezifischen Eintrag. Semesterbezogene Constraints stehen unter
 		<a class="link" href="/plan/invigilation/constraints">Aufsichten-Constraints</a>. Über „gültig
 		von" / „gültig bis" lässt sich das Ganze auf ein Semesterfenster begrenzen (leer = offen).
+		Eintragen lassen sich alle Lehrenden, auch wer derzeit ohnehin keine Aufsicht macht, etwa weil
+		das ZPA die Person einer anderen Fakultät zuordnet. Der Eintrag gilt dann auch, wenn sich das
+		wieder ändert.
 	</p>
 
 	<!-- Hinzufügen -->
@@ -134,9 +138,16 @@
 			<span class="text-xs font-medium text-muted">Person</span>
 			<select class="select select-bordered select-sm w-64" bind:value={teacherID}>
 				<option value={0}>Person wählen…</option>
-				{#each addable as t}
-					<option value={t.id}>{t.shortname} ({t.fullname})</option>
-				{/each}
+				<optgroup label="kommen für Aufsichten in Frage">
+					{#each addable as t}
+						<option value={t.id}>{t.shortname} ({t.fullname})</option>
+					{/each}
+				</optgroup>
+				<optgroup label="derzeit ohnehin keine Aufsicht">
+					{#each addableOthers as t}
+						<option value={t.id}>{t.shortname} ({t.fullname}){t.fk ? ` – ${t.fk}` : ''}</option>
+					{/each}
+				</optgroup>
 			</select>
 		</label>
 		<label class="flex flex-1 flex-col gap-1">
