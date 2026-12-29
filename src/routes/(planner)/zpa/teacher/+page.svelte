@@ -1,5 +1,6 @@
 <script>
 	import Term from '#lib/help/Term.svelte';
+	import { sectionsByLastSemester } from '#lib/semesterSections.js';
 	let { data } = $props();
 
 	// Gestreamte Load-Daten: Seite rendert sofort, Tabelle füllt sich nach.
@@ -63,56 +64,13 @@
 		})
 	);
 
-	// Chronologischer Schlüssel für „YYYY SS"/„YYYY WS" (SS vor WS); null = unbekannt.
-	/** @param {string | null | undefined} s */
-	function semKey(s) {
-		const m = /^(\d{4})\s*(SS|WS)$/i.exec((s ?? '').trim());
-		if (!m) return null;
-		return Number(m[1]) * 2 + (m[2].toUpperCase() === 'SS' ? 0 : 1);
-	}
-
-	// In Abschnitte nach letztem Semester aufteilen. Absteigend (neueste zuerst),
-	// unbekannte (z. B. „unknown") ganz unten. Einträge, die NEUER als das aktuelle
-	// Semester sind, werden ins aktuelle gefaltet und pro Person markiert (_newer).
-	/** @param {any[]} items @param {boolean} grouped @param {string | null} current
-	 * @returns {{ key: string, label: string | null, sortKey: number, items: any[] }[]} */
-	function buildSections(items, grouped, current) {
-		if (!grouped) return [{ key: '__all__', label: null, sortKey: 0, items }];
-		const cur = semKey(current);
-		/** @type {Map<string, { key: string, label: string, sortKey: number, items: any[] }>} */
-		const m = new Map();
-		for (const t of items) {
-			const k = semKey(t.lastSemester);
-			let key, label, sortKey;
-			let entry = t;
-			if (k != null && cur != null && k > cur && current) {
-				// neuer als aktuell → ins aktuelle Semester falten, markieren
-				key = current;
-				label = current;
-				sortKey = cur;
-				entry = { ...t, _newer: t.lastSemester };
-			} else if (k == null) {
-				const raw = (t.lastSemester ?? '').trim();
-				key = raw || '__none__';
-				label = raw || 'unbekannt';
-				sortKey = Number.NEGATIVE_INFINITY;
-			} else {
-				key = t.lastSemester;
-				label = t.lastSemester;
-				sortKey = k;
-			}
-			let g = m.get(key);
-			if (!g) {
-				g = { key, label, sortKey, items: [] };
-				m.set(key, g);
-			}
-			g.items.push(entry);
-		}
-		return [...m.values()].sort((a, b) =>
-			a.sortKey !== b.sortKey ? b.sortKey - a.sortKey : a.label.localeCompare(b.label)
-		);
-	}
-	let sections = $derived(buildSections(rows, groupBySemester, currentSemester));
+	// Abschnitte nach letztem Semester; ohne Gruppierung ein einziger ohne Überschrift.
+	/** @type {{ key: string, label: string | null, items: any[] }[]} */
+	let sections = $derived(
+		groupBySemester
+			? sectionsByLastSemester(rows, currentSemester)
+			: [{ key: '__all__', label: null, items: rows }]
+	);
 
 	// Einklappen: nur die neueste Sektion offen; bei aktiver Suche alles offen.
 	/** @type {Set<string>} */
@@ -234,7 +192,10 @@
 										letztes Semester: {sec.label}
 										<span class="badge badge-ghost badge-sm tabular-nums">{sec.items.length}</span>
 										{#if sec.items.some((/** @type {any} */ i) => i._newer)}
-											<span class="badge badge-info badge-xs" title="enthält neuere Semester">
+											<span
+												class="badge badge-info badge-xs"
+												title="enthält Personen, die im ZPA schon für ein späteres Semester eingetragen sind"
+											>
 												inkl. neuere
 											</span>
 										{/if}
@@ -250,7 +211,10 @@
 										<div class="flex items-center gap-2">
 											<span class="font-medium">{t.shortname}</span>
 											{#if t._newer}
-												<span class="badge badge-info badge-xs" title="letztes Semester laut ZPA">
+												<span
+													class="badge badge-info badge-xs"
+													title="im ZPA schon für dieses spätere Semester eingetragen; ohne Einfluss auf die Planung"
+												>
 													{t._newer}
 												</span>
 											{/if}
